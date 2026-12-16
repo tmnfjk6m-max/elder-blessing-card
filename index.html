@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>平安福卡｜長輩祝福圖卡產生器</title>
+<meta name="description" content="專為長輩設計的祝福圖卡產生器：選底圖、選祝福語、調整文字，一鍵儲存或分享到 LINE、Facebook。內建 24 節氣與農曆節日應景圖卡、大字模式與語音朗讀。">
+<meta name="theme-color" content="#a5281f">
+<meta property="og:title" content="平安福卡｜長輩祝福圖卡產生器">
+<meta property="og:description" content="三步驟做一張有您風格的長輩祝福圖卡，傳給親朋好友。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b3221b'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23fff3da' font-family='serif'%3E%E7%A6%8F%3C/text%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   平安福卡｜長輩祝福圖卡產生器
+   設計原則：大字、高對比、大按鈕、步驟式操作、即時預覽
+   ============================================================ */
+:root{
+  --cream:#faefd8;
+  --cream-2:#fff8ea;
+  --paper:#fffdf7;
+  --ink:#3a2312;
+  --ink-2:#6d4c30;
+  --red:#a5281f;
+  --red-dark:#7a1a14;
+  --red-soft:#f6dcd4;
+  --gold:#c48c33;
+  --gold-light:#f3d488;
+  --gold-pale:#fbecc8;
+  --jade:#2e6b54;
+  --line:#e4cda2;
+  --line-strong:#c9a35d;
+  --shadow:0 12px 32px rgba(96,56,16,.14);
+  --radius:22px;
+  --ui:19px;
+  --header-h:72px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:var(--ui);scroll-behavior:smooth;scroll-padding-top:14px}
+html.big-ui{--ui:22px}
+body{
+  margin:0;
+  font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","微軟正黑體","Heiti TC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 8% 0%, rgba(243,212,136,.45), transparent 34rem),
+    radial-gradient(circle at 96% 12%, rgba(165,40,31,.10), transparent 30rem),
+    var(--cream);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-size-adjust:100%;
+}
+img{max-width:100%;display:block}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--red)}
+:focus-visible{outline:4px solid #1f6fb2;outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:10px 16px;z-index:999}
+.skip:focus{left:10px}
+
+/* ---------- 通用按鈕 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45em;
+  min-height:54px;padding:12px 20px;border-radius:16px;
+  border:2px solid var(--line-strong);background:var(--paper);
+  font-weight:700;font-size:1.02rem;line-height:1.25;text-decoration:none;
+  transition:transform .08s ease, box-shadow .15s ease, background .15s ease;
+  user-select:none;
+}
+.btn:hover{box-shadow:0 6px 16px rgba(96,56,16,.16)}
+.btn:active{transform:translateY(2px) scale(.99)}
+.btn-primary{background:linear-gradient(180deg,#c1342a,#96211a);color:#fff8e8;border-color:#7a1a14;box-shadow:0 6px 0 #6d1610}
+.btn-primary:active{box-shadow:0 2px 0 #6d1610}
+.btn-gold{background:linear-gradient(180deg,#e6b85a,#c48c33);color:#3a2106;border-color:#a37224;box-shadow:0 6px 0 #8f6520}
+.btn-gold:active{box-shadow:0 2px 0 #8f6520}
+.btn-soft{background:#fff5e0}
+.btn-ghost{background:rgba(255,253,247,.75)}
+.btn-sm{min-height:48px;padding:8px 14px;font-size:.92rem;border-radius:14px}
+.btn-xl{font-size:1.22rem;min-height:64px;border-radius:20px;font-weight:900;letter-spacing:.04em}
+.btn-block{width:100%}
+
+/* ---------- 頁首 ---------- */
+.site-header{
+  position:relative;z-index:50;
+  background:linear-gradient(180deg,#9c241c,#84201a);
+  color:#fff6e2;border-bottom:4px solid var(--gold);
+  box-shadow:0 4px 18px rgba(90,20,10,.25);
+}
+.header-in{max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 22px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand-seal{
+  flex:0 0 auto;width:50px;height:50px;border-radius:12px;
+  background:#c22a20;border:2px solid #ffe2a8;color:#fff1cf;
+  display:grid;place-items:center;font-family:"Kaiti TC","標楷體","Songti TC",serif;
+  font-size:31px;font-weight:900;box-shadow:inset 0 0 0 2px rgba(255,226,168,.35);
+}
+.brand h1{margin:0;font-family:"Kaiti TC","BiauKai","標楷體","Noto Serif TC","Songti TC",serif;font-size:1.5rem;letter-spacing:.08em;line-height:1.2;font-weight:900;white-space:nowrap}
+.brand p{margin:1px 0 0;font-size:.78rem;opacity:.9;letter-spacing:.08em;white-space:nowrap}
+.header-actions{display:flex;gap:8px;flex:0 0 auto}
+.header-actions .btn{background:rgba(255,248,232,.14);color:#fff4dd;border-color:rgba(255,226,168,.55)}
+.header-actions .btn[aria-pressed="true"]{background:#ffe2a8;color:#5a1a08}
+
+/* ---------- 應景列 ---------- */
+.occasion-bar{background:rgba(255,248,234,.86);border-bottom:2px solid var(--line)}
+.occ-in{max-width:1320px;margin:0 auto;padding:10px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.today{font-size:.95rem;font-weight:700;color:var(--red-dark);white-space:nowrap}
+.today .lunar{font-weight:500;color:var(--ink-2);margin-left:6px}
+.upcoming{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1;min-width:0}
+.upcoming .label{font-size:.86rem;color:var(--ink-2);font-weight:700}
+.occ-chip{
+  display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:6px 15px;
+  border-radius:999px;border:2px solid var(--line-strong);background:#fffaf0;
+  font-weight:800;font-size:.95rem;color:var(--red-dark);white-space:nowrap;
+}
+.occ-chip:hover{background:#fff1d2}
+.occ-chip small{font-weight:600;color:var(--ink-2);font-size:.82em}
+.occ-chip.today-chip{background:#ffe9b8;border-color:var(--red);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(165,40,31,.28)}50%{box-shadow:0 0 0 7px rgba(165,40,31,0)}}
+
+/* ---------- 主版型 ---------- */
+.layout{
+  max-width:1320px;margin:0 auto;padding:22px 22px 34px;
+  display:grid;grid-template-columns:minmax(340px,440px) minmax(0,1fr);gap:28px;align-items:start;
+}
+.preview-col{position:sticky;top:16px}
+.stage-wrap{
+  position:relative;display:flex;justify-content:center;
+  background:linear-gradient(160deg,#f2dfb8,#e9cf9d);
+  border:2px solid var(--line-strong);border-radius:26px;padding:14px;box-shadow:var(--shadow);
+}
+#card{width:100%;height:auto;border-radius:14px;display:block;background:#5b3a22}
+.preview-meta{margin:12px 2px 0;font-size:.9rem;color:var(--ink-2);text-align:center;min-height:1em}
+.primary-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.mini-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.mini-actions .btn{padding:10px 6px;font-size:.95rem;min-height:52px}
+.hint{font-size:.84rem;color:var(--ink-2);margin:12px 4px 0;text-align:center}
+
+/* ---------- 控制欄 ---------- */
+.control-col{min-width:0}
+.steps{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+  background:#f3e2be;border:2px solid var(--line-strong);border-radius:20px;padding:7px;margin-bottom:14px;
+}
+.step-btn{
+  min-height:54px;border-radius:14px;border:2px solid transparent;background:transparent;
+  font-weight:800;font-size:1rem;color:var(--ink-2);padding:6px 4px;
+}
+.step-btn.active{background:var(--red);border-color:var(--red-dark);color:#fff6e2;box-shadow:0 3px 0 var(--red-dark)}
+.panel{
+  display:block;background:var(--paper);border:2px solid var(--line);border-radius:var(--radius);
+  padding:20px 20px 22px;box-shadow:var(--shadow);margin-bottom:16px;
+}
+.panel-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.panel-num{
+  flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:var(--red);color:#fff3da;font-weight:900;font-size:1.24rem;border:2px solid var(--red-dark);
+}
+.panel-head h2{margin:0;font-size:1.34rem;font-weight:900;letter-spacing:.02em;line-height:1.3}
+.panel-head p{margin:3px 0 0;font-size:.92rem;color:var(--ink-2)}
+
+/* 快速修改列 */
+.tweak-bar{
+  background:linear-gradient(180deg,#fff6dd,#fbe9c2);border:2px dashed var(--line-strong);
+  border-radius:18px;padding:12px 14px;margin-bottom:16px;
+}
+.tweak-bar .tweak-title{font-weight:900;font-size:1rem;margin:0 0 9px;color:var(--red-dark)}
+.tweak-bar .tweak-btns{display:flex;flex-wrap:wrap;gap:9px}
+.tweak-bar .btn{background:#fffdf7;min-height:52px;padding:8px 15px;font-size:.98rem}
+
+/* 欄位 */
+.field{margin:16px 0 0}
+.field:first-of-type{margin-top:0}
+.field-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:900;font-size:1.02rem;margin-bottom:9px}
+.field-label small{font-weight:500;font-size:.82rem;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{
+  min-height:52px;padding:8px 18px;border-radius:999px;border:2px solid var(--line-strong);
+  background:#fffaf0;font-weight:800;font-size:1rem;color:var(--ink);
+}
+.chip[aria-pressed="true"]{background:var(--red);border-color:var(--red-dark);color:#fff6e2}
+.chip.occ[aria-pressed="true"]{background:#9a6a1c;border-color:#7b5212}
+.chip small{font-weight:600;opacity:.8;margin-left:4px;font-size:.82em}
+
+/* 底圖畫廊 */
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:4px}
+.theme-card{
+  position:relative;padding:0;border:3px solid transparent;border-radius:16px;overflow:hidden;
+  background:#ead7b2;text-align:center;line-height:1.25;box-shadow:0 3px 10px rgba(80,45,10,.12);
+}
+.theme-card img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .25s ease}
+.theme-card:hover img{transform:scale(1.04)}
+.theme-card .theme-info{display:block;padding:7px 4px 8px;background:#fffaf0}
+.theme-card .theme-name{display:block;font-weight:900;font-size:.94rem;color:var(--ink)}
+.theme-card .theme-tag{display:block;font-size:.74rem;color:var(--ink-2);font-weight:600}
+.theme-card[aria-pressed="true"]{border-color:var(--red);box-shadow:0 0 0 3px rgba(165,40,31,.22), 0 5px 14px rgba(80,45,10,.2)}
+.theme-card[aria-pressed="true"]::after{
+  content:"✓";position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;
+  background:var(--red);color:#fff;font-weight:900;display:grid;place-items:center;border:2px solid #fff3da;font-size:1rem;
+}
+.theme-note{
+  margin-top:12px;padding:11px 14px;border-radius:14px;background:#fff5df;border:1.5px solid var(--line);
+  font-size:.93rem;color:var(--ink-2);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;justify-content:space-between;
+}
+.theme-note b{color:var(--ink)}
+.theme-note .btn{min-height:46px;padding:6px 13px;font-size:.9rem}
+
+/* 選項卡片格 */
+.option-grid{display:grid;gap:10px}
+.option-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.option-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opt{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-height:88px;padding:10px 8px;border-radius:16px;border:2px solid var(--line-strong);
+  background:#fffaf0;text-align:center;line-height:1.32;
+}
+.opt b{font-size:1rem;font-weight:900}
+.opt small{font-size:.76rem;color:var(--ink-2);font-weight:600}
+.opt .opt-ico{font-size:1.35rem;line-height:1}
+.opt[aria-pressed="true"]{background:#fff0cf;border-color:var(--red);box-shadow:0 0 0 3px rgba(165,40,31,.18)}
+.opt[aria-pressed="true"] b{color:var(--red-dark)}
+.opt.big-only{min-height:64px;flex-direction:row;gap:8px}
+.opt.big-only small{display:none}
+
+/* 顏色圓點 */
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid rgba(0,0,0,.25);display:inline-block}
+.dot.gold{background:linear-gradient(135deg,#fff2b8,#f1ab31)}
+.dot.white{background:#fff}
+.dot.peach{background:#ffd9e0}
+.dot.red{background:#ff5446}
+
+/* 輸入框 */
+.text-input,.text-area{
+  width:100%;border:2px solid var(--line-strong);border-radius:15px;background:#fffdf8;
+  padding:13px 15px;font-size:1.08rem;font-weight:600;color:var(--ink);line-height:1.5;
+}
+.text-area{min-height:112px;resize:vertical}
+.text-input:focus,.text-area:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 4px rgba(165,40,31,.16)}
+.char-count{font-size:.8rem;color:var(--ink-2);font-weight:500}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.inline-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* 開關 */
+.toggle-row{display:flex;flex-wrap:wrap;gap:9px}
+.toggle{
+  display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:8px 15px;border-radius:14px;
+  border:2px solid var(--line-strong);background:#fffaf0;font-weight:800;font-size:.95rem;
+}
+.toggle .box{width:24px;height:24px;border-radius:7px;border:2px solid var(--line-strong);background:#fff;display:grid;place-items:center;font-size:1rem;color:#fff;font-weight:900;line-height:1}
+.toggle[aria-pressed="true"]{background:#fff0cf;border-color:var(--red)}
+.toggle[aria-pressed="true"] .box{background:var(--red);border-color:var(--red-dark)}
+
+/* 推薦祝福 */
+.sugg-list{display:grid;gap:10px}
+.sugg{
+  display:block;width:100%;text-align:left;padding:13px 16px;border-radius:16px;
+  border:2px solid var(--line-strong);background:#fffaf0;line-height:1.5;
+}
+.sugg:hover{background:#fff1d3}
+.sugg b{display:inline-block;font-size:1.08rem;font-weight:900;color:var(--red-dark);margin-right:8px}
+.sugg span{font-size:.98rem;font-weight:600;color:var(--ink)}
+.sugg[aria-pressed="true"]{border-color:var(--red);background:#fff0cf}
+
+/* 步驟切換（手機） */
+.step-nav-mobile{display:none;justify-content:space-between;gap:10px;margin-top:18px}
+.step-nav-mobile .btn{flex:1}
+
+/* 完成分享 */
+.done-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.guide-box{background:#fff5df;border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:14px}
+.guide-box h3{margin:0 0 8px;font-size:1.04rem}
+.guide-box ol{margin:0;padding-left:1.4em;font-size:.95rem}
+.guide-box li{margin:5px 0}
+.fav-list{display:grid;gap:9px;margin-top:8px}
+.fav-item{display:flex;align-items:center;gap:10px;background:#fff8e8;border:2px solid var(--line);border-radius:14px;padding:8px 10px}
+.fav-item img{width:52px;height:65px;object-fit:cover;border-radius:9px;flex:0 0 auto}
+.fav-item .fav-text{flex:1;min-width:0;font-size:.9rem;font-weight:700;line-height:1.35}
+.fav-item .fav-text small{display:block;font-weight:500;color:var(--ink-2);font-size:.78rem}
+.fav-item .btn{padding:8px 10px;min-height:44px;font-size:.85rem;flex:0 0 auto}
+.empty-note{font-size:.92rem;color:var(--ink-2);background:#fff8e8;border-radius:14px;padding:12px 14px;border:1.5px dashed var(--line-strong)}
+
+/* ---------- 人氣統計 ---------- */
+.section{max-width:1320px;margin:0 auto;padding:10px 22px 26px}
+.section-card{background:var(--paper);border:2px solid var(--line);border-radius:26px;padding:24px;box-shadow:var(--shadow)}
+.section-card > h2{margin:0 0 4px;font-family:"Kaiti TC","BiauKai","標楷體","Noto Serif TC",serif;font-size:1.6rem;letter-spacing:.06em;color:var(--red-dark)}
+.section-card > .sub{margin:0 0 18px;color:var(--ink-2);font-size:.94rem}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.stat-box h3{margin:0 0 10px;font-size:1.12rem}
+.bars{display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:6.4em 1fr 3.6em;gap:10px;align-items:center;font-size:.94rem;font-weight:700}
+.bar-track{height:18px;border-radius:999px;background:#f0e0bf;overflow:hidden;border:1px solid var(--line)}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#d99a3e,#b02a20)}
+.bar-row .num{text-align:right;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.theme-bars{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.theme-bars .bar-row{grid-template-columns:5.6em 1fr 2.6em;font-size:.88rem}
+.local-stat{margin-top:14px;background:#fff5df;border:2px dashed var(--line-strong);border-radius:16px;padding:13px 16px;font-size:.95rem}
+.local-stat b{color:var(--red-dark)}
+.method{margin-top:16px;font-size:.84rem;color:var(--ink-2);line-height:1.65}
+
+/* ---------- 調研摘要 ---------- */
+.research-card details{border:2px solid var(--line);border-radius:18px;background:#fffaf0;padding:0;margin-top:12px;overflow:hidden}
+.research-card summary{cursor:pointer;padding:15px 18px;font-weight:900;font-size:1.04rem;color:var(--red-dark);list-style-position:inside}
+.research-card details[open] summary{border-bottom:2px solid var(--line);background:#fff3d8}
+.research-body{padding:14px 18px 18px;font-size:.95rem}
+.research-body h4{margin:14px 0 4px;font-size:1rem;color:var(--red-dark)}
+.research-body h4:first-child{margin-top:0}
+.research-body p{margin:4px 0}
+.research-body ul{margin:4px 0;padding-left:1.3em}
+.research-body li{margin:3px 0}
+.research-body .src{font-size:.82rem;color:var(--ink-2);word-break:break-all}
+
+/* ---------- 頁尾 ---------- */
+.site-footer{border-top:3px solid var(--line-strong);background:#f4e4c2;padding:20px 22px 28px;font-size:.88rem;color:var(--ink-2);text-align:center}
+.site-footer p{margin:4px 0}
+.site-footer a{font-weight:700}
+
+/* ---------- 手機底部動作列 ---------- */
+.mobile-bar{display:none}
+.toast{
+  position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);z-index:200;
+  background:rgba(50,26,10,.94);color:#fff5e2;padding:13px 22px;border-radius:999px;
+  font-weight:800;font-size:1rem;opacity:0;pointer-events:none;transition:all .25s ease;
+  max-width:92vw;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+noscript{display:block;background:#ffe6d6;padding:14px;text-align:center;font-weight:700}
+
+/* ============================================================
+   響應式：平板與手機
+   ============================================================ */
+@media (max-width: 1120px){
+  .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width: 980px){
+  html{font-size:18px}
+  html.big-ui{--ui:21px}
+  .header-in{padding:8px 12px;gap:8px}
+  .brand{gap:9px}
+  .brand-seal{width:40px;height:40px;font-size:25px;border-radius:10px}
+  .brand h1{font-size:1.16rem;letter-spacing:.04em}
+  .brand p{font-size:.68rem;letter-spacing:.03em}
+  .header-actions{gap:5px}
+  .header-actions .btn{padding:6px 9px;min-height:44px;font-size:.86rem;white-space:nowrap;border-radius:12px}
+  .occ-in{padding:8px 14px;gap:7px}
+  .today{font-size:.88rem;white-space:normal;width:100%}
+  .upcoming{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .upcoming .label{display:none}
+  .occ-chip{min-height:44px;font-size:.88rem;padding:5px 13px}
+
+  .layout{display:block;padding:0 0 30px}
+  .preview-col{
+    position:sticky;top:0;z-index:40;
+    padding:9px 12px 8px;margin:0 0 12px;
+    background:linear-gradient(180deg, rgba(250,239,216,.98) 82%, rgba(250,239,216,0));
+    border-bottom:1px solid rgba(201,163,93,.4);
+  }
+  .stage-wrap{padding:7px;border-radius:18px;width:auto;margin:0 auto;max-width:100%;justify-content:center}
+  #card{width:auto;height:auto;max-height:36vh;max-width:100%;border-radius:10px}
+  .preview-meta{display:none}
+  .primary-actions,.mini-actions,.hint{display:none}
+
+  .control-col{padding:0 12px}
+  .steps{position:relative;margin-bottom:12px;gap:5px;padding:5px;border-radius:16px}
+  .step-btn{min-height:50px;font-size:.9rem;padding:4px 2px;border-radius:11px}
+  .panel{display:none;padding:16px 14px 18px;margin-bottom:12px;border-radius:20px}
+  .panel.active{display:block}
+  .panel-head h2{font-size:1.2rem}
+  .panel-num{width:38px;height:38px;font-size:1.08rem}
+  .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .theme-card .theme-name{font-size:.88rem}
+  .theme-card .theme-tag{font-size:.68rem}
+  .option-grid.three{grid-template-columns:1fr}
+  .option-grid.four{grid-template-columns:1fr 1fr}
+  .opt{min-height:66px;flex-direction:row;gap:10px;text-align:left;justify-content:flex-start;padding:10px 13px}
+  .opt small{display:none}
+  .option-grid.three .opt small{display:block;font-size:.78rem}
+  .option-grid.three .opt{flex-wrap:wrap}
+  .tweak-bar{padding:11px 10px}
+  .tweak-bar .tweak-btns{gap:8px}
+  .tweak-bar .btn{flex:1 1 44%;padding:8px 6px;font-size:.94rem;white-space:nowrap}
+  .two-col{grid-template-columns:1fr}
+  .step-nav-mobile{display:flex}
+  .done-actions{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr}
+  .theme-bars{grid-template-columns:1fr}
+  .section{padding:6px 12px 20px;scroll-margin-top:42vh}
+  .section-card{padding:18px 15px;border-radius:20px}
+
+  .mobile-bar{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;gap:8px;
+    padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+    background:rgba(255,250,240,.97);border-top:2px solid var(--line-strong);
+    box-shadow:0 -6px 20px rgba(80,45,10,.14);
+  }
+  .mobile-bar .btn{flex:1;min-height:58px;padding:8px 6px;font-size:1rem;border-radius:16px}
+  .mobile-bar .btn-primary{flex:1.15}
+  body{padding-bottom:92px}
+  .toast{bottom:104px}
+}
+@media (max-width: 440px){
+  html{font-size:17px}
+  .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .theme-card .theme-tag{display:none}
+  .brand p{display:none}
+  .brand h1{font-size:1.08rem}
+  .brand-seal{width:37px;height:37px;font-size:23px}
+  .header-actions .btn{padding:6px 7px;font-size:.82rem}
+  .step-btn{font-size:.92rem}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#controls">跳到製作區</a>
+
+<!-- ===== 頁首 ===== -->
+<header class="site-header">
+  <div class="header-in">
+    <div class="brand">
+      <span class="brand-seal" aria-hidden="true">福</span>
+      <div>
+        <h1>平安福卡</h1>
+        <p>長輩祝福圖卡產生器</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btnBig" class="btn btn-sm" aria-pressed="false" title="放大整個畫面的字">🔍 大字</button>
+      <a class="btn btn-sm" href="#research" title="使用說明與調研摘要">📖 說明</a>
+      <a class="btn btn-sm" href="#stats" title="主題人氣統計">📊 統計</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 應景列：今日與近期節氣節日 ===== -->
+<section class="occasion-bar" aria-label="今日日期與應景節氣節日">
+  <div class="occ-in">
+    <div class="today" id="todayInfo">載入日期中…</div>
+    <div class="upcoming" id="upcomingList"></div>
+  </div>
+</section>
+
+<noscript>這個產生器需要開啟 JavaScript 才能製作圖卡，請在瀏覽器設定中允許 JavaScript。</noscript>
+
+<!-- ===== 主版型 ===== -->
+<main class="layout">
+
+  <!-- 左：圖卡預覽 -->
+  <section class="preview-col" aria-label="圖卡預覽">
+    <div class="stage-wrap">
+      <canvas id="card" width="1080" height="1080" role="img" aria-label="祝福圖卡即時預覽"></canvas>
+    </div>
+    <p class="preview-meta" id="previewMeta">1080 × 1080 px｜即時預覽</p>
+
+    <div class="primary-actions">
+      <button class="btn btn-primary btn-xl" data-action="download">⬇ 儲存圖卡</button>
+      <button class="btn btn-gold btn-xl" data-action="share">📤 分享給親友</button>
+    </div>
+    <div class="mini-actions">
+      <button class="btn btn-soft" data-action="lucky">🎲 再換一張</button>
+      <button class="btn btn-soft" data-action="speak" id="btnSpeak">🔊 聽祝福</button>
+      <button class="btn btn-soft" data-action="fav" id="btnFav">☆ 收藏</button>
+    </div>
+    <p class="hint">圖卡以 1080 像素寬輸出 JPG，適合 LINE、Facebook、微信分享。<br>所有運算都在您的裝置完成，不會上傳任何資料。</p>
+  </section>
+
+  <!-- 右：製作步驟 -->
+  <section class="control-col" id="controls">
+
+    <!-- 快速修改：不喜歡第一版時 -->
+    <div class="tweak-bar" aria-label="不喜歡第一版？快速修改">
+      <p class="tweak-title">不喜歡第一版？沒關係，點一下就能改：</p>
+      <div class="tweak-btns">
+        <button class="btn" data-tweak="all">🎲 整張換一組</button>
+        <button class="btn" data-tweak="bg">🖼 只換底圖</button>
+        <button class="btn" data-tweak="words">💬 只換祝福語</button>
+        <button class="btn" data-tweak="style">🎨 換顏色</button>
+      </div>
+    </div>
+
+    <!-- 步驟導覽 -->
+    <nav class="steps" id="stepsNav" aria-label="製作步驟">
+      <button class="step-btn active" data-step="1" aria-current="step">① 底圖</button>
+      <button class="step-btn" data-step="2">② 祝福</button>
+      <button class="step-btn" data-step="3">③ 樣式</button>
+      <button class="step-btn" data-step="4">④ 分享</button>
+    </nav>
+
+    <!-- ====== 步驟 1：選底圖 ====== -->
+    <section class="panel active" data-panel="1" id="panel1" aria-labelledby="h-panel1">
+      <div class="panel-head">
+        <span class="panel-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="h-panel1">選一張喜歡的底圖</h2>
+          <p>點一下就能換圖，右邊（手機在上方）馬上預覽。</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>依照主題篩選</span><small>共 14 張底圖・6 大主題</small></div>
+        <div class="chips" id="catChips" role="group" aria-label="底圖主題分類"></div>
+      </div>
+
+      <div class="field">
+        <div class="gallery" id="gallery" role="group" aria-label="底圖選擇">
+          <button class="theme-card" data-theme="lotus" data-cat="花卉" aria-pressed="true">
+            <img src="assets/thumbs/lotus.jpg" data-bg="assets/bg/lotus.jpg" alt="蓮花晨光底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">蓮花晨光</span><span class="theme-tag">花卉・人氣 98</span></span>
+          </button>
+          <button class="theme-card" data-theme="sunrise" data-cat="風景" aria-pressed="false">
+            <img src="assets/thumbs/sunrise.jpg" data-bg="assets/bg/sunrise.jpg" alt="雲海日出底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">雲海日出</span><span class="theme-tag">風景・人氣 95</span></span>
+          </button>
+          <button class="theme-card" data-theme="landscape" data-cat="風景" aria-pressed="false">
+            <img src="assets/thumbs/landscape.jpg" data-bg="assets/bg/landscape.jpg" alt="青綠山水底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">青綠山水</span><span class="theme-tag">風景・人氣 90</span></span>
+          </button>
+          <button class="theme-card" data-theme="peony" data-cat="花卉" aria-pressed="false">
+            <img src="assets/thumbs/peony.jpg" data-bg="assets/bg/peony.jpg" alt="富貴牡丹底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">富貴牡丹</span><span class="theme-tag">花卉・人氣 88</span></span>
+          </button>
+          <button class="theme-card" data-theme="zen" data-cat="心靈" aria-pressed="false">
+            <img src="assets/thumbs/zen.jpg" data-bg="assets/bg/zen.jpg" alt="佛光禪蓮底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">佛光禪蓮</span><span class="theme-tag">心靈・人氣 86</span></span>
+          </button>
+          <button class="theme-card" data-theme="lantern" data-cat="節慶" aria-pressed="false">
+            <img src="assets/thumbs/lantern.jpg" data-bg="assets/bg/lantern.jpg" alt="新春燈籠底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">新春燈籠</span><span class="theme-tag">節慶・人氣 85</span></span>
+          </button>
+          <button class="theme-card" data-theme="plum" data-cat="花卉" aria-pressed="false">
+            <img src="assets/thumbs/plum.jpg" data-bg="assets/bg/plum.jpg" alt="紅梅報春底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">紅梅報春</span><span class="theme-tag">花卉・人氣 82</span></span>
+          </button>
+          <button class="theme-card" data-theme="cat" data-cat="萌寵" aria-pressed="false">
+            <img src="assets/thumbs/cat.jpg" data-bg="assets/bg/cat.jpg" alt="可愛橘貓底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">可愛橘貓</span><span class="theme-tag">萌寵・人氣 80</span></span>
+          </button>
+          <button class="theme-card" data-theme="tea" data-cat="生活" aria-pressed="false">
+            <img src="assets/thumbs/tea.jpg" data-bg="assets/bg/tea.jpg" alt="茶香晨光底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">茶香晨光</span><span class="theme-tag">生活・人氣 78</span></span>
+          </button>
+          <button class="theme-card" data-theme="sunflower" data-cat="花卉" aria-pressed="false">
+            <img src="assets/thumbs/sunflower.jpg" data-bg="assets/bg/sunflower.jpg" alt="向日葵田底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">向日葵田</span><span class="theme-tag">花卉・人氣 76</span></span>
+          </button>
+          <button class="theme-card" data-theme="maple" data-cat="風景" aria-pressed="false">
+            <img src="assets/thumbs/maple.jpg" data-bg="assets/bg/maple.jpg" alt="楓紅秋色底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">楓紅秋色</span><span class="theme-tag">風景・人氣 74</span></span>
+          </button>
+          <button class="theme-card" data-theme="sea" data-cat="風景" aria-pressed="false">
+            <img src="assets/thumbs/sea.jpg" data-bg="assets/bg/sea.jpg" alt="海邊晚霞底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">海邊晚霞</span><span class="theme-tag">風景・人氣 73</span></span>
+          </button>
+          <button class="theme-card" data-theme="rice" data-cat="風景" aria-pressed="false">
+            <img src="assets/thumbs/rice.jpg" data-bg="assets/bg/rice.jpg" alt="金色稻田底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">金色稻田</span><span class="theme-tag">風景・人氣 72</span></span>
+          </button>
+          <button class="theme-card" data-theme="tangyuan" data-cat="節慶" aria-pressed="false">
+            <img src="assets/thumbs/tangyuan.jpg" data-bg="assets/bg/tangyuan.jpg" alt="冬至湯圓底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">冬至湯圓</span><span class="theme-tag">節慶・人氣 70</span></span>
+          </button>
+        </div>
+        <div class="theme-note" id="themeNote"></div>
+      </div>
+
+      <div class="step-nav-mobile">
+        <button class="btn btn-primary" data-goto="2">下一步：選祝福 →</button>
+      </div>
+    </section>
+
+    <!-- ====== 步驟 2：選祝福 ====== -->
+    <section class="panel" data-panel="2" id="panel2" aria-labelledby="h-panel2">
+      <div class="panel-head">
+        <span class="panel-num" aria-hidden="true">2</span>
+        <div>
+          <h2 id="h-panel2">選一句想說的祝福</h2>
+          <p>應景節氣、節日自動推薦；也可以自己打字修改。</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>應景節氣與節日</span><small>依農曆與節氣自動計算</small></div>
+        <div class="chips" id="occasionChips" role="group" aria-label="應景節氣節日"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>日常問候類型</span><small>點選換整組祝福語</small></div>
+        <div class="chips" id="catChips2" role="group" aria-label="祝福語類型"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>為您推薦這幾句</span><button class="btn btn-soft btn-sm" id="btnMoreSugg" type="button">🔄 再換一批</button></div>
+        <div class="sugg-list" id="suggList"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>主標題（大字）</span><span class="char-count" id="titleCount"></span></div>
+        <input class="text-input" id="titleInput" type="text" maxlength="10" placeholder="例如：早安、平安健康、冬至安康" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>祝福內文</span><span class="char-count" id="bodyCount"></span></div>
+        <textarea class="text-area" id="bodyInput" maxlength="90" placeholder="每行一句，建議 2 行，每行 10 個字以內。例如：&#10;願您今天心情愉快&#10;身體健康，平安順心"></textarea>
+        <div class="inline-row" style="margin-top:10px">
+          <button class="btn btn-soft" id="btnNextPhrase" type="button">💬 換一句祝福</button>
+          <button class="btn btn-soft" data-action="speak" type="button">🔊 聽聽看</button>
+        </div>
+      </div>
+
+      <div class="step-nav-mobile">
+        <button class="btn" data-goto="1">← 上一步</button>
+        <button class="btn btn-primary" data-goto="3">下一步：調樣式 →</button>
+      </div>
+    </section>
+
+    <!-- ====== 步驟 3：調樣式 ====== -->
+    <section class="panel" data-panel="3" id="panel3" aria-labelledby="h-panel3">
+      <div class="panel-head">
+        <span class="panel-num" aria-hidden="true">3</span>
+        <div>
+          <h2 id="h-panel3">調整成自己的風格</h2>
+          <p>大小、顏色、位置都能改，改完馬上看到結果。</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>圖卡比例</span><small>不確定就選 1:1</small></div>
+        <div class="option-grid three" id="ratioGroup" role="group" aria-label="圖卡比例">
+          <button class="opt" data-ratio="1x1" aria-pressed="true"><span class="opt-ico">⬜</span><b>1:1 正方形</b><small>1080×1080・LINE 最百搭</small></button>
+          <button class="opt" data-ratio="4x5" aria-pressed="false"><span class="opt-ico">📱</span><b>4:5 直式</b><small>1080×1350・FB／IG 貼文</small></button>
+          <button class="opt" data-ratio="9x16" aria-pressed="false"><span class="opt-ico">🖼</span><b>9:16 全螢幕</b><small>1080×1920・限時動態</small></button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>字體風格</span></div>
+        <div class="option-grid three" id="fontGroup" role="group" aria-label="字體風格">
+          <button class="opt big-only" data-font="kai" aria-pressed="true"><b>楷書雅致</b></button>
+          <button class="opt big-only" data-font="song" aria-pressed="false"><b>宋體經典</b></button>
+          <button class="opt big-only" data-font="hei" aria-pressed="false"><b>黑體明亮</b></button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>文字顏色</span></div>
+        <div class="option-grid four" id="colorGroup" role="group" aria-label="文字顏色">
+          <button class="opt big-only" data-color="gold" aria-pressed="true"><span class="dot gold"></span><b>金黃</b></button>
+          <button class="opt big-only" data-color="white" aria-pressed="false"><span class="dot white"></span><b>雪白</b></button>
+          <button class="opt big-only" data-color="peach" aria-pressed="false"><span class="dot peach"></span><b>桃粉</b></button>
+          <button class="opt big-only" data-color="red" aria-pressed="false"><span class="dot red"></span><b>喜紅</b></button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>文字位置</span></div>
+        <div class="option-grid three" id="posGroup" role="group" aria-label="文字位置">
+          <button class="opt big-only" data-pos="top" aria-pressed="false"><b>⬆ 上方</b></button>
+          <button class="opt big-only" data-pos="center" aria-pressed="true"><b>● 置中</b></button>
+          <button class="opt big-only" data-pos="bottom" aria-pressed="false"><b>⬇ 下方</b></button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>字體大小</span></div>
+        <div class="option-grid three" id="sizeGroup" role="group" aria-label="字體大小">
+          <button class="opt big-only" data-size="std" aria-pressed="true"><b>標準</b></button>
+          <button class="opt big-only" data-size="big" aria-pressed="false"><b>大</b></button>
+          <button class="opt big-only" data-size="xl" aria-pressed="false"><b>特大</b></button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>背景遮罩</span><small>讓字更清楚</small></div>
+        <div class="option-grid three" id="maskGroup" role="group" aria-label="背景遮罩">
+          <button class="opt big-only" data-mask="soft" aria-pressed="true"><b>柔和</b></button>
+          <button class="opt big-only" data-mask="deep" aria-pressed="false"><b>較深</b></button>
+          <button class="opt big-only" data-mask="none" aria-pressed="false"><b>清爽</b></button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>署名與印章</span><small>可不填</small></div>
+        <div class="two-col">
+          <label><span style="font-size:.86rem;font-weight:700;color:var(--ink-2)">署名（顯示在圖卡下方）</span>
+            <input class="text-input" id="signerInput" type="text" maxlength="14" placeholder="例如：阿公 敬賀" autocomplete="off" style="margin-top:5px">
+          </label>
+          <label><span style="font-size:.86rem;font-weight:700;color:var(--ink-2)">印章文字（最多 4 字）</span>
+            <input class="text-input" id="sealInput" type="text" maxlength="4" placeholder="平安喜樂" autocomplete="off" style="margin-top:5px">
+          </label>
+        </div>
+        <div class="toggle-row" style="margin-top:12px">
+          <button class="toggle" data-toggle="showSeal" aria-pressed="true" type="button"><span class="box">✓</span>蓋印章</button>
+          <button class="toggle" data-toggle="showDate" aria-pressed="true" type="button"><span class="box">✓</span>顯示日期</button>
+          <button class="toggle" data-toggle="showLunar" aria-pressed="true" type="button"><span class="box">✓</span>顯示農曆</button>
+          <button class="toggle" data-toggle="frame" aria-pressed="true" type="button"><span class="box">✓</span>金色邊框</button>
+          <button class="toggle" data-toggle="showShare" aria-pressed="false" type="button"><span class="box">✓</span>加上「認同請分享」</button>
+        </div>
+      </div>
+
+      <div class="inline-row" style="margin-top:16px">
+        <button class="btn btn-soft" id="btnResetStyle" type="button">↩ 重設樣式</button>
+      </div>
+
+      <div class="step-nav-mobile">
+        <button class="btn" data-goto="2">← 上一步</button>
+        <button class="btn btn-primary" data-goto="4">下一步：完成分享 →</button>
+      </div>
+    </section>
+
+    <!-- ====== 步驟 4：完成分享 ====== -->
+    <section class="panel" data-panel="4" id="panel4" aria-labelledby="h-panel4">
+      <div class="panel-head">
+        <span class="panel-num" aria-hidden="true">4</span>
+        <div>
+          <h2 id="h-panel4">完成！把福氣傳出去</h2>
+          <p>儲存圖卡或直接分享，也可以先收藏再慢慢改。</p>
+        </div>
+      </div>
+
+      <div class="done-actions">
+        <button class="btn btn-primary btn-xl" data-action="download">⬇ 儲存圖卡（JPG）</button>
+        <button class="btn btn-gold btn-xl" data-action="share">📤 分享給親友</button>
+        <button class="btn btn-soft" data-action="copy">📋 複製祝福文字</button>
+        <button class="btn btn-soft" data-action="fav">☆ 收藏這張圖卡</button>
+      </div>
+
+      <div class="guide-box">
+        <h3>📖 怎麼傳給親友？</h3>
+        <ol>
+          <li><b>手機（iPhone／Android）：</b>按「分享給親友」，在跳出的選單選 <b>LINE</b>，再選親友或群組傳送。</li>
+          <li><b>電腦：</b>按「儲存圖卡」，把圖片下載到「下載」資料夾，再拖進 LINE 或 Facebook 聊天室。</li>
+          <li>如果手機沒有跳出分享選單，按「儲存圖卡」後，到 LINE 聊天室點「＋」→「相簿」選取剛剛的圖卡。</li>
+        </ol>
+      </div>
+
+      <div class="guide-box">
+        <h3>⭐ 我的收藏</h3>
+        <div class="fav-list" id="favList"></div>
+      </div>
+
+      <div class="guide-box" id="guide">
+        <h3>💡 轉發自動化小知識</h3>
+        <p style="margin:0;font-size:.93rem">手機端已能用系統分享選單「一鍵分享」到 LINE；若想<b>每天自動發送</b>節氣圖卡，可透過 LINE 官方帳號（Messaging API）定時推播，但只限加好友的對象或邀請機器人入群，且平台不允許模擬真人自動轉傳私人聊天室。詳見下方「調研摘要」。</p>
+      </div>
+
+      <div class="step-nav-mobile">
+        <button class="btn" data-goto="3">← 上一步</button>
+        <button class="btn btn-soft" data-action="lucky">🎲 再做一張</button>
+      </div>
+    </section>
+  </section>
+</main>
+
+<!-- ===== 人氣統計 ===== -->
+<section class="section" id="stats" aria-labelledby="h-stats">
+  <div class="section-card">
+    <h2 id="h-stats">📊 長輩最愛的主題人氣榜</h2>
+    <p class="sub">整理自長輩圖文化報導與網路觀察的「人氣指數」（非正式民調）；下方另有您在本機製作圖卡的實際統計。</p>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <h3>主題類別人氣</h3>
+        <div class="bars" id="catBars"></div>
+      </div>
+      <div class="stat-box">
+        <h3>14 張底圖人氣指數</h3>
+        <div class="theme-bars" id="themeBars"></div>
+      </div>
+    </div>
+    <div class="local-stat" id="localStat">本機統計載入中…</div>
+    <p class="method">
+      說明：人氣指數依文化研究與媒體報導歸納——花卉（蓮花、牡丹、梅花等）與山水風景是長輩圖最常見的底圖，其次為佛像／觀音等心靈祈福、節慶應景與可愛寵物、茶具生活景物。指數僅供挑圖參考，不代表嚴謹調查結果；本頁的「本機使用統計」只存在您的裝置，不會上傳。
+    </p>
+  </div>
+</section>
+
+<!-- ===== 調研摘要 ===== -->
+<section class="section" id="research" aria-labelledby="h-research">
+  <div class="section-card research-card">
+    <h2 id="h-research">📚 調研摘要：什麼是「老人祝福圖卡」？</h2>
+    <p class="sub">完整圖文報告請見 GitHub 專案的 README.md。以下為設計本工具時的重點歸納。</p>
+
+    <details open>
+      <summary>1. 形制：長輩圖通常長什麼樣子？</summary>
+      <div class="research-body">
+        <p>「長輩圖」又稱「早安圖」，是台灣與華人熟齡族群在 LINE、Facebook、微信上互相問安的圖片：圖案方正、顏色鮮豔，常以蓮花、牡丹等花卉、山水日出、佛像觀音、茶具、可愛動物為底圖，上面疊加醒目的祝福文字（常見「早安」「平安喜樂」「認同請分享」）。它源自社區電腦班與免費修圖軟體（如 PhotoCap）時代，在長輩手中成為表達關心的「數位關懷」儀式；研究也發現，分享與製作長輩圖和熟齡族的成功老化、傳播科技增能感有正向關聯。</p>
+        <p class="src">來源：StoryStudio〈認同請分享：「早安圖」與「長輩圖」的視覺文化大解析〉、Wikipedia「表情包」、Taiwan.md〈長輩圖〉、TANDF〈Memes of Care〉、〈初探長輩圖的分享與製作對成功老化之影響〉（N=504）。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>2. 比例與尺寸：哪一種最適合社群傳播？</summary>
+      <div class="research-body">
+        <p>早安圖多為<b>正方形或長條形</b>，方便手機縮放；FB／IG 與 LINE 分享則以三種比例最實用：</p>
+        <ul>
+          <li><b>1:1（1080×1080）</b>：LINE 群組與對話最百搭，不裁切。</li>
+          <li><b>4:5（1080×1350）</b>：Facebook、Instagram 貼文能佔最大版面。</li>
+          <li><b>9:16（1080×1920）</b>：限時動態、Story 全螢幕。</li>
+        </ul>
+        <p>文字要大：主標約畫面寬度的 1/6、內文至少 48–72px（以 1080 寬計），並加描邊或暗角，確保在手機上不戴老花眼鏡也看得清楚。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>3. 轉發自動化：可以自動轉傳嗎？</summary>
+      <div class="research-body">
+        <ul>
+          <li><b>手機一鍵分享（已內建）</b>：用 Web Share API 呼叫系統分享選單，可直接把圖卡檔案傳給 LINE 好友或群組；電腦版 Firefox 不支援，改為下載圖卡。</li>
+          <li><b>自動定時推播（可行但有限制）</b>：用 LINE 官方帳號 Messaging API 可排程把節氣圖卡推給「加好友」的人或「邀請官方帳號加入」的群組；免費方案每月群發上限 200 則。</li>
+          <li><b>不能做也不該做</b>：模擬真人自動轉傳到私人 LINE／微信聊天室，違反平台規範且有隱私風險；一鍵分享後由本人按下傳送，是最安全的自動化界線。</li>
+        </ul>
+        <p class="src">來源：MDN Navigator.share()、LINE Developers Messaging API 文件、LINE 官方帳號支援中心。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>4. 祝福詞庫怎麼選？</summary>
+      <div class="research-body">
+        <p>本工具詞庫共 131 句（日常 51 句＋節氣節日 80 句），依七項原則編寫：正向簡短、口語好念、押韻順口、不談政治宗教爭議、不誇大療效、字數配合版面（主標 2–4 字、內文 2 行各 10 字內）、用語體貼（例如重陽節用「安康、健康長壽」代替「快樂」）。日常分為早安問候、平安健康、喜樂感恩、家庭親情、老友問候、晚安祝福、生日祝壽、心靈勵志，另備 24 節氣與 14 個農曆、國曆節日應景詞。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>5. 節氣與農曆節日：怎麼自動應景？</summary>
+      <div class="research-body">
+        <p>網頁載入時以 <b>lunar-javascript</b> 在瀏覽器端計算農曆與 24 節氣（不連網、不收集資料），自動列出未來 60 天內的節氣與節日：春節、元宵、龍抬頭、清明、端午、七夕、中元、中秋、重陽、臘八、冬至、除夕、尾牙，以及國曆的元旦、母親節、父親節。點一下應景按鈕，就自動換好底圖、主標、祝福語與印章。例如 2026 年冬至為 12 月 22 日。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>6. 不喜歡第一版怎麼辦？與適老化設計</summary>
+      <div class="research-body">
+        <ul>
+          <li><b>一鍵重來</b>：「再換一張」隨機換整組；也能只換底圖、只換祝福語、只換顏色。</li>
+          <li><b>逐步引導</b>：四個大步驟、每步驟只做一件事；手機下方固定「換一張／儲存／分享」大按鈕。</li>
+          <li><b>看得清楚</b>：基本字級 19px、可開「大字模式」；主要按鈕高 54–64px；對比度高。</li>
+          <li><b>不用打字也能用</b>：全部用點選；想寫自己的話再輸入，還能「聽祝福」朗讀。</li>
+          <li><b>不會白做工</b>：每次修改即時預覽、自動記住上次設定，可收藏喜歡的版本。</li>
+        </ul>
+        <p class="src">參考：工信部《移動互聯網應用（APP）適老化通用設計規範》（主要文字 ≥18pt、按鈕 ≥44–60pt、對比度 ≥4.5:1）；PMC〈Design Guidelines of Mobile Apps for Older Adults〉。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>7. 主題統計與底圖多元化</summary>
+      <div class="research-body">
+        <p>依報導與文化研究歸納：花卉約 34%、風景約 30%、心靈祈福約 12%、節慶應景約 10%、萌寵約 8%、生活雅趣約 6%。本工具據此提供 14 張原創底圖（蓮花、牡丹、梅花、向日葵、雲海日出、青綠山水、楓紅、海邊晚霞、金色稻田、佛光禪蓮、茶香、橘貓、新春燈籠、冬至湯圓），並在下方即時統計您最常使用的主題，做為未來擴充依據。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p><b>平安福卡｜長輩祝福圖卡產生器</b>・免費開源・MIT License</p>
+  <p>所有圖卡都在您的瀏覽器裡製作，文字與設定只存在本機，不會上傳到任何伺服器。</p>
+  <p><a href="https://github.com/tmnfjk6m-max/elder-blessing-card" target="_blank" rel="noopener">GitHub 專案與完整調研報告</a></p>
+</footer>
+
+<!-- 手機底部固定動作列 -->
+<div class="mobile-bar" role="group" aria-label="快速動作">
+  <button class="btn btn-soft" data-action="lucky">🎲 換一張</button>
+  <button class="btn btn-primary" data-action="download">⬇ 儲存</button>
+  <button class="btn btn-gold" data-action="share">📤 分享</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/lunar.js"></script>
+<script>
+/* ============================================================
+   平安福卡｜長輩祝福圖卡產生器
+   純前端、無伺服器：文字與設定只存在瀏覽器 localStorage
+   ============================================================ */
+window.__errs = [];
+window.addEventListener('error', function (e) { window.__errs.push(String(e.message || e.error || 'error')); });
+
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const SITE_URL = 'https://tmnfjk6m-max.github.io/elder-blessing-card/';
+
+/* ---------- 底圖主題資料（人氣指數依文化研究與網路觀察歸納，非正式民調） ---------- */
+const THEME_META = {
+  lotus: { name: '蓮花晨光', cat: '花卉', pop: 98, meaning: '蓮花象徵清淨祥和，是長輩圖最經典的主題。', rec: { t: '早安', b: ['願您今天心情愉快', '身體健康，平安順心'] }, banks: ['morning', 'health', 'joy'] },
+  sunrise: { name: '雲海日出', cat: '風景', pop: 95, meaning: '日出雲海代表光明與新希望，最適合早安問候。', rec: { t: '早安', b: ['太陽出來了，好運也來了', '祝您今天精神飽滿，萬事如意'] }, banks: ['morning', 'health', 'wisdom'] },
+  landscape: { name: '青綠山水', cat: '風景', pop: 90, meaning: '山水畫意境悠然，寓意福壽綿長、心寬自在。', rec: { t: '平安喜樂', b: ['願您闔家平安，事事順心', '平安喜樂，福氣滿堂'] }, banks: ['health', 'wisdom', 'family'] },
+  peony: { name: '富貴牡丹', cat: '花卉', pop: 88, meaning: '牡丹象徵富貴吉祥、花開富貴，喜氣又大方。', rec: { t: '花開富貴', b: ['願您福氣滿堂，好運連連', '身體健康，萬事如意'] }, banks: ['joy', 'health', 'birthday'] },
+  zen: { name: '佛光禪蓮', cat: '心靈', pop: 86, meaning: '佛光與蓮花象徵平安祈福，適合祝禱與靜心問候。', rec: { t: '平安喜樂', b: ['願您無憂無慮，自在安康', '心靜平安，福慧增長'] }, banks: ['health', 'wisdom', 'joy'] },
+  lantern: { name: '新春燈籠', cat: '節慶', pop: 85, meaning: '紅燈籠與梅花是年節最應景的喜氣底圖。', rec: { t: '新年快樂', b: ['新春大吉，萬事如意', '願您闔家平安，福壽安康'] }, banks: ['joy', 'family', 'health'] },
+  plum: { name: '紅梅報春', cat: '花卉', pop: 82, meaning: '梅花堅毅報春，象徵愈冷愈開花的精神與新氣象。', rec: { t: '平安健康', b: ['願您身體康健，福壽綿長', '平安是福，健康是金'] }, banks: ['health', 'morning', 'wisdom'] },
+  cat: { name: '可愛橘貓', cat: '萌寵', pop: 80, meaning: '圓滾滾的橘貓療癒又招財，最能逗長輩開心。', rec: { t: '早安', b: ['一聲早安，一份牽掛', '願您吃得好、睡得香、天天開心'] }, banks: ['morning', 'joy', 'health'] },
+  tea: { name: '茶香晨光', cat: '生活', pop: 78, meaning: '一壺熱茶代表悠閒與情誼，適合老友問候。', rec: { t: '早安', b: ['泡壺好茶，等您來聊聊天', '願您健康順心，笑口常開'] }, banks: ['friends', 'morning', 'wisdom'] },
+  sunflower: { name: '向日葵田', cat: '花卉', pop: 76, meaning: '向日葵向陽而生，充滿活力與正能量。', rec: { t: '早安', b: ['新的一天，新的祝福', '願您健康長壽，闔家平安'] }, banks: ['morning', 'joy', 'health'] },
+  maple: { name: '楓紅秋色', cat: '風景', pop: 74, meaning: '楓紅秋意最適合重陽、秋分等秋季時節。', rec: { t: '秋日安康', b: ['秋意漸濃，祝福更濃', '願您平安順心，笑口常開'] }, banks: ['joy', 'wisdom', 'health'] },
+  sea: { name: '海邊晚霞', cat: '風景', pop: 73, meaning: '晚霞海景寧靜寬心，適合晚安問候與中秋時節。', rec: { t: '晚安', b: ['今天辛苦了', '願您一夜好眠，明天精神滿滿'] }, banks: ['evening', 'joy', 'family'] },
+  rice: { name: '金色稻田', cat: '風景', pop: 72, meaning: '金黃稻浪代表豐收與知足，充滿鄉土親切感。', rec: { t: '感恩有您', b: ['知足常樂，平安是福', '願您每天都有好心情'] }, banks: ['joy', 'health', 'family'] },
+  tangyuan: { name: '冬至湯圓', cat: '節慶', pop: 70, meaning: '一碗湯圓象徵團圓暖冬，最適合冬至與年節。', rec: { t: '冬至安康', b: ['冬至大如年，吃碗湯圓團圓', '願您闔家平安，健康長伴'] }, banks: ['family', 'joy', 'health'] }
+};
+const BG_PATHS = {};
+
+/* ---------- 日常祝福語詞庫 ---------- */
+const BANKS = {
+  morning: { name: '早安問候', items: [
+    { t: '早安', b: ['美好的一天，從我的問候開始', '願您心情愉快，身體健康'] },
+    { t: '早安', b: ['晨光正好，微風不燥', '願您今天平安順心，笑容滿面'] },
+    { t: '早安', b: ['一聲早安，一份牽掛', '願您吃得好、睡得香、天天開心'] },
+    { t: '早安', b: ['太陽出來了，好運也來了', '祝您今天精神飽滿，萬事如意'] },
+    { t: '早安', b: ['新的一天，新的祝福', '願您健康長壽，闔家平安'] },
+    { t: '早安', b: ['早上好！記得喝杯溫水', '願您神清氣爽，福氣滿滿'] },
+    { t: '早安', b: ['歲月靜好，問候送到', '願您今天順心如意，平安喜樂'] },
+    { t: '早安', b: ['有緣相逢，真心問候', '願您天天好心情，日日都平安'] },
+    { t: '午安', b: ['記得吃午餐，歇一會兒', '願您午安，身體健康'] },
+    { t: '早安', b: ['鳥語花香，晨光圍繞', '願您今天好事連連，笑口常開'] }
+  ]},
+  health: { name: '平安健康', items: [
+    { t: '平安健康', b: ['平安是福，健康是金', '願您身體康健，福壽綿長'] },
+    { t: '身體健康', b: ['千好萬好，不如身體好', '願您笑口常開，健康常在'] },
+    { t: '平安喜樂', b: ['願您闔家平安，事事順心', '平安喜樂，福氣滿堂'] },
+    { t: '健康長壽', b: ['福如東海，壽比南山', '願您年年有今日，歲歲有今朝'] },
+    { t: '萬事如意', b: ['願您心想事成，事事如意', '好運連連，福星高照'] },
+    { t: '福壽安康', b: ['松鶴延年，福壽安康', '願您身體硬朗，笑口常開'] },
+    { t: '平安是福', b: ['知足常樂，平安是福', '願您每天都有好心情'] },
+    { t: '順心如意', b: ['願您煩惱少少，快樂多多', '身體健康，萬事順心'] }
+  ]},
+  joy: { name: '喜樂感恩', items: [
+    { t: '感恩有您', b: ['感謝生命中有您', '願您平安喜樂，幸福長伴'] },
+    { t: '知足常樂', b: ['心寬一寸，路寬一丈', '願您每天笑呵呵，福氣自然來'] },
+    { t: '歡喜自在', b: ['笑一笑，十年少', '願您歡喜過每一天，自在又逍遙'] },
+    { t: '幸福滿滿', b: ['願您被幸福包圍，被快樂追隨', '日子甜甜，好運連連'] },
+    { t: '福氣滿滿', b: ['福氣到，好運到', '願您天天驚喜，日日開心'] },
+    { t: '心靜平安', b: ['心靜自然涼，放下就是福', '願您無憂無慮，自在安康'] },
+    { t: '花開富貴', b: ['花開富貴，竹報平安', '願您福氣滿堂，好運連連'] },
+    { t: '善緣廣結', b: ['心存善念，福報自來', '願您廣結善緣，處處逢貴人'] }
+  ]},
+  family: { name: '家庭親情', items: [
+    { t: '闔家平安', b: ['願我們一家人平安健康', '和樂融融，幸福美滿'] },
+    { t: '親情問候', b: ['天氣多變，記得添衣', '願您一切安好，有空常聯絡'] },
+    { t: '天倫之樂', b: ['兒孫滿堂，笑聲滿屋', '願您享盡天倫之樂，福氣綿綿'] },
+    { t: '家和人興', b: ['家和萬事興', '願您闔家歡樂，平安順心'] },
+    { t: '想念您', b: ['一通電話，一聲問候', '願您知道，我們一直都在'] },
+    { t: '兒孫孝順', b: ['願您兒孫孝順，家庭和樂', '每天都過得踏實又幸福'] }
+  ]},
+  friends: { name: '老友問候', items: [
+    { t: '老友早安', b: ['老朋友，近來可好？', '願您身體康健，天天開心'] },
+    { t: '友誼長存', b: ['世間緣分最可貴', '願我們的友誼長長久久'] },
+    { t: '有空來坐', b: ['泡壺好茶，等您來聊聊天', '願您健康順心，笑口常開'] },
+    { t: '問候老友', b: ['歲月帶不走真情', '願您平安順遂，快樂常伴'] },
+    { t: '以茶會友', b: ['一杯清茶，一份情誼', '願您日子清閒，身心安康'] }
+  ]},
+  evening: { name: '晚安祝福', items: [
+    { t: '晚安', b: ['今天辛苦了', '願您一夜好眠，明天精神滿滿'] },
+    { t: '晚安', b: ['夜色溫柔，燈火可親', '願您夢裡香甜，平安入眠'] },
+    { t: '晚安', b: ['放下今天的煩惱', '願您睡個好覺，明天更好'] },
+    { t: '晚安', b: ['月亮代表我的心', '祝您晚安，好夢連連'] }
+  ]},
+  birthday: { name: '生日祝壽', items: [
+    { t: '生日快樂', b: ['祝您福如東海，壽比南山', '生日快樂，健康長壽'] },
+    { t: '福壽雙全', b: ['願您松鶴延年，福壽雙全', '年年有今日，歲歲有今朝'] },
+    { t: '壽星高照', b: ['祝您壽星高照，身體硬朗', '笑口常開，幸福滿堂'] },
+    { t: '不老松', b: ['願您像不老松一樣硬朗', '天天開心，歲歲平安'] }
+  ]},
+  wisdom: { name: '心靈勵志', items: [
+    { t: '心寬是福', b: ['放下執念，心寬路就寬', '願您平安自在，歡喜無憂'] },
+    { t: '活在當下', b: ['不念過去，不畏將來', '珍惜眼前，歡喜過好每一天'] },
+    { t: '笑看人生', b: ['人生沒有過不去的坎', '願您笑看風雨，泰然自若'] },
+    { t: '知足惜福', b: ['知足的人最富有', '惜福的人最有福'] },
+    { t: '善念長存', b: ['心存善念，天必佑之', '願您一生平安，福慧雙修'] },
+    { t: '慢活人生', b: ['日子不急，慢慢走', '願您身體安康，心情舒暢'] }
+  ]}
+};
+const BANK_ORDER = [
+  { key: 'morning', name: '早安問候', icon: '☀️' },
+  { key: 'health', name: '平安健康', icon: '🍎' },
+  { key: 'joy', name: '喜樂感恩', icon: '😊' },
+  { key: 'family', name: '家庭親情', icon: '🏠' },
+  { key: 'friends', name: '老友問候', icon: '🍵' },
+  { key: 'evening', name: '晚安祝福', icon: '🌙' },
+  { key: 'birthday', name: '生日祝壽', icon: '🎂' },
+  { key: 'wisdom', name: '心靈勵志', icon: '🌿' }
+];
+
+/* ---------- 24 節氣與民俗節日應景詞庫 ---------- */
+const OCCASIONS = {
+  /* 24 節氣 */
+  '立春': { kind: 'term', theme: 'plum', seal: '春暖花開', items: [
+    { t: '立春', b: ['一年之計在於春', '願您新春新氣象，平安又順心'] },
+    { t: '立春', b: ['春回大地，萬物復甦', '願您身體健康，福氣滿滿'] } ] },
+  '雨水': { kind: 'term', theme: 'landscape', seal: '平安喜樂', items: [
+    { t: '雨水', b: ['春雨綿綿，潤物無聲', '願您平安順心，健康常伴'] },
+    { t: '雨水', b: ['雨水時節，記得添衣帶傘', '願您日日安好，事事順心'] } ] },
+  '驚蟄': { kind: 'term', theme: 'sunflower', seal: '好運連連', items: [
+    { t: '驚蟄', b: ['春雷一響，萬物復甦', '願您精神飽滿，好運連連'] },
+    { t: '驚蟄', b: ['驚蟄到，福氣到', '願您身體康健，笑口常開'] } ] },
+  '春分': { kind: 'term', theme: 'peony', seal: '平安喜樂', items: [
+    { t: '春分', b: ['春色正中分，祝福正當時', '願您平安喜樂，萬事順意'] },
+    { t: '春分', b: ['日夜平分，健康滿分', '願您天天開心，好運加倍'] } ] },
+  '清明': { kind: 'term', theme: 'landscape', seal: '闔家平安', items: [
+    { t: '清明', b: ['慎終追遠，感念親恩', '願您闔家平安，身心安康'] },
+    { t: '清明', b: ['清明時節，思念綿綿', '願所愛之人皆安好，天上人間共平安'] },
+    { t: '清明', b: ['清明春光好，踏青正當時', '願您平安順心，身體健康'] } ] },
+  '穀雨': { kind: 'term', theme: 'tea', seal: '平安健康', items: [
+    { t: '穀雨', b: ['穀雨春光曉，山川黛色青', '願您平安順遂，健康長伴'] },
+    { t: '穀雨', b: ['雨生百穀，福滿人間', '願您財源廣進，闔家安康'] } ] },
+  '立夏': { kind: 'term', theme: 'lotus', seal: '清涼安康', items: [
+    { t: '立夏', b: ['立夏到，好運到', '願您心靜自然涼，健康又順心'] },
+    { t: '立夏', b: ['告別春天，迎接盛夏', '願您活力滿滿，笑口常開'] } ] },
+  '小滿': { kind: 'term', theme: 'sunflower', seal: '小滿即安', items: [
+    { t: '小滿', b: ['小滿勝萬全，知足就是福', '願您生活美滿，健康平安'] },
+    { t: '小滿', b: ['麥穗漸滿，幸福漸濃', '願您事事順心，好運滿滿'] } ] },
+  '芒種': { kind: 'term', theme: 'rice', seal: '豐收滿滿', items: [
+    { t: '芒種', b: ['芒種忙種，種下好運', '願您收穫滿滿，福氣連連'] },
+    { t: '芒種', b: ['仲夏時節，記得補充水分', '願您身體安康，清涼一夏'] } ] },
+  '夏至': { kind: 'term', theme: 'lotus', seal: '清涼一夏', items: [
+    { t: '夏至', b: ['夏至到，記得吃碗麵', '願您順順利利，健康長伴'] },
+    { t: '夏至', b: ['日長夜短，祝福更長', '願您清涼一夏，平安自在'] } ] },
+  '小暑': { kind: 'term', theme: 'lotus', seal: '心靜自然涼', items: [
+    { t: '小暑', b: ['小暑至，祝福到', '願您心靜如水，清涼安康'] },
+    { t: '小暑', b: ['暑氣漸盛，記得多喝水', '願您神清氣爽，平安順心'] } ] },
+  '大暑': { kind: 'term', theme: 'sea', seal: '平安健康', items: [
+    { t: '大暑', b: ['大暑到，心靜自然涼', '願您平安健康，清涼度夏'] },
+    { t: '大暑', b: ['熱在三伏，祝福最真', '願您笑口常開，身體安康'] } ] },
+  '立秋': { kind: 'term', theme: 'rice', seal: '秋日安康', items: [
+    { t: '立秋', b: ['秋風起，好運來', '願您秋日安康，收穫滿滿'] },
+    { t: '立秋', b: ['立秋到，記得貼秋膘', '願您身體硬朗，心情舒暢'] } ] },
+  '處暑': { kind: 'term', theme: 'sea', seal: '平安喜樂', items: [
+    { t: '處暑', b: ['處暑到，暑氣消', '願您清涼自在，平安喜樂'] },
+    { t: '處暑', b: ['秋高氣爽，祝福送上', '願您身體康健，萬事順心'] } ] },
+  '白露': { kind: 'term', theme: 'rice', seal: '平安健康', items: [
+    { t: '白露', b: ['白露到，記得早晚添衣', '願您平安健康，日日開心'] },
+    { t: '白露', b: ['露從今夜白，祝福送心懷', '願您秋冬溫暖，倍加安康'] } ] },
+  '秋分': { kind: 'term', theme: 'maple', seal: '豐收滿滿', items: [
+    { t: '秋分', b: ['秋分到，豐收忙', '願您收穫滿滿，好運連連'] },
+    { t: '秋分', b: ['日夜平分，祝福滿分', '願您平安喜樂，身體健康'] } ] },
+  '寒露': { kind: 'term', theme: 'maple', seal: '平安健康', items: [
+    { t: '寒露', b: ['寒露至，記得添衣保暖', '願您健康常伴，溫暖一秋'] },
+    { t: '寒露', b: ['秋意漸濃，祝福更濃', '願您平安順心，笑口常開'] } ] },
+  '霜降': { kind: 'term', theme: 'maple', seal: '事事如意', items: [
+    { t: '霜降', b: ['霜降到，好柿連連', '願您事事如意，健康平安'] },
+    { t: '霜降', b: ['霜降時節，早晚轉涼', '願您添衣保暖，身體安康'] } ] },
+  '立冬': { kind: 'term', theme: 'tangyuan', seal: '冬日安康', items: [
+    { t: '立冬', b: ['立冬補冬，補嘴空', '願您健康過冬，平安順心'] },
+    { t: '立冬', b: ['冬序啟，萬物藏', '願您心暖身安，福氣滿滿'] } ] },
+  '小雪': { kind: 'term', theme: 'plum', seal: '平安喜樂', items: [
+    { t: '小雪', b: ['小雪到了，天冷記得多穿衣', '願您心存暖陽，日日安康'] },
+    { t: '小雪', b: ['小雪至，祝福到', '願您平安喜樂，冬日溫暖'] } ] },
+  '大雪': { kind: 'term', theme: 'plum', seal: '平安健康', items: [
+    { t: '大雪', b: ['大雪紛飛，祝福相隨', '願您健康平安，暖心過冬'] },
+    { t: '大雪', b: ['大雪到，吃好穿暖', '願您幸福安康，萬事順遂'] } ] },
+  '冬至': { kind: 'term', theme: 'tangyuan', seal: '冬至安康', items: [
+    { t: '冬至安康', b: ['冬至大如年，吃碗湯圓團圓', '願您闔家平安，健康長伴'] },
+    { t: '冬至福至', b: ['冬至到，湯圓圓', '願您身體健康，幸福滿滿'] },
+    { t: '冬至', b: ['冬至過，一陽生', '願您歲歲安康，事事順心'] } ] },
+  '小寒': { kind: 'term', theme: 'plum', seal: '平安健康', items: [
+    { t: '小寒', b: ['小寒到，記得保暖', '願您健康平安，溫暖過冬'] },
+    { t: '小寒', b: ['小寒勝大寒，問候暖人心', '願您身體硬朗，諸事順心'] } ] },
+  '大寒': { kind: 'term', theme: 'lantern', seal: '平安喜樂', items: [
+    { t: '大寒', b: ['大寒到，年味濃', '願您平安喜樂，迎接新年'] },
+    { t: '大寒', b: ['寒冬將盡，春日可期', '願您健康順心，福氣滿滿'] } ] },
+
+  /* 農曆民俗節日 */
+  '春節': { kind: 'lunar', month: 1, day: 1, theme: 'lantern', seal: '新年快樂', items: [
+    { t: '新年快樂', b: ['新春大吉，萬事如意', '願您闔家平安，福壽安康'] },
+    { t: '恭賀新禧', b: ['恭喜恭喜，新年好', '願您財源廣進，健康長壽'] },
+    { t: '新春吉祥', b: ['炮竹一聲除舊歲', '願您年年有餘，歲歲平安'] } ] },
+  '元宵節': { kind: 'lunar', month: 1, day: 15, theme: 'lantern', seal: '花好月圓', items: [
+    { t: '元宵節快樂', b: ['元宵吃湯圓，月圓人團圓', '願您闔家平安，幸福滿滿'] },
+    { t: '元宵佳節', b: ['花好月圓人團圓', '願您心想事成，好運連連'] } ] },
+  '龍抬頭': { kind: 'lunar', month: 2, day: 2, theme: 'sunrise', seal: '鴻運當頭', items: [
+    { t: '龍抬頭', b: ['二月二，龍抬頭', '願您鴻運當頭，健康長壽'] },
+    { t: '龍抬頭', b: ['龍抬頭，好兆頭', '願您事事順心，福氣滿滿'] } ] },
+  '端午節': { kind: 'lunar', month: 5, day: 5, theme: 'lotus', seal: '端午安康', items: [
+    { t: '端午安康', b: ['端午佳節，粽葉飄香', '願您闔家平安，健康順遂'] },
+    { t: '端午節快樂', b: ['吃粽子，戴香包', '願您驅邪避凶，平安一夏'] } ] },
+  '七夕': { kind: 'lunar', month: 7, day: 7, theme: 'sea', seal: '幸福美滿', items: [
+    { t: '七夕快樂', b: ['願天下有情人終成眷屬', '願您與所愛之人相伴到老'] },
+    { t: '七夕', b: ['執子之手，與子偕老', '願您幸福美滿，情誼長存'] } ] },
+  '中元節': { kind: 'lunar', month: 7, day: 15, theme: 'zen', seal: '闔家平安', items: [
+    { t: '中元平安', b: ['中元時節，慎終追遠', '願您闔家平安，福壽安康'] },
+    { t: '中元節', b: ['心存善念，闔家平安', '願您平安順遂，事事順心'] } ] },
+  '中秋節': { kind: 'lunar', month: 8, day: 15, theme: 'sea', seal: '花好月圓', items: [
+    { t: '中秋節快樂', b: ['月圓人團圓，中秋共此時', '願您闔家歡樂，平安健康'] },
+    { t: '中秋佳節', b: ['但願人長久，千里共嬋娟', '願您幸福美滿，身體安康'] },
+    { t: '中秋', b: ['月到中秋分外明', '願您人圓事圓，心想事成'] } ] },
+  '重陽節': { kind: 'lunar', month: 9, day: 9, theme: 'maple', seal: '重陽安康', items: [
+    { t: '重陽安康', b: ['九九重陽，久久安康', '願您健康長壽，福壽綿長'] },
+    { t: '重陽敬老', b: ['歲歲重陽，今又重陽', '願天下長輩平安康健，福壽綿長'] } ] },
+  '臘八節': { kind: 'lunar', month: 12, day: 8, theme: 'tangyuan', seal: '臘八安康', items: [
+    { t: '臘八節', b: ['臘八粥香，年味漸濃', '願您平安喜樂，健康順遂'] },
+    { t: '臘八安康', b: ['過了臘八就是年', '願您闔家平安，福氣滿滿'] } ] },
+  '尾牙': { kind: 'lunar', month: 12, day: 16, theme: 'rice', seal: '豐收滿滿', items: [
+    { t: '尾牙', b: ['一年辛勞，感謝有您', '願您來年順遂，健康平安'] },
+    { t: '尾牙', b: ['尾牙吃平安，好運一整年', '願您闔家安康，財源廣進'] } ] },
+
+  /* 國曆節日 */
+  '元旦': { kind: 'fixed', md: '01-01', theme: 'sunrise', seal: '新年快樂', items: [
+    { t: '元旦快樂', b: ['新的一年，新的開始', '願您平安健康，心想事成'] },
+    { t: '新年快樂', b: ['一元復始，萬象更新', '願您闔家平安，福氣滿門'] } ] },
+  '母親節': { kind: 'mother', theme: 'peony', seal: '母親快樂', items: [
+    { t: '母親節快樂', b: ['祝天下媽媽母親節快樂', '願您健康長壽，幸福滿滿'] },
+    { t: '感恩媽媽', b: ['媽媽辛苦了，謝謝您', '願您平安喜樂，笑口常開'] } ] },
+  '父親節': { kind: 'fixed', md: '08-08', theme: 'landscape', seal: '父親快樂', items: [
+    { t: '父親節快樂', b: ['祝天下爸爸父親節快樂', '願您身體健康，萬事順心'] },
+    { t: '感恩爸爸', b: ['爸爸辛苦了，謝謝您', '願您平安健康，歡喜自在'] } ] }
+};
+const JQ_MAP = { '惊蛰': '驚蟄', '谷雨': '穀雨', '小满': '小滿', '芒种': '芒種', '处暑': '處暑' };
+
+/* ---------- 畫布設定 ---------- */
+const RATIOS = {
+  '1x1': { w: 1080, h: 1080, label: '1080 × 1080 px（1:1 正方形）' },
+  '4x5': { w: 1080, h: 1350, label: '1080 × 1350 px（4:5 直式）' },
+  '9x16': { w: 1080, h: 1920, label: '1080 × 1920 px（9:16 全螢幕）' }
+};
+const FONTS = {
+  kai: '"Kaiti TC","BiauKai","標楷體","DFKai-SB","AR PL UKai TW","Noto Serif TC","Songti TC","STSong",serif',
+  song: '"Noto Serif TC","Songti TC","PMingLiU","新細明體","SimSun",serif',
+  hei: '"PingFang TC","Noto Sans TC","Microsoft JhengHei","微軟正黑體","Heiti TC",sans-serif'
+};
+const COLOR_STYLES = {
+  gold: { label: '金黃', grad: ['#FFF7D0', '#FFD65C', '#F0A62C'], stroke: '#4A2308' },
+  white: { label: '雪白', solid: '#FFFFFF', stroke: '#2B1708' },
+  peach: { label: '桃粉', solid: '#FFDDE3', stroke: '#5E1B26' },
+  red: { label: '喜紅', solid: '#FF4B3C', stroke: '#FFF2DA' }
+};
+const FALLBACK_COLORS = {
+  lotus: ['#5d6f3a', '#e9a6a0'], sunrise: ['#473a6b', '#f2a04a'], landscape: ['#33534f', '#d9c9a3'],
+  peony: ['#5a3a37', '#e88a9c'], zen: ['#8b6a35', '#f3e0b0'], lantern: ['#7d1d15', '#e2603d'],
+  plum: ['#3c4c6e', '#c04a4a'], cat: ['#4c6b45', '#e7b06a'], tea: ['#3b4a2e', '#c6a46a'],
+  sunflower: ['#2b5f8f', '#f3c63f'], maple: ['#6a2a1c', '#e06a34'], sea: ['#7a3a2c', '#f0a04e'],
+  rice: ['#5a6b4a', '#e6bd63'], tangyuan: ['#6b3b24', '#d8a56a']
+};
+const BG_FALLBACK = RATIOS['1x1'].w;
+
+/* ---------- 狀態 ---------- */
+const DEFAULT_STATE = {
+  theme: 'lotus', pool: 'morning', occasion: '', itemIdx: 0,
+  title: '早安', body: '願您今天心情愉快\n身體健康，平安順心',
+  ratio: '1x1', font: 'kai', color: 'gold', pos: 'center', size: 'std', mask: 'soft',
+  signer: '', seal: '平安喜樂', showSeal: true, showDate: true, showLunar: true, frame: true, showShare: false,
+  galleryCat: '全部'
+};
+const STORAGE_KEY = 'pingan-card-v1';
+let state = loadState();
+let activeStep = 1;
+let lastBlob = null;
+let blobTimer = null;
+let favs = loadJSON('pingan-favs-v1', []);
+let stats = loadJSON('pingan-stats-v1', { total: 0, themes: {}, updated: '' });
+let upcoming = [];
+let speaking = false;
+let suggIdx = [];
+
+function loadJSON(key, fallback) {
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+}
+function saveJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+function loadState() {
+  const s = Object.assign({}, DEFAULT_STATE, loadJSON(STORAGE_KEY, {}) || {});
+  if (!THEME_META[s.theme]) s.theme = DEFAULT_STATE.theme;
+  if (s.ratio && !RATIOS[s.ratio]) s.ratio = '1x1';
+  if (s.font && !FONTS[s.font]) s.font = 'kai';
+  if (s.color && !COLOR_STYLES[s.color]) s.color = 'gold';
+  return s;
+}
+function saveState() { saveJSON(STORAGE_KEY, state); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function setVal(sel, v) { const el = $(sel); if (el && el.value !== v) el.value = v; }
+
+/* ---------- 農曆、節氣與日期 ---------- */
+const LMONTH = { 1: '正', 2: '二', 3: '三', 4: '四', 5: '五', 6: '六', 7: '七', 8: '八', 9: '九', 10: '十', 11: '冬', 12: '臘' };
+function getLunar(date) {
+  try {
+    if (typeof Solar === 'undefined') return null;
+    return Solar.fromYmd(date.getFullYear(), date.getMonth() + 1, date.getDate()).getLunar();
+  } catch (e) { return null; }
+}
+function dateInfo(date) {
+  date = date || new Date();
+  const y = date.getFullYear(), m = date.getMonth() + 1, d = date.getDate();
+  const wd = '日一二三四五六'[date.getDay()];
+  const solar = `${y}年${m}月${d}日 星期${wd}`;
+  let lunar = '農曆';
+  const l = getLunar(date);
+  if (l) {
+    let mm = l.getMonth(); const leap = mm < 0; mm = Math.abs(mm);
+    lunar = `農曆${l.getYearInGanZhi()}年${leap ? '閏' : ''}${LMONTH[mm] || mm}月${l.getDayInChinese()}`;
+  }
+  return { solar, lunar };
+}
+function getUpcomingOccasions(days) {
+  days = days || 60;
+  const out = [];
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  for (let i = 0; i < days; i++) {
+    const dt = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    const s = (typeof Solar !== 'undefined') ? Solar.fromYmd(dt.getFullYear(), dt.getMonth() + 1, dt.getDate()) : null;
+    const l = s ? s.getLunar() : null;
+    if (l) {
+      const jq0 = l.getJieQi(); const jq = JQ_MAP[jq0] || jq0;
+      if (jq && OCCASIONS[jq] && OCCASIONS[jq].kind === 'term') out.push({ key: jq, date: dt, inDays: i });
+      const lm = l.getMonth(), ld = l.getDay();
+      if (lm > 0) {
+        Object.keys(OCCASIONS).forEach(k => {
+          const o = OCCASIONS[k];
+          if (o.kind === 'lunar' && o.month === lm && o.day === ld) out.push({ key: k, date: dt, inDays: i });
+        });
+        if (lm === 12 && ld >= 29) {
+          const tm = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + 1);
+          const tl = getLunar(tm);
+          if (tl && tl.getMonth() === 1 && tl.getDay() === 1) out.push({ key: '除夕', date: dt, inDays: i });
+        }
+      }
+    }
+    const mm = dt.getMonth() + 1, dd = dt.getDate();
+    if (mm === 1 && dd === 1) out.push({ key: '元旦', date: dt, inDays: i });
+    if (mm === 8 && dd === 8) out.push({ key: '父親節', date: dt, inDays: i });
+    if (mm === 5 && dt.getDay() === 0 && Math.floor((dd - 1) / 7) === 1) out.push({ key: '母親節', date: dt, inDays: i });
+  }
+  const seen = new Set();
+  return out.sort((a, b) => a.date - b.date).filter(o => { if (seen.has(o.key)) return false; seen.add(o.key); return true; });
+}
+OCCASIONS['除夕'] = { kind: 'eve', theme: 'lantern', seal: '闔家團圓', items: [
+  { t: '除夕團圓', b: ['除夕夜，團圓時', '願您闔家平安，新春吉祥'] },
+  { t: '除夕快樂', b: ['辭舊迎新，闔家團圓', '願您新的一年健康順心'] } ] };
+
+function buildUpcoming() {
+  upcoming = getUpcomingOccasions(60);
+  const d = dateInfo();
+  $('#todayInfo').innerHTML = `📅 今日 ${esc(d.solar)}<span class="lunar">${esc(d.lunar)}</span>`;
+  const list = upcoming.slice(0, 3);
+  const el = $('#upcomingList');
+  if (!list.length) { el.innerHTML = '<span class="label">近期沒有節氣節日，先用日常問候吧！</span>'; return; }
+  el.innerHTML = '<span class="label">應景推薦：</span>' + list.map(o => {
+    const m = o.date.getMonth() + 1, dd = o.date.getDate();
+    const when = o.inDays === 0 ? '就是今天' : (o.inDays === 1 ? '明天' : `還有 ${o.inDays} 天`);
+    return `<button class="occ-chip${o.inDays === 0 ? ' today-chip' : ''}" data-occ="${esc(o.key)}" type="button">🧧 ${esc(o.key)} <small>${m}/${dd}・${when}</small></button>`;
+  }).join('');
+}
+function renderOccChips() {
+  const box = $('#occasionChips'); if (!box) return;
+  const list = upcoming.slice(0, 6);
+  box.innerHTML = list.map(o => {
+    const m = o.date.getMonth() + 1, dd = o.date.getDate();
+    const when = o.inDays === 0 ? '今天' : `${m}/${dd}`;
+    return `<button class="chip occ" data-occ="${esc(o.key)}" type="button" aria-pressed="${state.occasion === o.key}">${esc(o.key)}<small>${when}</small></button>`;
+  }).join('') || '<span class="empty-note">近期沒有應景節氣，先用日常問候吧。</span>';
+}
+
+/* ---------- 畫布繪圖 ---------- */
+const canvas = $('#card');
+const imgCache = {};
+function loadThemeImage(key) {
+  return new Promise(resolve => {
+    const cached = imgCache[key];
+    if (cached && cached.complete && cached.naturalWidth) return resolve(cached);
+    const im = new Image();
+    im.decoding = 'async';
+    im.onload = () => { imgCache[key] = im; resolve(im); };
+    im.onerror = () => { resolve(null); };
+    im.src = BG_PATHS[key] || ('assets/bg/' + key + '.jpg');
+    imgCache[key] = im;
+  });
+}
+function setFont(ctx, weight, px, family) { ctx.font = `${weight} ${Math.max(10, Math.round(px))}px ${FONTS[family]}`; }
+function drawCover(ctx, img, w, h) {
+  const iw = img.naturalWidth || 1024, ih = img.naturalHeight || 1280;
+  const scale = Math.max(w / iw, h / ih);
+  const dw = iw * scale, dh = ih * scale;
+  ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2 - dh * 0.015, dw, dh);
+  // 微調色調：略增飽和暖度
+  ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(255,196,110,0.10)'; ctx.fillRect(0, 0, w, h); ctx.restore();
+}
+function drawFallback(ctx, w, h, key) {
+  const c = FALLBACK_COLORS[key] || ['#5a4632', '#d99a5a'];
+  const g = ctx.createLinearGradient(0, 0, w * 0.4, h);
+  g.addColorStop(0, c[0]); g.addColorStop(1, c[1]);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  ctx.save(); ctx.globalAlpha = 0.16; ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.arc(w * 0.74, h * 0.24, w * 0.34, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(w * 0.16, h * 0.86, w * 0.30, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+function drawMask(ctx, w, h) {
+  const m = state.mask;
+  if (m === 'none') return;
+  const sx = w / 1080;
+  const topA = m === 'deep' ? 0.55 : 0.28, botA = m === 'deep' ? 0.64 : 0.42;
+  let g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, `rgba(15,8,4,${topA})`);
+  g.addColorStop(0.32, 'rgba(15,8,4,0)');
+  g.addColorStop(0.60, 'rgba(15,8,4,0)');
+  g.addColorStop(1, `rgba(15,8,4,${botA})`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  if (m === 'deep') { ctx.fillStyle = 'rgba(15,8,4,0.26)'; ctx.fillRect(0, 0, w, h); }
+  const rg = ctx.createRadialGradient(w / 2, h * 0.44, w * 0.10, w / 2, h * 0.46, w * 0.78);
+  rg.addColorStop(0, `rgba(15,8,4,${m === 'deep' ? 0.26 : 0.15})`);
+  rg.addColorStop(1, 'rgba(15,8,4,0)');
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, w, h);
+}
+function drawFrame(ctx, w, h) {
+  ctx.save();
+  const ins = 26 * (w / 1080);
+  ctx.strokeStyle = 'rgba(255,231,176,0.92)'; ctx.lineWidth = Math.max(3, 4 * (w / 1080));
+  ctx.strokeRect(ins, ins, w - ins * 2, h - ins * 2);
+  ctx.strokeStyle = 'rgba(255,231,176,0.55)'; ctx.lineWidth = Math.max(1.5, 2 * (w / 1080));
+  ctx.strokeRect(ins + 12 * (w / 1080), ins + 12 * (w / 1080), w - (ins + 12 * (w / 1080)) * 2, h - (ins + 12 * (w / 1080)) * 2);
+  ctx.restore();
+}
+function makeFill(ctx, cs, y1, y2) {
+  if (cs.grad) {
+    const g = ctx.createLinearGradient(0, y1, 0, y2);
+    g.addColorStop(0, cs.grad[0]); g.addColorStop(0.55, cs.grad[1]); g.addColorStop(1, cs.grad[2]);
+    return g;
+  }
+  return cs.solid;
+}
+function drawLine(ctx, text, x, y, o) {
+  setFont(ctx, o.weight, o.px, o.family);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.miterLimit = 2;
+  if (o.strokeW > 0 && o.stroke) {
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = o.shadowBlur || 14; ctx.shadowOffsetY = o.offY || 5;
+    ctx.strokeStyle = o.stroke; ctx.lineWidth = o.strokeW; ctx.strokeText(text, x, y);
+    ctx.restore();
+    ctx.save();
+    ctx.strokeStyle = o.stroke; ctx.lineWidth = o.strokeW; ctx.strokeText(text, x, y);
+    ctx.fillStyle = o.fill; ctx.fillText(text, x, y);
+    ctx.restore();
+  } else {
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = o.shadowBlur || 14; ctx.shadowOffsetY = o.offY || 5;
+    ctx.fillStyle = o.fill; ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+}
+function wrapBody(ctx, text, maxW) {
+  const out = [];
+  if (!text) return out;
+  String(text).split(/\n/).forEach(raw => {
+    const p = raw.trim(); if (!p) return;
+    let line = '';
+    Array.from(p).forEach(ch => {
+      const test = line + ch;
+      if (line && ctx.measureText(test).width > maxW) { out.push(line); line = ch; } else { line = test; }
+    });
+    if (line) out.push(line);
+  });
+  return out;
+}
+function drawDivider(ctx, cx, cy, half, cs) {
+  ctx.save();
+  const g = ctx.createLinearGradient(cx - half, 0, cx + half, 0);
+  g.addColorStop(0, 'rgba(255,232,175,0)'); g.addColorStop(0.25, 'rgba(255,232,175,.92)');
+  g.addColorStop(0.5, 'rgba(255,245,208,1)'); g.addColorStop(0.75, 'rgba(255,232,175,.92)');
+  g.addColorStop(1, 'rgba(255,232,175,0)');
+  ctx.strokeStyle = g; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(cx - half, cy); ctx.lineTo(cx - 26, cy); ctx.moveTo(cx + 26, cy); ctx.lineTo(cx + half, cy); ctx.stroke();
+  ctx.translate(cx, cy); ctx.rotate(Math.PI / 4);
+  ctx.fillStyle = 'rgba(255,240,195,.98)'; ctx.fillRect(-7, -7, 14, 14);
+  ctx.strokeStyle = 'rgba(80,35,10,.55)'; ctx.lineWidth = 2; ctx.strokeRect(-7, -7, 14, 14);
+  ctx.restore();
+}
+function drawSeal(ctx, w, h) {
+  const chars = Array.from(String(state.seal || '').trim()).slice(0, 4);
+  if (!chars.length) return;
+  const sx = w / 1080;
+  const s = (state.ratio === '9x16' ? 100 : 92) * sx;
+  const x = w - (60 + s + 22 * sx);
+  // 文字排在下方時，印章改放右上角，避免壓到日期
+  const y = state.pos === 'bottom' ? (58 * sx) : (h - (60 * sx + s + 22 * sx));
+  ctx.save();
+  ctx.translate(x + s / 2, y + s / 2); ctx.rotate(-0.035);
+  const rr = (rx, ry, rw, rh, r) => {
+    ctx.beginPath();
+    ctx.moveTo(rx + r, ry); ctx.lineTo(rx + rw - r, ry); ctx.quadraticCurveTo(rx + rw, ry, rx + rw, ry + r);
+    ctx.lineTo(rx + rw, ry + rh - r); ctx.quadraticCurveTo(rx + rw, ry + rh, rx + rw - r, ry + rh);
+    ctx.lineTo(rx + r, ry + rh); ctx.quadraticCurveTo(rx, ry + rh, rx, ry + rh - r);
+    ctx.lineTo(rx, ry + r); ctx.quadraticCurveTo(rx, ry, rx + r, ry); ctx.closePath();
+  };
+  rr(-s / 2, -s / 2, s, s, s * 0.14); ctx.fillStyle = '#b3221b'; ctx.fill();
+  rr(-s / 2 + 6 * sx, -s / 2 + 6 * sx, s - 12 * sx, s - 12 * sx, s * 0.10);
+  ctx.strokeStyle = 'rgba(255,243,218,.85)'; ctx.lineWidth = 2.6 * sx; ctx.stroke();
+  ctx.fillStyle = '#FFF3DA'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if (chars.length <= 2) {
+    const fs = s * 0.42; setFont(ctx, 900, fs, 'song');
+    const step = fs * 1.04;
+    chars.forEach((c, i) => ctx.fillText(c, 0, (i - (chars.length - 1) / 2) * step));
+  } else {
+    const fs = s * 0.34; setFont(ctx, 900, fs, 'song');
+    const off = s * 0.205;
+    const pos = chars.length === 4 ? [[-off, -off], [off, -off], [-off, off], [off, off]] : [[-off, -off], [off, -off], [0, off]];
+    chars.forEach((c, i) => ctx.fillText(c, pos[i][0], pos[i][1]));
+  }
+  ctx.restore();
+}
+function drawShareFooter(ctx, w, h) {
+  const sx = w / 1080, fpx = 32 * sx;
+  drawLine(ctx, '認同請分享・把福氣傳出去', w / 2, h - 66 * sx, {
+    px: fpx, weight: 700, family: 'song', fill: '#FFF3D6', stroke: '#3a1c08', strokeW: 5 * sx, shadowBlur: 8, offY: 2
+  });
+}
+function drawCardText(ctx, w, h) {
+  const sx = w / 1080;
+  const family = state.font, cs = COLOR_STYLES[state.color];
+  const tWeight = state.font === 'hei' ? 800 : (state.font === 'song' ? 900 : 700);
+  const title = String(state.title || '').trim();
+  const hasTitle = title.length > 0;
+  let titlePx = 190 * sx * (state.ratio === '9x16' ? 1.04 : 1);
+  if (hasTitle) {
+    setFont(ctx, tWeight, titlePx, family);
+    while (ctx.measureText(title).width > w * 0.88 && titlePx > 64 * sx) { titlePx -= 6; setFont(ctx, tWeight, titlePx, family); }
+  }
+  const titleH = hasTitle ? titlePx * 1.12 : 0;
+  const divH = 34 * sx;
+  const sizeMul = { std: 1, big: 1.16, xl: 1.32 }[state.size] || 1;
+  const bodyWeight = 700;
+  let bodyPx = (state.ratio === '9x16' ? 78 : 70) * sx * sizeMul;
+  const bodyText = String(state.body || '').trim();
+  const bodyMaxW = w * 0.84;
+  const signer = String(state.signer || '').trim();
+  const signerPx = 46 * sx, datePx = 36 * sx;
+  const fixedH = titleH + (hasTitle ? 8 * sx : 0) + divH + 14 * sx + (signer ? 18 * sx + signerPx * 1.45 : 0) + (state.showDate ? 8 * sx + datePx * 1.5 : 0);
+  const maxBlock = h * 0.88 - 24 * sx;
+  const paras = bodyText ? bodyText.split(/\n/).map(s => s.trim()).filter(Boolean) : [];
+  const minPx = 34 * sx;
+  const stepPx = Math.max(1, 2 * sx);
+  let lines = [];
+  let chosen = false;
+  // 優先「保留使用者原本的換行」：只縮字級、不隨便拆行，避免出現單字孤行
+  for (let fs = bodyPx; fs >= Math.max(minPx, 44 * sx); fs -= stepPx) {
+    setFont(ctx, bodyWeight, fs, family);
+    const widest = paras.reduce((m, p) => Math.max(m, ctx.measureText(p).width), 0);
+    const h0 = Math.max(paras.length, 1) * fs * 1.5;
+    if (widest <= bodyMaxW && fixedH + h0 <= maxBlock) { bodyPx = fs; lines = paras.slice(); chosen = true; break; }
+  }
+  if (!chosen) {
+    // 真的太長才自動換行，再依可用高度縮字
+    for (let fs = bodyPx; fs >= minPx; fs -= stepPx) {
+      setFont(ctx, bodyWeight, fs, family);
+      const wl = wrapBody(ctx, bodyText, bodyMaxW);
+      const h0 = Math.max(wl.length, 1) * fs * 1.5;
+      if (fixedH + h0 <= maxBlock) { bodyPx = fs; lines = wl; chosen = true; break; }
+    }
+    if (!chosen) { bodyPx = minPx; setFont(ctx, bodyWeight, bodyPx, family); lines = wrapBody(ctx, bodyText, bodyMaxW); }
+  }
+  const lh = bodyPx * 1.5;
+  const bodyH = Math.max(lines.length, 1) * lh;
+  const totalH = fixedH + bodyH;
+  const marginTop = h * 0.052, limitBottom = h * 0.925;
+  let top;
+  if (state.pos === 'top') top = Math.max(marginTop, h * 0.075);
+  else if (state.pos === 'bottom') top = limitBottom - totalH;
+  else top = (h - totalH) / 2 - h * 0.012;
+  top = Math.min(Math.max(top, marginTop), Math.max(marginTop, limitBottom - totalH));
+
+  let y = top;
+  if (hasTitle) {
+    const tcy = y + titlePx * 0.57;
+    drawLine(ctx, title, w / 2, tcy, {
+      px: titlePx, weight: tWeight, family, fill: makeFill(ctx, cs, tcy - titlePx * 0.52, tcy + titlePx * 0.52),
+      stroke: cs.stroke, strokeW: Math.max(8, titlePx * 0.075), shadowBlur: 22 * sx, offY: 8 * sx
+    });
+    y += titleH + 8 * sx;
+  }
+  drawDivider(ctx, w / 2, y + divH / 2, 150 * sx, cs);
+  y += divH + 14 * sx;
+  if (lines.length) {
+    lines.forEach((ln, i) => {
+      const cy = y + lh * 0.5 + i * lh;
+      drawLine(ctx, ln, w / 2, cy, {
+        px: bodyPx, weight: bodyWeight, family, fill: makeFill(ctx, cs, cy - bodyPx * 0.52, cy + bodyPx * 0.52),
+        stroke: cs.stroke, strokeW: Math.max(7, bodyPx * 0.11), shadowBlur: 16 * sx, offY: 5 * sx
+      });
+    });
+  }
+  y += bodyH;
+  if (signer) {
+    y += 18 * sx;
+    const cy = y + signerPx * 0.72;
+    drawLine(ctx, signer, w / 2, cy, {
+      px: signerPx, weight: 700, family, fill: makeFill(ctx, cs, cy - signerPx * 0.5, cy + signerPx * 0.5),
+      stroke: cs.stroke, strokeW: Math.max(5, signerPx * 0.11), shadowBlur: 12 * sx, offY: 4 * sx
+    });
+    y += signerPx * 1.45;
+  }
+  if (state.showDate) {
+    y += 8 * sx;
+    const d = dateInfo();
+    let dtxt = d.solar; if (state.showLunar) dtxt += '・' + d.lunar;
+    let dpx = datePx; setFont(ctx, 600, dpx, family);
+    while (ctx.measureText(dtxt).width > w * 0.86 && dpx > 22 * sx) { dpx -= 2; setFont(ctx, 600, dpx, family); }
+    const cy = y + dpx * 0.75;
+    drawLine(ctx, dtxt, w / 2, cy, {
+      px: dpx, weight: 600, family, fill: makeFill(ctx, cs, cy - dpx * 0.5, cy + dpx * 0.5),
+      stroke: cs.stroke, strokeW: Math.max(5, dpx * 0.16), shadowBlur: 10 * sx, offY: 3 * sx
+    });
+  }
+}
+function render() {
+  const R = RATIOS[state.ratio] || RATIOS['1x1'];
+  const w = R.w, h = R.h;
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, w, h);
+  const img = imgCache[state.theme];
+  if (img && img.complete && img.naturalWidth) drawCover(ctx, img, w, h);
+  else drawFallback(ctx, w, h, state.theme);
+  drawMask(ctx, w, h);
+  if (state.frame) drawFrame(ctx, w, h);
+  drawCardText(ctx, w, h);
+  if (state.showSeal) drawSeal(ctx, w, h);
+  if (state.showShare) drawShareFooter(ctx, w, h);
+  const meta = $('#previewMeta');
+  if (meta) meta.textContent = `${R.label}｜即時預覽`;
+  canvas.setAttribute('aria-label', `祝福圖卡預覽：${state.title || ''}，${String(state.body || '').replace(/\n/g, '，')}`);
+}
+function scheduleBlob() {
+  clearTimeout(blobTimer);
+  blobTimer = setTimeout(() => {
+    if (!canvas.toBlob) return;
+    try { canvas.toBlob(b => { if (b) lastBlob = b; }, 'image/jpeg', 0.92); } catch (e) {}
+  }, 180);
+}
+function refreshTheme(key) {
+  render();
+  loadThemeImage(key).then(im => { if (im && state.theme === key) { render(); scheduleBlob(); } });
+}
+
+/* ---------- 詞庫操作 ---------- */
+function getPool() {
+  if (state.pool === 'occasion' && OCCASIONS[state.occasion]) return OCCASIONS[state.occasion].items;
+  return (BANKS[state.pool] || BANKS.morning).items;
+}
+function applyItem(it, idx) {
+  state.title = it.t; state.body = it.b.join('\n'); state.itemIdx = (idx == null ? -1 : idx);
+  afterChange();
+}
+function applyOccasion(key, silent) {
+  const o = OCCASIONS[key]; if (!o) return;
+  state.pool = 'occasion'; state.occasion = key; state.itemIdx = 0;
+  state.title = o.items[0].t; state.body = o.items[0].b.join('\n');
+  state.theme = o.theme; state.seal = o.seal || '平安喜樂';
+  afterChange(); refreshTheme(state.theme);
+  renderSuggestions();
+  if (!silent) toast(`🧧 已套用「${key}」應景圖卡`);
+}
+function setPool(catKey, silent) {
+  if (!BANKS[catKey]) return;
+  state.pool = catKey; state.occasion = '';
+  const items = BANKS[catKey].items;
+  const idx = Math.floor(Math.random() * items.length);
+  state.itemIdx = idx; state.title = items[idx].t; state.body = items[idx].b.join('\n');
+  afterChange(); renderSuggestions();
+  if (!silent) toast(`已換成「${BANKS[catKey].name}」祝福語`);
+}
+function nextPhrase() {
+  const pool = getPool(); if (!pool.length) return;
+  const cur = pool.findIndex(it => it.t === state.title && it.b.join('\n') === state.body);
+  let idx = Math.floor(Math.random() * pool.length);
+  if (pool.length > 1) { let guard = 0; while (idx === cur && guard++ < 20) idx = Math.floor(Math.random() * pool.length); }
+  applyItem(pool[idx], idx);
+  refreshSuggPressed();
+  toast('💬 已換一句祝福');
+}
+function renderSuggestions() {
+  const pool = getPool();
+  const box = $('#suggList'); if (!box) return;
+  suggIdx = [];
+  const n = Math.min(3, pool.length), chosen = new Set();
+  let guard = 0;
+  while (suggIdx.length < n && guard++ < 80) {
+    const i = Math.floor(Math.random() * pool.length);
+    if (!chosen.has(i)) { chosen.add(i); suggIdx.push(i); }
+  }
+  box.innerHTML = suggIdx.map(i => {
+    const it = pool[i];
+    const on = (state.title === it.t && state.body === it.b.join('\n'));
+    return `<button class="sugg" data-idx="${i}" type="button" aria-pressed="${on}"><b>${esc(it.t)}</b><span>${esc(it.b.join('，'))}</span></button>`;
+  }).join('');
+}
+function refreshSuggPressed() {
+  const pool = getPool();
+  $$('#suggList .sugg').forEach(btn => {
+    const it = pool[Number(btn.dataset.idx)];
+    if (!it) return;
+    btn.setAttribute('aria-pressed', (state.title === it.t && state.body === it.b.join('\n')) ? 'true' : 'false');
+  });
+}
+function weightedPickTheme(exclude) {
+  const keys = Object.keys(THEME_META).filter(k => k !== exclude);
+  const list = keys.length ? keys : Object.keys(THEME_META);
+  const total = list.reduce((s, k) => s + THEME_META[k].pop, 0);
+  let r = Math.random() * total;
+  for (const k of list) { r -= THEME_META[k].pop; if (r <= 0) return k; }
+  return list[0];
+}
+function lucky() {
+  const t = weightedPickTheme(state.theme);
+  const meta = THEME_META[t];
+  const bank = meta.banks[Math.floor(Math.random() * meta.banks.length)];
+  const items = BANKS[bank].items;
+  const idx = Math.floor(Math.random() * items.length);
+  state.theme = t; state.pool = bank; state.occasion = ''; state.itemIdx = idx;
+  state.title = items[idx].t; state.body = items[idx].b.join('\n');
+  afterChange(); refreshTheme(t); renderSuggestions();
+  toast(`🎲 已幫您換一組：${meta.name}＋${items[idx].t}`);
+  if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
+}
+function cycleStyle() {
+  const order = ['gold', 'white', 'peach', 'red'];
+  const next = order[(order.indexOf(state.color) + 1) % order.length];
+  state.color = next;
+  afterChange();
+  toast(`🎨 已換成「${COLOR_STYLES[next].label}」字體`);
+}
+
+/* ---------- 同步畫面控制項 ---------- */
+function syncGallery() {
+  $$('.theme-card').forEach(card => {
+    const show = state.galleryCat === '全部' || card.dataset.cat === state.galleryCat;
+    card.style.display = show ? '' : 'none';
+    card.setAttribute('aria-pressed', card.dataset.theme === state.theme ? 'true' : 'false');
+  });
+}
+function syncThemeNote() {
+  const m = THEME_META[state.theme]; const el = $('#themeNote'); if (!el || !m) return;
+  el.innerHTML = `<span><b>${esc(m.name)}</b>（${esc(m.cat)}・人氣指數 ${m.pop}）：${esc(m.meaning)}</span><button class="btn btn-soft" data-action="rec" type="button">✨ 套用這張的推薦祝福</button>`;
+}
+function pressGroup(sel, attr, val) {
+  $$(`${sel} [data-${attr}]`).forEach(b => b.setAttribute('aria-pressed', b.dataset[attr] === val ? 'true' : 'false'));
+}
+function updateCounts() {
+  const tc = $('#titleCount'), bc = $('#bodyCount');
+  if (tc) tc.textContent = `${Array.from(state.title || '').length}/10 字`;
+  if (bc) bc.textContent = `${Array.from(state.body || '').length}/90 字`;
+}
+function syncFavBtn() {
+  const btn = $('#btnFav'); if (!btn) return;
+  const snap = JSON.stringify(pickStateForSave());
+  const on = favs.some(f => JSON.stringify(f) === snap);
+  btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+function syncAll() {
+  syncGallery();
+  $$('#catChips .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.gcat === state.galleryCat ? 'true' : 'false'));
+  $$('#catChips2 .chip').forEach(b => b.setAttribute('aria-pressed', (!state.occasion && state.pool === b.dataset.bank) ? 'true' : 'false'));
+  renderOccChips();
+  syncThemeNote();
+  setVal('#titleInput', state.title); setVal('#bodyInput', state.body);
+  setVal('#signerInput', state.signer); setVal('#sealInput', state.seal);
+  pressGroup('#ratioGroup', 'ratio', state.ratio);
+  pressGroup('#fontGroup', 'font', state.font);
+  pressGroup('#colorGroup', 'color', state.color);
+  pressGroup('#posGroup', 'pos', state.pos);
+  pressGroup('#sizeGroup', 'size', state.size);
+  pressGroup('#maskGroup', 'mask', state.mask);
+  $$('[data-toggle]').forEach(b => b.setAttribute('aria-pressed', state[b.dataset.toggle] ? 'true' : 'false'));
+  updateCounts(); syncFavBtn();
+}
+function afterChange() { syncAll(); render(); saveState(); scheduleBlob(); }
+
+/* ---------- 提示訊息 ---------- */
+let toastTimer = null;
+function toast(msg) {
+  const el = $('#toast'); if (!el) return;
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+/* ---------- 儲存、分享、複製、朗讀 ---------- */
+function pickStateForSave() {
+  const out = {};
+  Object.keys(DEFAULT_STATE).forEach(k => { out[k] = state[k]; });
+  return out;
+}
+function shareText() {
+  const d = dateInfo();
+  return `${state.title}！${String(state.body || '').replace(/\n/g, '，')}（平安福卡製作・${d.solar}）`;
+}
+function fileName(ext) {
+  const t = String(state.title || '祝福').replace(/[\\/:*?"<>|\s]/g, '') || '祝福';
+  const d = new Date();
+  const ds = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+  return `平安福卡_${t}_${ds}.${ext}`;
+}
+function canvasBlob(cb) {
+  if (canvas.toBlob) { canvas.toBlob(b => cb(b), 'image/jpeg', 0.92); return; }
+  try {
+    const d = canvas.toDataURL('image/jpeg', 0.92); const bin = atob(d.split(',')[1]);
+    const arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    cb(new Blob([arr], { type: 'image/jpeg' }));
+  } catch (e) { cb(null); }
+}
+function triggerDownload(blob) {
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+  a.href = url; a.download = fileName('jpg');
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+function recordUse(kind) {
+  stats.total = (stats.total || 0) + 1;
+  stats.themes = stats.themes || {};
+  stats.themes[state.theme] = (stats.themes[state.theme] || 0) + 1;
+  stats.updated = new Date().toISOString();
+  saveJSON('pingan-stats-v1', stats);
+  renderLocalStat();
+}
+function doDownload() {
+  const finish = blob => {
+    if (!blob) { toast('儲存失敗，請再按一次試試。'); return; }
+    triggerDownload(blob);
+    recordUse('download');
+    toast('✅ 已儲存圖卡！請到「下載」資料夾或相簿查看。');
+  };
+  if (lastBlob) finish(lastBlob); else canvasBlob(finish);
+}
+async function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return; }
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.cssText = 'position:fixed;left:-999px;top:0'; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } finally { ta.remove(); }
+}
+async function doCopyText() {
+  try { await copyText(`${shareText()}\n用平安福卡也能做：${SITE_URL}`); toast('📋 已複製祝福文字，可以貼到 LINE 或簡訊。'); }
+  catch (e) { toast('無法複製，請長按圖卡儲存後再傳送。'); }
+}
+async function doShare() {
+  let blob = lastBlob;
+  if (!blob) blob = await new Promise(res => canvasBlob(res));
+  if (!blob) { toast('分享失敗，請改用「儲存圖卡」。'); return; }
+  const text = shareText();
+  let file = null;
+  try { file = new File([blob], fileName('jpg'), { type: 'image/jpeg' }); } catch (e) {}
+  if (file && navigator.canShare && navigator.share) {
+    let can = false;
+    try { can = navigator.canShare({ files: [file] }); } catch (e) { can = false; }
+    if (can) {
+      try {
+        await navigator.share({ files: [file], title: '平安福卡', text });
+        recordUse('share');
+        toast('🙏 謝謝分享！願福氣傳到親友手中。');
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+  }
+  // 桌機或不支援檔案分享：下載圖卡並複製祝福文字
+  triggerDownload(blob);
+  let copied = false;
+  try { await copyText(`${text}\n用平安福卡也能做：${SITE_URL}`); copied = true; } catch (e) {}
+  recordUse('download');
+  toast(copied ? '此瀏覽器不支援直接分享：已儲存圖卡並複製祝福文字，請到 LINE 選相簿傳送。' : '此瀏覽器不支援直接分享：已儲存圖卡，請到 LINE 選相簿傳送。');
+}
+function updateSpeakBtn() {
+  const b1 = $('#btnSpeak');
+  if (b1) b1.textContent = speaking ? '⏹ 停止朗讀' : '🔊 聽祝福';
+  $$('[data-action="speak"]').forEach(b => { if (b.id !== 'btnSpeak') b.textContent = speaking ? '⏹ 停止朗讀' : '🔊 聽聽看'; });
+}
+function doSpeak() {
+  if (!('speechSynthesis' in window)) { toast('這個瀏覽器不支援語音朗讀，不好意思。'); return; }
+  const synth = window.speechSynthesis;
+  if (speaking) { synth.cancel(); speaking = false; updateSpeakBtn(); return; }
+  const text = `${state.title}。${String(state.body || '').replace(/\n/g, '，')}`;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-TW'; u.rate = 0.9; u.pitch = 1.0;
+  u.onend = () => { speaking = false; updateSpeakBtn(); };
+  u.onerror = () => { speaking = false; updateSpeakBtn(); };
+  try { synth.cancel(); synth.speak(u); speaking = true; updateSpeakBtn(); toast('🔊 正在為您朗讀祝福…'); }
+  catch (e) { toast('語音朗讀暫時無法使用。'); }
+}
+
+/* ---------- 收藏 ---------- */
+function renderFavs() {
+  const box = $('#favList'); if (!box) return;
+  if (!favs.length) { box.innerHTML = '<div class="empty-note">還沒有收藏。調好喜歡的圖卡後，按「☆ 收藏」就會出現在這裡。</div>'; return; }
+  box.innerHTML = favs.map((f, i) => {
+    const m = THEME_META[f.theme] || THEME_META.lotus;
+    const img = BG_PATHS[f.theme] ? `assets/thumbs/${f.theme}.jpg` : '';
+    return `<div class="fav-item">
+      ${img ? `<img src="${img}" alt="">` : ''}
+      <div class="fav-text">${esc(f.title || '祝福')}<small>${esc(m.name)}・${esc(String(f.body || '').split('\n')[0])}</small></div>
+      <button class="btn btn-primary" data-fav-use="${i}" type="button">套用</button>
+      <button class="btn btn-soft" data-fav-del="${i}" type="button">刪除</button>
+    </div>`;
+  }).join('');
+}
+function toggleFav() {
+  const snap = pickStateForSave();
+  const key = JSON.stringify(snap);
+  const idx = favs.findIndex(f => JSON.stringify(f) === key);
+  if (idx >= 0) { favs.splice(idx, 1); toast('已取消收藏'); }
+  else { favs.unshift(snap); if (favs.length > 12) favs.length = 12; toast('⭐ 已加入收藏，可在「完成分享」步驟找回。'); }
+  saveJSON('pingan-favs-v1', favs); renderFavs(); syncFavBtn();
+}
+
+/* ---------- 人氣統計 ---------- */
+function renderStatics() {
+  const catBars = $('#catBars'), themeBars = $('#themeBars');
+  if (catBars) {
+    const cats = [['花卉', 34], ['風景', 30], ['心靈祈福', 12], ['節慶應景', 10], ['萌寵', 8], ['生活雅趣', 6]];
+    catBars.innerHTML = cats.map(([n, v]) => `<div class="bar-row"><span>${n}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round(v / 34 * 100)}%"></div></div><span class="num">${v}%</span></div>`).join('');
+  }
+  if (themeBars) {
+    const arr = Object.keys(THEME_META).map(k => [k, THEME_META[k]]).sort((a, b) => b[1].pop - a[1].pop);
+    themeBars.innerHTML = arr.map(([k, m]) => `<div class="bar-row"><span>${esc(m.name)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round(m.pop / 98 * 100)}%"></div></div><span class="num">${m.pop}</span></div>`).join('');
+  }
+  renderLocalStat();
+}
+function renderLocalStat() {
+  const el = $('#localStat'); if (!el) return;
+  if (!stats.total) {
+    el.innerHTML = '<b>本機使用統計：</b>您還沒有儲存或分享過圖卡。做一張並儲存後，這裡會開始統計您最常使用的主題（只存在這台裝置，不會上傳）。';
+    return;
+  }
+  const entries = Object.entries(stats.themes || {}).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const top = entries[0];
+  el.innerHTML = `<b>本機使用統計：</b>您已製作 <b>${stats.total}</b> 張圖卡，最常用的是「<b>${esc((THEME_META[top[0]] || {}).name || top[0])}</b>」（${top[1]} 次）。<br>您的主題排行：` +
+    entries.map(([k, v]) => `${esc((THEME_META[k] || {}).name || k)} × ${v}`).join('、') + '。';
+}
+
+/* ---------- 步驟導覽（手機一次顯示一步） ---------- */
+const mqMobile = window.matchMedia('(max-width: 980px)');
+function goStep(n, scroll) {
+  activeStep = n;
+  $$('#stepsNav .step-btn').forEach(b => {
+    const on = Number(b.dataset.step) === n;
+    b.classList.toggle('active', on);
+    if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+  });
+  $$('.panel').forEach(p => p.classList.toggle('active', Number(p.dataset.panel) === n));
+  if (scroll && mqMobile.matches) {
+    // 手機版預覽會固定在上方，捲動時要扣掉預覽的高度，面板標題才不會被蓋住
+    const prev = $('.preview-col');
+    const ph = prev ? prev.getBoundingClientRect().height : 0;
+    const y = $('#controls').getBoundingClientRect().top + window.scrollY - ph - 2;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }
+}
+function onStepNavClick(n) {
+  if (mqMobile.matches) { goStep(n, true); return; }
+  const panel = $(`.panel[data-panel="${n}"]`);
+  if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $$('#stepsNav .step-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.step) === n));
+}
+
+/* ---------- 事件綁定 ---------- */
+function bindEvents() {
+  // 底圖分類
+  $('#catChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-gcat]'); if (!b) return;
+    state.galleryCat = b.dataset.gcat; syncGallery();
+    $$('#catChips .chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.gcat === state.galleryCat ? 'true' : 'false'));
+    saveState();
+  });
+  // 底圖畫廊
+  $('#gallery').addEventListener('click', e => {
+    const card = e.target.closest('.theme-card'); if (!card) return;
+    if (state.theme === card.dataset.theme) return;
+    state.theme = card.dataset.theme;
+    afterChange(); refreshTheme(state.theme);
+    toast(`🖼 已換底圖：${THEME_META[state.theme].name}`);
+  });
+  // 祝福語分類
+  $('#catChips2').addEventListener('click', e => {
+    const b = e.target.closest('[data-bank]'); if (!b) return;
+    setPool(b.dataset.bank);
+  });
+  // 推薦清單
+  $('#suggList').addEventListener('click', e => {
+    const b = e.target.closest('.sugg'); if (!b) return;
+    const pool = getPool(); const it = pool[Number(b.dataset.idx)];
+    if (it) { applyItem(it, Number(b.dataset.idx)); refreshSuggPressed(); toast('已套用這句祝福'); }
+  });
+  $('#btnMoreSugg').addEventListener('click', () => { renderSuggestions(); toast('已換一批推薦祝福'); });
+  $('#btnNextPhrase').addEventListener('click', nextPhrase);
+  // 應景按鈕（top bar 與步驟 2）
+  document.addEventListener('click', e => {
+    const occ = e.target.closest('[data-occ]');
+    if (occ) { applyOccasion(occ.dataset.occ); return; }
+    const stepBtn = e.target.closest('#stepsNav .step-btn');
+    if (stepBtn) { onStepNavClick(Number(stepBtn.dataset.step)); return; }
+    const goto = e.target.closest('[data-goto]');
+    if (goto) { goStep(Number(goto.dataset.goto), true); return; }
+    const tweak = e.target.closest('[data-tweak]');
+    if (tweak) {
+      const k = tweak.dataset.tweak;
+      if (k === 'all') lucky();
+      else if (k === 'bg') { const t = weightedPickTheme(state.theme); state.theme = t; afterChange(); refreshTheme(t); toast(`🖼 已換底圖：${THEME_META[t].name}`); }
+      else if (k === 'words') nextPhrase();
+      else if (k === 'style') cycleStyle();
+      return;
+    }
+    const act = e.target.closest('[data-action]');
+    if (act) {
+      const a = act.dataset.action;
+      if (a === 'download') doDownload();
+      else if (a === 'share') doShare();
+      else if (a === 'copy') doCopyText();
+      else if (a === 'fav') toggleFav();
+      else if (a === 'speak') doSpeak();
+      else if (a === 'lucky') lucky();
+      else if (a === 'rec') {
+        const m = THEME_META[state.theme];
+        state.title = m.rec.t; state.body = m.rec.b.join('\n'); state.itemIdx = -1;
+        afterChange(); toast('✨ 已套用這張底圖的推薦祝福');
+      }
+      return;
+    }
+    const fv = e.target.closest('[data-fav-use]');
+    if (fv) {
+      const f = favs[Number(fv.dataset.favUse)]; if (!f) return;
+      state = Object.assign({}, DEFAULT_STATE, f); afterChange(); refreshTheme(state.theme); renderSuggestions();
+      toast('已套用收藏的圖卡'); window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const fd = e.target.closest('[data-fav-del]');
+    if (fd) {
+      favs.splice(Number(fd.dataset.favDel), 1); saveJSON('pingan-favs-v1', favs); renderFavs(); syncFavBtn(); toast('已刪除收藏');
+    }
+  });
+  // 選項群組（比例、字體、顏色、位置、大小、遮罩）
+  const groupMap = { ratioGroup: 'ratio', fontGroup: 'font', colorGroup: 'color', posGroup: 'pos', sizeGroup: 'size', maskGroup: 'mask' };
+  Object.keys(groupMap).forEach(id => {
+    const el = document.getElementById(id); if (!el) return;
+    el.addEventListener('click', e => {
+      const b = e.target.closest(`[data-${groupMap[id]}]`); if (!b) return;
+      const key = groupMap[id];
+      state[key] = b.dataset[key];
+      pressGroup('#' + id, key, state[key]);
+      if (key === 'ratio') { render(); saveState(); scheduleBlob(); toast(`已換成 ${RATIOS[state.ratio].label}`); }
+      else { afterChange(); }
+      if (key === 'color') toast(`已換成「${COLOR_STYLES[state.color].label}」字體`);
+    });
+  });
+  // 開關
+  $$('[data-toggle]').forEach(b => {
+    b.addEventListener('click', () => {
+      const k = b.dataset.toggle;
+      state[k] = !state[k];
+      b.setAttribute('aria-pressed', state[k] ? 'true' : 'false');
+      render(); saveState(); scheduleBlob();
+    });
+  });
+  // 文字輸入
+  const bindInput = (sel, key, max) => {
+    const el = $(sel); if (!el) return;
+    el.addEventListener('input', () => {
+      let v = el.value;
+      if (max && Array.from(v).length > max) { v = Array.from(v).slice(0, max).join(''); el.value = v; }
+      state[key] = v; updateCounts(); render(); saveState(); scheduleBlob();
+    });
+  };
+  bindInput('#titleInput', 'title', 10);
+  bindInput('#bodyInput', 'body', 90);
+  bindInput('#signerInput', 'signer', 14);
+  bindInput('#sealInput', 'seal', 4);
+  // 重設樣式
+  $('#btnResetStyle').addEventListener('click', () => {
+    const keep = { theme: state.theme, title: state.title, body: state.body, pool: state.pool, occasion: state.occasion, galleryCat: state.galleryCat };
+    state = Object.assign({}, DEFAULT_STATE, keep);
+    afterChange(); toast('↩ 已重設樣式（底圖與文字保留）');
+  });
+  // 大字模式
+  const bigBtn = $('#btnBig');
+  if (localStorage.getItem('pingan-bigui-v1') === '1') { document.documentElement.classList.add('big-ui'); bigBtn.setAttribute('aria-pressed', 'true'); }
+  bigBtn.addEventListener('click', () => {
+    const on = document.documentElement.classList.toggle('big-ui');
+    bigBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    localStorage.setItem('pingan-bigui-v1', on ? '1' : '0');
+    toast(on ? '🔍 已開啟大字模式' : '已恢復一般字級');
+  });
+  // 行動裝置斷點切換
+  mqMobile.addEventListener('change', () => { if (mqMobile.matches) goStep(activeStep, false); });
+  // 鍵盤快捷：空白鍵不觸發按鈕以外的行為；不需要額外處理
+}
+
+/* ---------- 建構分類按鈕 ---------- */
+function buildChips() {
+  const cats = ['全部', '花卉', '風景', '心靈', '萌寵', '生活', '節慶'];
+  const counts = {};
+  Object.values(THEME_META).forEach(m => { counts[m.cat] = (counts[m.cat] || 0) + 1; });
+  const gc = $('#catChips');
+  if (gc) gc.innerHTML = cats.map(c => `<button class="chip" data-gcat="${c}" type="button" aria-pressed="${state.galleryCat === c}">${c}${c === '全部' ? `<small>${Object.keys(THEME_META).length}</small>` : `<small>${counts[c] || 0}</small>`}</button>`).join('');
+  const cc = $('#catChips2');
+  if (cc) cc.innerHTML = BANK_ORDER.map(b => `<button class="chip" data-bank="${b.key}" type="button" aria-pressed="false">${b.icon} ${b.name}</button>`).join('');
+}
+
+/* ---------- 自我測試（?selftest=1） ---------- */
+function runSelftest() {
+  const done = () => {
+    const res = {};
+    try {
+      for (const r of Object.keys(RATIOS)) {
+        state.ratio = r; render();
+        res['canvas_' + r] = canvas.width + 'x' + canvas.height;
+      }
+      res.upcoming = upcoming.slice(0, 8).map(o => `${o.key}@${o.date.getMonth() + 1}/${o.date.getDate()}(+${o.inDays})`);
+      res.imgLoaded = Object.values(imgCache).filter(im => im && im.naturalWidth).length;
+      res.imgTotal = Object.keys(THEME_META).length;
+      res.date = dateInfo();
+      res.banks = Object.fromEntries(Object.entries(BANKS).map(([k, v]) => [k, v.items.length]));
+      res.bankTotal = Object.values(BANKS).reduce((s, v) => s + v.items.length, 0);
+      res.occasions = Object.keys(OCCASIONS).length;
+      res.occItems = Object.values(OCCASIONS).reduce((s, v) => s + v.items.length, 0);
+      res.lunarLib = typeof Solar !== 'undefined';
+      state.ratio = '1x1'; render();
+      // 非同步 blob 大小
+      const pre = document.createElement('pre'); pre.id = 'selftest'; pre.style.cssText = 'position:fixed;left:-9999px;top:0;font-size:10px';
+      pre.textContent = JSON.stringify(res);
+      document.body.appendChild(pre);
+      document.title = 'SELFTEST ' + JSON.stringify(res);
+      canvasBlob(b => { res.blobKB = b ? Math.round(b.size / 1024) : 0; res.errors = window.__errs || []; pre.textContent = JSON.stringify(res); document.title = 'SELFTEST ' + JSON.stringify(res); });
+    } catch (e) {
+      res.error = String(e && e.stack || e); window.__errs.push(res.error);
+      const pre = document.createElement('pre'); pre.id = 'selftest'; pre.textContent = JSON.stringify(res); document.body.appendChild(pre);
+      document.title = 'SELFTEST ' + JSON.stringify(res);
+    }
+  };
+  Promise.all(Object.keys(THEME_META).map(k => loadThemeImage(k))).then(() => setTimeout(done, 400));
+}
+
+/* ---------- 啟動 ---------- */
+function init() {
+  // 取得底圖路徑
+  $$('.theme-card').forEach(c => { const im = $('img', c); if (im && im.dataset.bg) BG_PATHS[c.dataset.theme] = im.dataset.bg; });
+  // URL 參數（方便分享與測試）：?theme=lantern&ratio=4x5&occ=冬至
+  let q = null;
+  try { q = new URLSearchParams(location.search); } catch (e) {}
+  if (q) {
+    if (q.get('theme') && THEME_META[q.get('theme')]) state.theme = q.get('theme');
+    if (q.get('ratio') && RATIOS[q.get('ratio')]) state.ratio = q.get('ratio');
+  }
+  buildChips();
+  buildUpcoming();
+  renderStatics();
+  renderFavs();
+  syncAll();
+  renderSuggestions();
+  bindEvents();
+  render();
+  scheduleBlob();
+
+  if (q && q.get('occ') && OCCASIONS[q.get('occ')]) applyOccasion(q.get('occ'), true);
+
+  // 先畫一次，再載入目前底圖；其餘底圖在背景預載
+  loadThemeImage(state.theme).then(im => { if (im) { render(); scheduleBlob(); } });
+  setTimeout(() => {
+    Object.keys(THEME_META).forEach(k => {
+      if (k === state.theme) return;
+      loadThemeImage(k).then(im => { if (im && k === state.theme) { render(); scheduleBlob(); } });
+    });
+  }, 350);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { render(); scheduleBlob(); });
+  // 讓行動版初始停在第一步
+  goStep(1, false);
+  if (q && q.get('selftest')) setTimeout(runSelftest, 600);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
+</script>
+</body>
+</html>
