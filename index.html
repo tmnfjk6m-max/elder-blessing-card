@@ -408,6 +408,42 @@ noscript{display:block;background:#ffe6d6;padding:14px;text-align:center;font-we
 @media (prefers-reduced-motion: reduce){
   *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
 }
+
+/* ---------- 內嵌字型（OFL 開源字型子集，離線可用） ---------- */
+@font-face{font-family:"PingAnBrushHans";src:url("assets/fonts/PingAnBrushHans.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"PingAnHandHant";src:url("assets/fonts/PingAnHandHant.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"PingAnHeiHans";src:url("assets/fonts/PingAnHeiHans.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"PingAnHeiHant";src:url("assets/fonts/PingAnHeiHant.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"PingAnKaiHans";src:url("assets/fonts/PingAnKaiHans.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"PingAnKaiHant";src:url("assets/fonts/PingAnKaiHant.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"PingAnLatinBrush";src:url("assets/fonts/PingAnLatinBrush.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"PingAnLatinHand";src:url("assets/fonts/PingAnLatinHand.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"PingAnLatinHei";src:url("assets/fonts/PingAnLatinHei.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"PingAnLatinKai";src:url("assets/fonts/PingAnLatinKai.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"PingAnLatinRound";src:url("assets/fonts/PingAnLatinRound.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"PingAnLatinSong";src:url("assets/fonts/PingAnLatinSong.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"PingAnRoundHans";src:url("assets/fonts/PingAnRoundHans.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"PingAnRoundHant";src:url("assets/fonts/PingAnRoundHant.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"PingAnSongHans";src:url("assets/fonts/PingAnSongHans.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"PingAnSongHant";src:url("assets/fonts/PingAnSongHant.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+
+/* ---------- 語言切換 ---------- */
+.lang-select{
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+  background:#fff8e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237a1a14' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center;
+  border:1px solid rgba(255,226,168,.75);border-radius:999px;color:#7a1a14;
+  font-weight:800;font-size:.88rem;line-height:1.2;padding:8px 28px 8px 12px;min-height:44px;
+  box-shadow:0 2px 0 rgba(0,0,0,.08);max-width:108px;
+}
+.lang-select:focus-visible{outline:4px solid #1f6fb2;outline-offset:2px}
+@media (max-width: 560px){
+  .header-in{flex-wrap:wrap;row-gap:6px}
+  .header-actions{flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+  .lang-select{min-height:44px;padding:7px 25px 7px 10px;max-width:104px;font-size:.82rem}
+}
+
+html[lang="en"] .theme-bars .bar-row{grid-template-columns:9.2em 1fr 2.4em;font-size:.82rem}
+html[lang="en"] .theme-bars .bar-row > span:first-child{line-height:1.25}
 </style>
 </head>
 <body>
@@ -424,6 +460,11 @@ noscript{display:block;background:#ffe6d6;padding:14px;text-align:center;font-we
       </div>
     </div>
     <div class="header-actions">
+      <select id="langSelect" class="lang-select" aria-label="語言 Language" title="語言 Language">
+        <option value="zh-Hant">繁體中文</option>
+        <option value="zh-Hans">简体中文</option>
+        <option value="en">English</option>
+      </select>
       <button id="btnBig" class="btn btn-sm" aria-pressed="false" title="放大整個畫面的字">🔍 大字</button>
       <a class="btn btn-sm" href="#research" title="使用說明與調研摘要">📖 說明</a>
       <a class="btn btn-sm" href="#stats" title="主題人氣統計">📊 統計</a>
@@ -496,55 +537,12 @@ noscript{display:block;background:#ffe6d6;padding:14px;text-align:center;font-we
       </div>
 
       <div class="field">
-        <div class="field-label"><span>依照主題篩選</span><small>共 14 張底圖・6 大主題</small></div>
+        <div class="field-label"><span>依照主題篩選</span><small id="galleryCount">共 26 張底圖・6 大主題</small></div>
         <div class="chips" id="catChips" role="group" aria-label="底圖主題分類"></div>
       </div>
 
       <div class="field">
-        <div class="gallery" id="gallery" role="group" aria-label="底圖選擇">
-          <button class="theme-card" data-theme="lotus" data-cat="花卉" aria-pressed="true">
-            <img src="assets/thumbs/lotus.jpg" data-bg="assets/bg/lotus.jpg" alt="蓮花晨光底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">蓮花晨光</span><span class="theme-tag">花卉・人氣 98</span></span>
-          </button>
-          <button class="theme-card" data-theme="sunrise" data-cat="風景" aria-pressed="false">
-            <img src="assets/thumbs/sunrise.jpg" data-bg="assets/bg/sunrise.jpg" alt="雲海日出底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">雲海日出</span><span class="theme-tag">風景・人氣 95</span></span>
-          </button>
-          <button class="theme-card" data-theme="landscape" data-cat="風景" aria-pressed="false">
-            <img src="assets/thumbs/landscape.jpg" data-bg="assets/bg/landscape.jpg" alt="青綠山水底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">青綠山水</span><span class="theme-tag">風景・人氣 90</span></span>
-          </button>
-          <button class="theme-card" data-theme="peony" data-cat="花卉" aria-pressed="false">
-            <img src="assets/thumbs/peony.jpg" data-bg="assets/bg/peony.jpg" alt="富貴牡丹底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">富貴牡丹</span><span class="theme-tag">花卉・人氣 88</span></span>
-          </button>
-          <button class="theme-card" data-theme="zen" data-cat="心靈" aria-pressed="false">
-            <img src="assets/thumbs/zen.jpg" data-bg="assets/bg/zen.jpg" alt="佛光禪蓮底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">佛光禪蓮</span><span class="theme-tag">心靈・人氣 86</span></span>
-          </button>
-          <button class="theme-card" data-theme="lantern" data-cat="節慶" aria-pressed="false">
-            <img src="assets/thumbs/lantern.jpg" data-bg="assets/bg/lantern.jpg" alt="新春燈籠底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">新春燈籠</span><span class="theme-tag">節慶・人氣 85</span></span>
-          </button>
-          <button class="theme-card" data-theme="plum" data-cat="花卉" aria-pressed="false">
-            <img src="assets/thumbs/plum.jpg" data-bg="assets/bg/plum.jpg" alt="紅梅報春底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">紅梅報春</span><span class="theme-tag">花卉・人氣 82</span></span>
-          </button>
-          <button class="theme-card" data-theme="cat" data-cat="萌寵" aria-pressed="false">
-            <img src="assets/thumbs/cat.jpg" data-bg="assets/bg/cat.jpg" alt="可愛橘貓底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">可愛橘貓</span><span class="theme-tag">萌寵・人氣 80</span></span>
-          </button>
-          <button class="theme-card" data-theme="tea" data-cat="生活" aria-pressed="false">
-            <img src="assets/thumbs/tea.jpg" data-bg="assets/bg/tea.jpg" alt="茶香晨光底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">茶香晨光</span><span class="theme-tag">生活・人氣 78</span></span>
-          </button>
-          <button class="theme-card" data-theme="sunflower" data-cat="花卉" aria-pressed="false">
-            <img src="assets/thumbs/sunflower.jpg" data-bg="assets/bg/sunflower.jpg" alt="向日葵田底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">向日葵田</span><span class="theme-tag">花卉・人氣 76</span></span>
-          </button>
-          <button class="theme-card" data-theme="maple" data-cat="風景" aria-pressed="false">
-            <img src="assets/thumbs/maple.jpg" data-bg="assets/bg/maple.jpg" alt="楓紅秋色底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">楓紅秋色</span><span class="theme-tag">風景・人氣 74</span></span>
-          </button>
-          <button class="theme-card" data-theme="sea" data-cat="風景" aria-pressed="false">
-            <img src="assets/thumbs/sea.jpg" data-bg="assets/bg/sea.jpg" alt="海邊晚霞底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">海邊晚霞</span><span class="theme-tag">風景・人氣 73</span></span>
-          </button>
-          <button class="theme-card" data-theme="rice" data-cat="風景" aria-pressed="false">
-            <img src="assets/thumbs/rice.jpg" data-bg="assets/bg/rice.jpg" alt="金色稻田底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">金色稻田</span><span class="theme-tag">風景・人氣 72</span></span>
-          </button>
-          <button class="theme-card" data-theme="tangyuan" data-cat="節慶" aria-pressed="false">
-            <img src="assets/thumbs/tangyuan.jpg" data-bg="assets/bg/tangyuan.jpg" alt="冬至湯圓底圖" width="360" height="450" loading="lazy"><span class="theme-info"><span class="theme-name">冬至湯圓</span><span class="theme-tag">節慶・人氣 70</span></span>
-          </button>
-        </div>
+        <div class="gallery" id="gallery" role="group" aria-label="底圖選擇"></div>
         <div class="theme-note" id="themeNote"></div>
       </div>
 
@@ -623,6 +621,9 @@ noscript{display:block;background:#ffe6d6;padding:14px;text-align:center;font-we
           <button class="opt big-only" data-font="kai" aria-pressed="true"><b>楷書雅致</b></button>
           <button class="opt big-only" data-font="song" aria-pressed="false"><b>宋體經典</b></button>
           <button class="opt big-only" data-font="hei" aria-pressed="false"><b>黑體明亮</b></button>
+          <button class="opt big-only" data-font="round" aria-pressed="false"><b>粉圓圓體</b></button>
+          <button class="opt big-only" data-font="brush" aria-pressed="false"><b>行楷毛筆</b></button>
+          <button class="opt big-only" data-font="hand" aria-pressed="false"><b>手寫芫荽</b></button>
         </div>
       </div>
 
@@ -747,7 +748,7 @@ noscript{display:block;background:#ffe6d6;padding:14px;text-align:center;font-we
         <div class="bars" id="catBars"></div>
       </div>
       <div class="stat-box">
-        <h3>14 張底圖人氣指數</h3>
+        <h3 id="themeBarsTitle">26 張底圖人氣指數</h3>
         <div class="theme-bars" id="themeBars"></div>
       </div>
     </div>
@@ -828,7 +829,7 @@ noscript{display:block;background:#ffe6d6;padding:14px;text-align:center;font-we
     <details>
       <summary>7. 主題統計與底圖多元化</summary>
       <div class="research-body">
-        <p>依報導與文化研究歸納：花卉約 34%、風景約 30%、心靈祈福約 12%、節慶應景約 10%、萌寵約 8%、生活雅趣約 6%。本工具據此提供 14 張原創底圖（蓮花、牡丹、梅花、向日葵、雲海日出、青綠山水、楓紅、海邊晚霞、金色稻田、佛光禪蓮、茶香、橘貓、新春燈籠、冬至湯圓），並在下方即時統計您最常使用的主題，做為未來擴充依據。</p>
+        <p>依報導與文化研究歸納：花卉約 34%、風景約 30%、心靈祈福約 12%、節慶應景約 10%、萌寵約 8%、生活雅趣約 6%。本工具據此提供 26 張原創底圖（蓮花、牡丹、梅花、向日葵、櫻花、金菊、幽蘭、雲海日出、青綠山水、楓紅、海邊晚霞、金色稻田、竹林、湖光山色、飛瀑、雪山、佛光禪蓮、松柏、茶香、柿子、橘貓、柴犬、新春燈籠、冬至湯圓、花好月圓、端午粽香），並在下方即時統計您最常使用的主題，做為未來擴充依據。</p>
       </div>
     </details>
   </div>
@@ -862,267 +863,137 @@ const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const SITE_URL = 'https://tmnfjk6m-max.github.io/elder-blessing-card/';
 
-/* ---------- 底圖主題資料（人氣指數依文化研究與網路觀察歸納，非正式民調） ---------- */
-const THEME_META = {
-  lotus: { name: '蓮花晨光', cat: '花卉', pop: 98, meaning: '蓮花象徵清淨祥和，是長輩圖最經典的主題。', rec: { t: '早安', b: ['願您今天心情愉快', '身體健康，平安順心'] }, banks: ['morning', 'health', 'joy'] },
-  sunrise: { name: '雲海日出', cat: '風景', pop: 95, meaning: '日出雲海代表光明與新希望，最適合早安問候。', rec: { t: '早安', b: ['太陽出來了，好運也來了', '祝您今天精神飽滿，萬事如意'] }, banks: ['morning', 'health', 'wisdom'] },
-  landscape: { name: '青綠山水', cat: '風景', pop: 90, meaning: '山水畫意境悠然，寓意福壽綿長、心寬自在。', rec: { t: '平安喜樂', b: ['願您闔家平安，事事順心', '平安喜樂，福氣滿堂'] }, banks: ['health', 'wisdom', 'family'] },
-  peony: { name: '富貴牡丹', cat: '花卉', pop: 88, meaning: '牡丹象徵富貴吉祥、花開富貴，喜氣又大方。', rec: { t: '花開富貴', b: ['願您福氣滿堂，好運連連', '身體健康，萬事如意'] }, banks: ['joy', 'health', 'birthday'] },
-  zen: { name: '佛光禪蓮', cat: '心靈', pop: 86, meaning: '佛光與蓮花象徵平安祈福，適合祝禱與靜心問候。', rec: { t: '平安喜樂', b: ['願您無憂無慮，自在安康', '心靜平安，福慧增長'] }, banks: ['health', 'wisdom', 'joy'] },
-  lantern: { name: '新春燈籠', cat: '節慶', pop: 85, meaning: '紅燈籠與梅花是年節最應景的喜氣底圖。', rec: { t: '新年快樂', b: ['新春大吉，萬事如意', '願您闔家平安，福壽安康'] }, banks: ['joy', 'family', 'health'] },
-  plum: { name: '紅梅報春', cat: '花卉', pop: 82, meaning: '梅花堅毅報春，象徵愈冷愈開花的精神與新氣象。', rec: { t: '平安健康', b: ['願您身體康健，福壽綿長', '平安是福，健康是金'] }, banks: ['health', 'morning', 'wisdom'] },
-  cat: { name: '可愛橘貓', cat: '萌寵', pop: 80, meaning: '圓滾滾的橘貓療癒又招財，最能逗長輩開心。', rec: { t: '早安', b: ['一聲早安，一份牽掛', '願您吃得好、睡得香、天天開心'] }, banks: ['morning', 'joy', 'health'] },
-  tea: { name: '茶香晨光', cat: '生活', pop: 78, meaning: '一壺熱茶代表悠閒與情誼，適合老友問候。', rec: { t: '早安', b: ['泡壺好茶，等您來聊聊天', '願您健康順心，笑口常開'] }, banks: ['friends', 'morning', 'wisdom'] },
-  sunflower: { name: '向日葵田', cat: '花卉', pop: 76, meaning: '向日葵向陽而生，充滿活力與正能量。', rec: { t: '早安', b: ['新的一天，新的祝福', '願您健康長壽，闔家平安'] }, banks: ['morning', 'joy', 'health'] },
-  maple: { name: '楓紅秋色', cat: '風景', pop: 74, meaning: '楓紅秋意最適合重陽、秋分等秋季時節。', rec: { t: '秋日安康', b: ['秋意漸濃，祝福更濃', '願您平安順心，笑口常開'] }, banks: ['joy', 'wisdom', 'health'] },
-  sea: { name: '海邊晚霞', cat: '風景', pop: 73, meaning: '晚霞海景寧靜寬心，適合晚安問候與中秋時節。', rec: { t: '晚安', b: ['今天辛苦了', '願您一夜好眠，明天精神滿滿'] }, banks: ['evening', 'joy', 'family'] },
-  rice: { name: '金色稻田', cat: '風景', pop: 72, meaning: '金黃稻浪代表豐收與知足，充滿鄉土親切感。', rec: { t: '感恩有您', b: ['知足常樂，平安是福', '願您每天都有好心情'] }, banks: ['joy', 'health', 'family'] },
-  tangyuan: { name: '冬至湯圓', cat: '節慶', pop: 70, meaning: '一碗湯圓象徵團圓暖冬，最適合冬至與年節。', rec: { t: '冬至安康', b: ['冬至大如年，吃碗湯圓團圓', '願您闔家平安，健康長伴'] }, banks: ['family', 'joy', 'health'] }
+/* ---------- 多語言資料層：zh-Hant / zh-Hans / en ---------- */
+const I18N_DATA = {"zh-Hant":{"THEME_META":{"lotus":{"name":"蓮花晨光","cat":"花卉","catKey":"flower","pop":98,"meaning":"蓮花象徵清淨祥和，是長輩圖最經典的主題。","rec":{"t":"早安","b":["願您今天心情愉快","身體健康，平安順心"]},"banks":["morning","health","joy"]},"sunrise":{"name":"雲海日出","cat":"風景","catKey":"scenery","pop":95,"meaning":"日出雲海代表光明與新希望，最適合早安問候。","rec":{"t":"早安","b":["太陽出來了，好運也來了","祝您今天精神飽滿，萬事如意"]},"banks":["morning","health","wisdom"]},"landscape":{"name":"青綠山水","cat":"風景","catKey":"scenery","pop":90,"meaning":"山水畫意境悠然，寓意福壽綿長、心寬自在。","rec":{"t":"平安喜樂","b":["願您闔家平安，事事順心","平安喜樂，福氣滿堂"]},"banks":["health","wisdom","family"]},"peony":{"name":"富貴牡丹","cat":"花卉","catKey":"flower","pop":88,"meaning":"牡丹象徵富貴吉祥、花開富貴，喜氣又大方。","rec":{"t":"花開富貴","b":["願您福氣滿堂，好運連連","身體健康，萬事如意"]},"banks":["joy","health","birthday"]},"zen":{"name":"佛光禪蓮","cat":"心靈","catKey":"spirit","pop":86,"meaning":"佛光與蓮花象徵平安祈福，適合祝禱與靜心問候。","rec":{"t":"平安喜樂","b":["願您無憂無慮，自在安康","心靜平安，福慧增長"]},"banks":["health","wisdom","joy"]},"lantern":{"name":"新春燈籠","cat":"節慶","catKey":"fest","pop":85,"meaning":"紅燈籠與梅花是年節最應景的喜氣底圖。","rec":{"t":"新年快樂","b":["新春大吉，萬事如意","願您闔家平安，福壽安康"]},"banks":["joy","family","health"]},"plum":{"name":"紅梅報春","cat":"花卉","catKey":"flower","pop":82,"meaning":"梅花堅毅報春，象徵愈冷愈開花的精神與新氣象。","rec":{"t":"平安健康","b":["願您身體康健，福壽綿長","平安是福，健康是金"]},"banks":["health","morning","wisdom"]},"cat":{"name":"可愛橘貓","cat":"萌寵","catKey":"pet","pop":80,"meaning":"圓滾滾的橘貓療癒又招財，最能逗長輩開心。","rec":{"t":"早安","b":["一聲早安，一份牽掛","願您吃得好、睡得香、天天開心"]},"banks":["morning","joy","health"]},"tea":{"name":"茶香晨光","cat":"生活","catKey":"life","pop":78,"meaning":"一壺熱茶代表悠閒與情誼，適合老友問候。","rec":{"t":"早安","b":["泡壺好茶，等您來聊聊天","願您健康順心，笑口常開"]},"banks":["friends","morning","wisdom"]},"sunflower":{"name":"向日葵田","cat":"花卉","catKey":"flower","pop":76,"meaning":"向日葵向陽而生，充滿活力與正能量。","rec":{"t":"早安","b":["新的一天，新的祝福","願您健康長壽，闔家平安"]},"banks":["morning","joy","health"]},"maple":{"name":"楓紅秋色","cat":"風景","catKey":"scenery","pop":74,"meaning":"楓紅秋意最適合重陽、秋分等秋季時節。","rec":{"t":"秋日安康","b":["秋意漸濃，祝福更濃","願您平安順心，笑口常開"]},"banks":["joy","wisdom","health"]},"sea":{"name":"海邊晚霞","cat":"風景","catKey":"scenery","pop":73,"meaning":"晚霞海景寧靜寬心，適合晚安問候與中秋時節。","rec":{"t":"晚安","b":["今天辛苦了","願您一夜好眠，明天精神滿滿"]},"banks":["evening","joy","family"]},"rice":{"name":"金色稻田","cat":"風景","catKey":"scenery","pop":72,"meaning":"金黃稻浪代表豐收與知足，充滿鄉土親切感。","rec":{"t":"感恩有您","b":["知足常樂，平安是福","願您每天都有好心情"]},"banks":["joy","health","family"]},"tangyuan":{"name":"冬至湯圓","cat":"節慶","catKey":"fest","pop":70,"meaning":"一碗湯圓象徵團圓暖冬，最適合冬至與年節。","rec":{"t":"冬至安康","b":["冬至大如年，吃碗湯圓團圓","願您闔家平安，健康長伴"]},"banks":["family","joy","health"]},"dog":{"name":"柴犬笑顏","cat":"萌寵","catKey":"pet","pop":81,"meaning":"笑咪咪的柴犬像家裡的小太陽，帶來歡笑與好運。","rec":{"t":"早安","b":["柴犬一笑，煩惱全消","願您今天心情好，福氣跟著來"]},"banks":["morning","joy","health"]},"cherry":{"name":"櫻花滿開","cat":"花卉","catKey":"flower","pop":79,"meaning":"粉嫩櫻花象徵春日與美好緣分，浪漫又喜氣。","rec":{"t":"春日平安","b":["櫻花盛開，好事自來","願您平安順心，笑口常開"]},"banks":["morning","joy","health"]},"bamboo":{"name":"竹林清風","cat":"風景","catKey":"scenery","pop":77,"meaning":"翠竹挺拔虛心，寓意平安節節高升、君子長壽。","rec":{"t":"平安喜樂","b":["竹報平安，清風送爽","願您身體健康，事事順心"]},"banks":["health","wisdom","joy"]},"pine":{"name":"松柏長青","cat":"心靈","catKey":"spirit","pop":76,"meaning":"蒼松翠柏四季常青，象徵長壽堅毅與福澤綿長。","rec":{"t":"福壽安康","b":["松柏長青，福壽綿長","願您身體硬朗，笑口常開"]},"banks":["health","birthday","wisdom"]},"chrysanthemum":{"name":"金菊秋韻","cat":"花卉","catKey":"flower","pop":75,"meaning":"金黃菊花是重陽與秋日的代表，寓意健康長壽。","rec":{"t":"重陽安康","b":["九九重陽，菊香滿園","願您健康長壽，福壽綿長"]},"banks":["health","joy","wisdom"]},"lake":{"name":"湖光山色","cat":"風景","catKey":"scenery","pop":72,"meaning":"碧湖映山，寧靜開闊，讓人心情舒暢、放下煩憂。","rec":{"t":"心靜平安","b":["湖光山色，心境開闊","願您無憂無慮，自在安康"]},"banks":["wisdom","health","evening"]},"moon":{"name":"花好月圓","cat":"節慶","catKey":"fest","pop":72,"meaning":"滿月與花影象徵團圓美滿，最適合中秋與元宵。","rec":{"t":"花好月圓","b":["月圓人團圓，花好人團聚","願您闔家平安，幸福美滿"]},"banks":["family","joy","health"]},"orchid":{"name":"幽蘭雅韻","cat":"花卉","catKey":"flower","pop":71,"meaning":"蘭花清雅高貴，寓意品格高潔、福氣幽長。","rec":{"t":"平安健康","b":["蘭香幽遠，福氣綿長","願您身體康健，心情舒暢"]},"banks":["health","wisdom","joy"]},"persimmon":{"name":"柿柿如意","cat":"生活","catKey":"life","pop":70,"meaning":"紅柿滿枝諧音「事事如意」，是秋日最討喜的吉祥果。","rec":{"t":"事事如意","b":["柿子紅了，好事近了","願您事事順心，天天開心"]},"banks":["joy","health","family"]},"waterfall":{"name":"飛瀑流泉","cat":"風景","catKey":"scenery","pop":69,"meaning":"飛瀑流泉聲勢壯闊又清涼，帶來財源與活力。","rec":{"t":"平安順心","b":["泉水叮咚，好運相逢","願您身體健康，財源廣進"]},"banks":["health","joy","wisdom"]},"snow":{"name":"雪山晨曦","cat":"風景","catKey":"scenery","pop":68,"meaning":"靄靄雪山映著晨光，純淨壯麗，象徵堅定與新希望。","rec":{"t":"冬日安康","b":["雪山迎曙光，瑞氣滿人間","願您健康平安，溫暖過冬"]},"banks":["health","morning","wisdom"]},"zongzi":{"name":"端午粽香","cat":"節慶","catKey":"fest","pop":68,"meaning":"粽葉飄香是端午的記憶，寓意平安避邪、闔家團圓。","rec":{"t":"端午安康","b":["粽葉飄香，端午安康","願您闔家平安，健康順遂"]},"banks":["family","health","joy"]}},"BANKS":{"morning":{"name":"早安問候","items":[{"t":"早安","b":["美好的一天，從我的問候開始","願您心情愉快，身體健康"]},{"t":"早安","b":["晨光正好，微風不燥","願您今天平安順心，笑容滿面"]},{"t":"早安","b":["一聲早安，一份牽掛","願您吃得好、睡得香、天天開心"]},{"t":"早安","b":["太陽出來了，好運也來了","祝您今天精神飽滿，萬事如意"]},{"t":"早安","b":["新的一天，新的祝福","願您健康長壽，闔家平安"]},{"t":"早安","b":["早上好！記得喝杯溫水","願您神清氣爽，福氣滿滿"]},{"t":"早安","b":["歲月靜好，問候送到","願您今天順心如意，平安喜樂"]},{"t":"早安","b":["有緣相逢，真心問候","願您天天好心情，日日都平安"]},{"t":"午安","b":["記得吃午餐，歇一會兒","願您午安，身體健康"]},{"t":"早安","b":["鳥語花香，晨光圍繞","願您今天好事連連，笑口常開"]}]},"health":{"name":"平安健康","items":[{"t":"平安健康","b":["平安是福，健康是金","願您身體康健，福壽綿長"]},{"t":"身體健康","b":["千好萬好，不如身體好","願您笑口常開，健康常在"]},{"t":"平安喜樂","b":["願您闔家平安，事事順心","平安喜樂，福氣滿堂"]},{"t":"健康長壽","b":["福如東海，壽比南山","願您年年有今日，歲歲有今朝"]},{"t":"萬事如意","b":["願您心想事成，事事如意","好運連連，福星高照"]},{"t":"福壽安康","b":["松鶴延年，福壽安康","願您身體硬朗，笑口常開"]},{"t":"平安是福","b":["知足常樂，平安是福","願您每天都有好心情"]},{"t":"順心如意","b":["願您煩惱少少，快樂多多","身體健康，萬事順心"]}]},"joy":{"name":"喜樂感恩","items":[{"t":"感恩有您","b":["感謝生命中有您","願您平安喜樂，幸福長伴"]},{"t":"知足常樂","b":["心寬一寸，路寬一丈","願您每天笑呵呵，福氣自然來"]},{"t":"歡喜自在","b":["笑一笑，十年少","願您歡喜過每一天，自在又逍遙"]},{"t":"幸福滿滿","b":["願您被幸福包圍，被快樂追隨","日子甜甜，好運連連"]},{"t":"福氣滿滿","b":["福氣到，好運到","願您天天驚喜，日日開心"]},{"t":"心靜平安","b":["心靜自然涼，放下就是福","願您無憂無慮，自在安康"]},{"t":"花開富貴","b":["花開富貴，竹報平安","願您福氣滿堂，好運連連"]},{"t":"善緣廣結","b":["心存善念，福報自來","願您廣結善緣，處處逢貴人"]}]},"family":{"name":"家庭親情","items":[{"t":"闔家平安","b":["願我們一家人平安健康","和樂融融，幸福美滿"]},{"t":"親情問候","b":["天氣多變，記得添衣","願您一切安好，有空常聯絡"]},{"t":"天倫之樂","b":["兒孫滿堂，笑聲滿屋","願您享盡天倫之樂，福氣綿綿"]},{"t":"家和人興","b":["家和萬事興","願您闔家歡樂，平安順心"]},{"t":"想念您","b":["一通電話，一聲問候","願您知道，我們一直都在"]},{"t":"兒孫孝順","b":["願您兒孫孝順，家庭和樂","每天都過得踏實又幸福"]}]},"friends":{"name":"老友問候","items":[{"t":"老友早安","b":["老朋友，近來可好？","願您身體康健，天天開心"]},{"t":"友誼長存","b":["世間緣分最可貴","願我們的友誼長長久久"]},{"t":"有空來坐","b":["泡壺好茶，等您來聊聊天","願您健康順心，笑口常開"]},{"t":"問候老友","b":["歲月帶不走真情","願您平安順遂，快樂常伴"]},{"t":"以茶會友","b":["一杯清茶，一份情誼","願您日子清閒，身心安康"]}]},"evening":{"name":"晚安祝福","items":[{"t":"晚安","b":["今天辛苦了","願您一夜好眠，明天精神滿滿"]},{"t":"晚安","b":["夜色溫柔，燈火可親","願您夢裡香甜，平安入眠"]},{"t":"晚安","b":["放下今天的煩惱","願您睡個好覺，明天更好"]},{"t":"晚安","b":["月亮代表我的心","祝您晚安，好夢連連"]}]},"birthday":{"name":"生日祝壽","items":[{"t":"生日快樂","b":["祝您福如東海，壽比南山","生日快樂，健康長壽"]},{"t":"福壽雙全","b":["願您松鶴延年，福壽雙全","年年有今日，歲歲有今朝"]},{"t":"壽星高照","b":["祝您壽星高照，身體硬朗","笑口常開，幸福滿堂"]},{"t":"不老松","b":["願您像不老松一樣硬朗","天天開心，歲歲平安"]}]},"wisdom":{"name":"心靈勵志","items":[{"t":"心寬是福","b":["放下執念，心寬路就寬","願您平安自在，歡喜無憂"]},{"t":"活在當下","b":["不念過去，不畏將來","珍惜眼前，歡喜過好每一天"]},{"t":"笑看人生","b":["人生沒有過不去的坎","願您笑看風雨，泰然自若"]},{"t":"知足惜福","b":["知足的人最富有","惜福的人最有福"]},{"t":"善念長存","b":["心存善念，天必佑之","願您一生平安，福慧雙修"]},{"t":"慢活人生","b":["日子不急，慢慢走","願您身體安康，心情舒暢"]}]}},"OCCASIONS":{"立春":{"kind":"term","name":"立春","theme":"plum","seal":"春暖花開","items":[{"t":"立春","b":["一年之計在於春","願您新春新氣象，平安又順心"]},{"t":"立春","b":["春回大地，萬物復甦","願您身體健康，福氣滿滿"]}]},"雨水":{"kind":"term","name":"雨水","theme":"landscape","seal":"平安喜樂","items":[{"t":"雨水","b":["春雨綿綿，潤物無聲","願您平安順心，健康常伴"]},{"t":"雨水","b":["雨水時節，記得添衣帶傘","願您日日安好，事事順心"]}]},"驚蟄":{"kind":"term","name":"驚蟄","theme":"sunflower","seal":"好運連連","items":[{"t":"驚蟄","b":["春雷一響，萬物復甦","願您精神飽滿，好運連連"]},{"t":"驚蟄","b":["驚蟄到，福氣到","願您身體康健，笑口常開"]}]},"春分":{"kind":"term","name":"春分","theme":"cherry","seal":"平安喜樂","items":[{"t":"春分","b":["春色正中分，祝福正當時","願您平安喜樂，萬事順意"]},{"t":"春分","b":["日夜平分，健康滿分","願您天天開心，好運加倍"]}]},"清明":{"kind":"term","name":"清明","theme":"landscape","seal":"闔家平安","items":[{"t":"清明","b":["慎終追遠，感念親恩","願您闔家平安，身心安康"]},{"t":"清明","b":["清明時節，思念綿綿","願所愛之人皆安好，天上人間共平安"]},{"t":"清明","b":["清明春光好，踏青正當時","願您平安順心，身體健康"]}]},"穀雨":{"kind":"term","name":"穀雨","theme":"tea","seal":"平安健康","items":[{"t":"穀雨","b":["穀雨春光曉，山川黛色青","願您平安順遂，健康長伴"]},{"t":"穀雨","b":["雨生百穀，福滿人間","願您財源廣進，闔家安康"]}]},"立夏":{"kind":"term","name":"立夏","theme":"lotus","seal":"清涼安康","items":[{"t":"立夏","b":["立夏到，好運到","願您心靜自然涼，健康又順心"]},{"t":"立夏","b":["告別春天，迎接盛夏","願您活力滿滿，笑口常開"]}]},"小滿":{"kind":"term","name":"小滿","theme":"sunflower","seal":"小滿即安","items":[{"t":"小滿","b":["小滿勝萬全，知足就是福","願您生活美滿，健康平安"]},{"t":"小滿","b":["麥穗漸滿，幸福漸濃","願您事事順心，好運滿滿"]}]},"芒種":{"kind":"term","name":"芒種","theme":"rice","seal":"豐收滿滿","items":[{"t":"芒種","b":["芒種忙種，種下好運","願您收穫滿滿，福氣連連"]},{"t":"芒種","b":["仲夏時節，記得補充水分","願您身體安康，清涼一夏"]}]},"夏至":{"kind":"term","name":"夏至","theme":"lotus","seal":"清涼一夏","items":[{"t":"夏至","b":["夏至到，記得吃碗麵","願您順順利利，健康長伴"]},{"t":"夏至","b":["日長夜短，祝福更長","願您清涼一夏，平安自在"]}]},"小暑":{"kind":"term","name":"小暑","theme":"lotus","seal":"心靜自然涼","items":[{"t":"小暑","b":["小暑至，祝福到","願您心靜如水，清涼安康"]},{"t":"小暑","b":["暑氣漸盛，記得多喝水","願您神清氣爽，平安順心"]}]},"大暑":{"kind":"term","name":"大暑","theme":"sea","seal":"平安健康","items":[{"t":"大暑","b":["大暑到，心靜自然涼","願您平安健康，清涼度夏"]},{"t":"大暑","b":["熱在三伏，祝福最真","願您笑口常開，身體安康"]}]},"立秋":{"kind":"term","name":"立秋","theme":"rice","seal":"秋日安康","items":[{"t":"立秋","b":["秋風起，好運來","願您秋日安康，收穫滿滿"]},{"t":"立秋","b":["立秋到，記得貼秋膘","願您身體硬朗，心情舒暢"]}]},"處暑":{"kind":"term","name":"處暑","theme":"lake","seal":"平安喜樂","items":[{"t":"處暑","b":["處暑到，暑氣消","願您清涼自在，平安喜樂"]},{"t":"處暑","b":["秋高氣爽，祝福送上","願您身體康健，萬事順心"]}]},"白露":{"kind":"term","name":"白露","theme":"rice","seal":"平安健康","items":[{"t":"白露","b":["白露到，記得早晚添衣","願您平安健康，日日開心"]},{"t":"白露","b":["露從今夜白，祝福送心懷","願您秋冬溫暖，倍加安康"]}]},"秋分":{"kind":"term","name":"秋分","theme":"maple","seal":"豐收滿滿","items":[{"t":"秋分","b":["秋分到，豐收忙","願您收穫滿滿，好運連連"]},{"t":"秋分","b":["日夜平分，祝福滿分","願您平安喜樂，身體健康"]}]},"寒露":{"kind":"term","name":"寒露","theme":"maple","seal":"平安健康","items":[{"t":"寒露","b":["寒露至，記得添衣保暖","願您健康常伴，溫暖一秋"]},{"t":"寒露","b":["秋意漸濃，祝福更濃","願您平安順心，笑口常開"]}]},"霜降":{"kind":"term","name":"霜降","theme":"persimmon","seal":"事事如意","items":[{"t":"霜降","b":["霜降到，好柿連連","願您事事如意，健康平安"]},{"t":"霜降","b":["霜降時節，早晚轉涼","願您添衣保暖，身體安康"]}]},"立冬":{"kind":"term","name":"立冬","theme":"tangyuan","seal":"冬日安康","items":[{"t":"立冬","b":["立冬補冬，補嘴空","願您健康過冬，平安順心"]},{"t":"立冬","b":["冬序啟，萬物藏","願您心暖身安，福氣滿滿"]}]},"小雪":{"kind":"term","name":"小雪","theme":"plum","seal":"平安喜樂","items":[{"t":"小雪","b":["小雪到了，天冷記得多穿衣","願您心存暖陽，日日安康"]},{"t":"小雪","b":["小雪至，祝福到","願您平安喜樂，冬日溫暖"]}]},"大雪":{"kind":"term","name":"大雪","theme":"snow","seal":"平安健康","items":[{"t":"大雪","b":["大雪紛飛，祝福相隨","願您健康平安，暖心過冬"]},{"t":"大雪","b":["大雪到，吃好穿暖","願您幸福安康，萬事順遂"]}]},"冬至":{"kind":"term","name":"冬至","theme":"tangyuan","seal":"冬至安康","items":[{"t":"冬至安康","b":["冬至大如年，吃碗湯圓團圓","願您闔家平安，健康長伴"]},{"t":"冬至福至","b":["冬至到，湯圓圓","願您身體健康，幸福滿滿"]},{"t":"冬至","b":["冬至過，一陽生","願您歲歲安康，事事順心"]}]},"小寒":{"kind":"term","name":"小寒","theme":"plum","seal":"平安健康","items":[{"t":"小寒","b":["小寒到，記得保暖","願您健康平安，溫暖過冬"]},{"t":"小寒","b":["小寒勝大寒，問候暖人心","願您身體硬朗，諸事順心"]}]},"大寒":{"kind":"term","name":"大寒","theme":"lantern","seal":"平安喜樂","items":[{"t":"大寒","b":["大寒到，年味濃","願您平安喜樂，迎接新年"]},{"t":"大寒","b":["寒冬將盡，春日可期","願您健康順心，福氣滿滿"]}]},"春節":{"kind":"lunar","month":1,"day":1,"name":"春節","theme":"lantern","seal":"新年快樂","items":[{"t":"新年快樂","b":["新春大吉，萬事如意","願您闔家平安，福壽安康"]},{"t":"恭賀新禧","b":["恭喜恭喜，新年好","願您財源廣進，健康長壽"]},{"t":"新春吉祥","b":["炮竹一聲除舊歲","願您年年有餘，歲歲平安"]}]},"元宵節":{"kind":"lunar","month":1,"day":15,"name":"元宵節","theme":"moon","seal":"花好月圓","items":[{"t":"元宵節快樂","b":["元宵吃湯圓，月圓人團圓","願您闔家平安，幸福滿滿"]},{"t":"元宵佳節","b":["花好月圓人團圓","願您心想事成，好運連連"]}]},"龍抬頭":{"kind":"lunar","month":2,"day":2,"name":"龍抬頭","theme":"sunrise","seal":"鴻運當頭","items":[{"t":"龍抬頭","b":["二月二，龍抬頭","願您鴻運當頭，健康長壽"]},{"t":"龍抬頭","b":["龍抬頭，好兆頭","願您事事順心，福氣滿滿"]}]},"端午節":{"kind":"lunar","month":5,"day":5,"name":"端午節","theme":"zongzi","seal":"端午安康","items":[{"t":"端午安康","b":["端午佳節，粽葉飄香","願您闔家平安，健康順遂"]},{"t":"端午節快樂","b":["吃粽子，戴香包","願您驅邪避凶，平安一夏"]}]},"七夕":{"kind":"lunar","month":7,"day":7,"name":"七夕","theme":"sea","seal":"幸福美滿","items":[{"t":"七夕快樂","b":["願天下有情人終成眷屬","願您與所愛之人相伴到老"]},{"t":"七夕","b":["執子之手，與子偕老","願您幸福美滿，情誼長存"]}]},"中元節":{"kind":"lunar","month":7,"day":15,"name":"中元節","theme":"zen","seal":"闔家平安","items":[{"t":"中元平安","b":["中元時節，慎終追遠","願您闔家平安，福壽安康"]},{"t":"中元節","b":["心存善念，闔家平安","願您平安順遂，事事順心"]}]},"中秋節":{"kind":"lunar","month":8,"day":15,"name":"中秋節","theme":"moon","seal":"花好月圓","items":[{"t":"中秋節快樂","b":["月圓人團圓，中秋共此時","願您闔家歡樂，平安健康"]},{"t":"中秋佳節","b":["但願人長久，千里共嬋娟","願您幸福美滿，身體安康"]},{"t":"中秋","b":["月到中秋分外明","願您人圓事圓，心想事成"]}]},"重陽節":{"kind":"lunar","month":9,"day":9,"name":"重陽節","theme":"chrysanthemum","seal":"重陽安康","items":[{"t":"重陽安康","b":["九九重陽，久久安康","願您健康長壽，福壽綿長"]},{"t":"重陽敬老","b":["歲歲重陽，今又重陽","願天下長輩平安康健，福壽綿長"]}]},"臘八節":{"kind":"lunar","month":12,"day":8,"name":"臘八節","theme":"tangyuan","seal":"臘八安康","items":[{"t":"臘八節","b":["臘八粥香，年味漸濃","願您平安喜樂，健康順遂"]},{"t":"臘八安康","b":["過了臘八就是年","願您闔家平安，福氣滿滿"]}]},"尾牙":{"kind":"lunar","month":12,"day":16,"name":"尾牙","theme":"rice","seal":"豐收滿滿","items":[{"t":"尾牙","b":["一年辛勞，感謝有您","願您來年順遂，健康平安"]},{"t":"尾牙","b":["尾牙吃平安，好運一整年","願您闔家安康，財源廣進"]}]},"元旦":{"kind":"fixed","md":"01-01","name":"元旦","theme":"sunrise","seal":"新年快樂","items":[{"t":"元旦快樂","b":["新的一年，新的開始","願您平安健康，心想事成"]},{"t":"新年快樂","b":["一元復始，萬象更新","願您闔家平安，福氣滿門"]}]},"母親節":{"kind":"mother","name":"母親節","theme":"peony","seal":"母親快樂","items":[{"t":"母親節快樂","b":["祝天下媽媽母親節快樂","願您健康長壽，幸福滿滿"]},{"t":"感恩媽媽","b":["媽媽辛苦了，謝謝您","願您平安喜樂，笑口常開"]}]},"父親節":{"kind":"fixed","md":"08-08","name":"父親節","theme":"landscape","seal":"父親快樂","items":[{"t":"父親節快樂","b":["祝天下爸爸父親節快樂","願您身體健康，萬事順心"]},{"t":"感恩爸爸","b":["爸爸辛苦了，謝謝您","願您平安健康，歡喜自在"]}]},"除夕":{"kind":"eve","name":"除夕","theme":"lantern","seal":"闔家團圓","items":[{"t":"除夕團圓","b":["除夕夜，團圓時","願您闔家平安，新春吉祥"]},{"t":"除夕快樂","b":["辭舊迎新，闔家團圓","願您新的一年健康順心"]}]}},"BANK_ORDER":[{"key":"morning","name":"早安問候","icon":"☀️"},{"key":"health","name":"平安健康","icon":"🍎"},{"key":"joy","name":"喜樂感恩","icon":"😊"},{"key":"family","name":"家庭親情","icon":"🏠"},{"key":"friends","name":"老友問候","icon":"🍵"},{"key":"evening","name":"晚安祝福","icon":"🌙"},{"key":"birthday","name":"生日祝壽","icon":"🎂"},{"key":"wisdom","name":"心靈勵志","icon":"🌿"}],"CATS":[{"key":"all","name":"全部"},{"key":"flower","name":"花卉"},{"key":"scenery","name":"風景"},{"key":"spirit","name":"心靈"},{"key":"pet","name":"萌寵"},{"key":"life","name":"生活"},{"key":"fest","name":"節慶"}],"THEME_ORDER":["lotus","sunrise","landscape","peony","zen","lantern","plum","cat","tea","sunflower","maple","sea","rice","tangyuan","dog","cherry","bamboo","pine","chrysanthemum","lake","moon","orchid","persimmon","waterfall","snow","zongzi"]},"zh-Hans":{"THEME_META":{"lotus":{"name":"莲花晨光","cat":"花卉","catKey":"flower","pop":98,"meaning":"莲花象征清净祥和，是长辈图最经典的主题。","rec":{"t":"早安","b":["愿您今天心情愉快","身体健康，平安顺心"]},"banks":["morning","health","joy"]},"sunrise":{"name":"云海日出","cat":"风景","catKey":"scenery","pop":95,"meaning":"日出云海代表光明与新希望，最适合早安问候。","rec":{"t":"早安","b":["太阳出来了，好运也来了","祝您今天精神饱满，万事如意"]},"banks":["morning","health","wisdom"]},"landscape":{"name":"青绿山水","cat":"风景","catKey":"scenery","pop":90,"meaning":"山水画意境悠然，寓意福寿绵长、心宽自在。","rec":{"t":"平安喜乐","b":["愿您阖家平安，事事顺心","平安喜乐，福气满堂"]},"banks":["health","wisdom","family"]},"peony":{"name":"富贵牡丹","cat":"花卉","catKey":"flower","pop":88,"meaning":"牡丹象征富贵吉祥、花开富贵，喜气又大方。","rec":{"t":"花开富贵","b":["愿您福气满堂，好运连连","身体健康，万事如意"]},"banks":["joy","health","birthday"]},"zen":{"name":"佛光禅莲","cat":"心灵","catKey":"spirit","pop":86,"meaning":"佛光与莲花象征平安祈福，适合祝祷与静心问候。","rec":{"t":"平安喜乐","b":["愿您无忧无虑，自在安康","心静平安，福慧增长"]},"banks":["health","wisdom","joy"]},"lantern":{"name":"新春灯笼","cat":"节庆","catKey":"fest","pop":85,"meaning":"红灯笼与梅花是年节最应景的喜气底图。","rec":{"t":"新年快乐","b":["新春大吉，万事如意","愿您阖家平安，福寿安康"]},"banks":["joy","family","health"]},"plum":{"name":"红梅报春","cat":"花卉","catKey":"flower","pop":82,"meaning":"梅花坚毅报春，象征愈冷愈开花的精神与新气象。","rec":{"t":"平安健康","b":["愿您身体康健，福寿绵长","平安是福，健康是金"]},"banks":["health","morning","wisdom"]},"cat":{"name":"可爱橘猫","cat":"萌宠","catKey":"pet","pop":80,"meaning":"圆滚滚的橘猫疗愈又招财，最能逗长辈开心。","rec":{"t":"早安","b":["一声早安，一份牵挂","愿您吃得好、睡得香、天天开心"]},"banks":["morning","joy","health"]},"tea":{"name":"茶香晨光","cat":"生活","catKey":"life","pop":78,"meaning":"一壶热茶代表悠闲与情谊，适合老友问候。","rec":{"t":"早安","b":["泡壶好茶，等您来聊聊天","愿您健康顺心，笑口常开"]},"banks":["friends","morning","wisdom"]},"sunflower":{"name":"向日葵田","cat":"花卉","catKey":"flower","pop":76,"meaning":"向日葵向阳而生，充满活力与正能量。","rec":{"t":"早安","b":["新的一天，新的祝福","愿您健康长寿，阖家平安"]},"banks":["morning","joy","health"]},"maple":{"name":"枫红秋色","cat":"风景","catKey":"scenery","pop":74,"meaning":"枫红秋意最适合重阳、秋分等秋季时节。","rec":{"t":"秋日安康","b":["秋意渐浓，祝福更浓","愿您平安顺心，笑口常开"]},"banks":["joy","wisdom","health"]},"sea":{"name":"海边晚霞","cat":"风景","catKey":"scenery","pop":73,"meaning":"晚霞海景宁静宽心，适合晚安问候与中秋时节。","rec":{"t":"晚安","b":["今天辛苦了","愿您一夜好眠，明天精神满满"]},"banks":["evening","joy","family"]},"rice":{"name":"金色稻田","cat":"风景","catKey":"scenery","pop":72,"meaning":"金黄稻浪代表丰收与知足，充满乡土亲切感。","rec":{"t":"感恩有您","b":["知足常乐，平安是福","愿您每天都有好心情"]},"banks":["joy","health","family"]},"tangyuan":{"name":"冬至汤圆","cat":"节庆","catKey":"fest","pop":70,"meaning":"一碗汤圆象征团圆暖冬，最适合冬至与年节。","rec":{"t":"冬至安康","b":["冬至大如年，吃碗汤圆团圆","愿您阖家平安，健康长伴"]},"banks":["family","joy","health"]},"dog":{"name":"柴犬笑颜","cat":"萌宠","catKey":"pet","pop":81,"meaning":"笑咪咪的柴犬像家里的小太阳，带来欢笑与好运。","rec":{"t":"早安","b":["柴犬一笑，烦恼全消","愿您今天心情好，福气跟著来"]},"banks":["morning","joy","health"]},"cherry":{"name":"樱花满开","cat":"花卉","catKey":"flower","pop":79,"meaning":"粉嫩樱花象征春日与美好缘分，浪漫又喜气。","rec":{"t":"春日平安","b":["樱花盛开，好事自来","愿您平安顺心，笑口常开"]},"banks":["morning","joy","health"]},"bamboo":{"name":"竹林清风","cat":"风景","catKey":"scenery","pop":77,"meaning":"翠竹挺拔虚心，寓意平安节节高升、君子长寿。","rec":{"t":"平安喜乐","b":["竹报平安，清风送爽","愿您身体健康，事事顺心"]},"banks":["health","wisdom","joy"]},"pine":{"name":"松柏长青","cat":"心灵","catKey":"spirit","pop":76,"meaning":"苍松翠柏四季常青，象征长寿坚毅与福泽绵长。","rec":{"t":"福寿安康","b":["松柏长青，福寿绵长","愿您身体硬朗，笑口常开"]},"banks":["health","birthday","wisdom"]},"chrysanthemum":{"name":"金菊秋韵","cat":"花卉","catKey":"flower","pop":75,"meaning":"金黄菊花是重阳与秋日的代表，寓意健康长寿。","rec":{"t":"重阳安康","b":["九九重阳，菊香满园","愿您健康长寿，福寿绵长"]},"banks":["health","joy","wisdom"]},"lake":{"name":"湖光山色","cat":"风景","catKey":"scenery","pop":72,"meaning":"碧湖映山，宁静开阔，让人心情舒畅、放下烦忧。","rec":{"t":"心静平安","b":["湖光山色，心境开阔","愿您无忧无虑，自在安康"]},"banks":["wisdom","health","evening"]},"moon":{"name":"花好月圆","cat":"节庆","catKey":"fest","pop":72,"meaning":"满月与花影象征团圆美满，最适合中秋与元宵。","rec":{"t":"花好月圆","b":["月圆人团圆，花好人团聚","愿您阖家平安，幸福美满"]},"banks":["family","joy","health"]},"orchid":{"name":"幽兰雅韵","cat":"花卉","catKey":"flower","pop":71,"meaning":"兰花清雅高贵，寓意品格高洁、福气幽长。","rec":{"t":"平安健康","b":["兰香幽远，福气绵长","愿您身体康健，心情舒畅"]},"banks":["health","wisdom","joy"]},"persimmon":{"name":"柿柿如意","cat":"生活","catKey":"life","pop":70,"meaning":"红柿满枝谐音「事事如意」，是秋日最讨喜的吉祥果。","rec":{"t":"事事如意","b":["柿子红了，好事近了","愿您事事顺心，天天开心"]},"banks":["joy","health","family"]},"waterfall":{"name":"飞瀑流泉","cat":"风景","catKey":"scenery","pop":69,"meaning":"飞瀑流泉声势壮阔又清凉，带来财源与活力。","rec":{"t":"平安顺心","b":["泉水叮咚，好运相逢","愿您身体健康，财源广进"]},"banks":["health","joy","wisdom"]},"snow":{"name":"雪山晨曦","cat":"风景","catKey":"scenery","pop":68,"meaning":"霭霭雪山映著晨光，纯净壮丽，象征坚定与新希望。","rec":{"t":"冬日安康","b":["雪山迎曙光，瑞气满人间","愿您健康平安，温暖过冬"]},"banks":["health","morning","wisdom"]},"zongzi":{"name":"端午粽香","cat":"节庆","catKey":"fest","pop":68,"meaning":"粽叶飘香是端午的记忆，寓意平安避邪、阖家团圆。","rec":{"t":"端午安康","b":["粽叶飘香，端午安康","愿您阖家平安，健康顺遂"]},"banks":["family","health","joy"]}},"BANKS":{"morning":{"name":"早安问候","items":[{"t":"早安","b":["美好的一天，从我的问候开始","愿您心情愉快，身体健康"]},{"t":"早安","b":["晨光正好，微风不燥","愿您今天平安顺心，笑容满面"]},{"t":"早安","b":["一声早安，一份牵挂","愿您吃得好、睡得香、天天开心"]},{"t":"早安","b":["太阳出来了，好运也来了","祝您今天精神饱满，万事如意"]},{"t":"早安","b":["新的一天，新的祝福","愿您健康长寿，阖家平安"]},{"t":"早安","b":["早上好！记得喝杯温水","愿您神清气爽，福气满满"]},{"t":"早安","b":["岁月静好，问候送到","愿您今天顺心如意，平安喜乐"]},{"t":"早安","b":["有缘相逢，真心问候","愿您天天好心情，日日都平安"]},{"t":"午安","b":["记得吃午餐，歇一会儿","愿您午安，身体健康"]},{"t":"早安","b":["鸟语花香，晨光围绕","愿您今天好事连连，笑口常开"]}]},"health":{"name":"平安健康","items":[{"t":"平安健康","b":["平安是福，健康是金","愿您身体康健，福寿绵长"]},{"t":"身体健康","b":["千好万好，不如身体好","愿您笑口常开，健康常在"]},{"t":"平安喜乐","b":["愿您阖家平安，事事顺心","平安喜乐，福气满堂"]},{"t":"健康长寿","b":["福如东海，寿比南山","愿您年年有今日，岁岁有今朝"]},{"t":"万事如意","b":["愿您心想事成，事事如意","好运连连，福星高照"]},{"t":"福寿安康","b":["松鹤延年，福寿安康","愿您身体硬朗，笑口常开"]},{"t":"平安是福","b":["知足常乐，平安是福","愿您每天都有好心情"]},{"t":"顺心如意","b":["愿您烦恼少少，快乐多多","身体健康，万事顺心"]}]},"joy":{"name":"喜乐感恩","items":[{"t":"感恩有您","b":["感谢生命中有您","愿您平安喜乐，幸福长伴"]},{"t":"知足常乐","b":["心宽一寸，路宽一丈","愿您每天笑呵呵，福气自然来"]},{"t":"欢喜自在","b":["笑一笑，十年少","愿您欢喜过每一天，自在又逍遥"]},{"t":"幸福满满","b":["愿您被幸福包围，被快乐追随","日子甜甜，好运连连"]},{"t":"福气满满","b":["福气到，好运到","愿您天天惊喜，日日开心"]},{"t":"心静平安","b":["心静自然凉，放下就是福","愿您无忧无虑，自在安康"]},{"t":"花开富贵","b":["花开富贵，竹报平安","愿您福气满堂，好运连连"]},{"t":"善缘广结","b":["心存善念，福报自来","愿您广结善缘，处处逢贵人"]}]},"family":{"name":"家庭亲情","items":[{"t":"阖家平安","b":["愿我们一家人平安健康","和乐融融，幸福美满"]},{"t":"亲情问候","b":["天气多变，记得添衣","愿您一切安好，有空常联络"]},{"t":"天伦之乐","b":["儿孙满堂，笑声满屋","愿您享尽天伦之乐，福气绵绵"]},{"t":"家和人兴","b":["家和万事兴","愿您阖家欢乐，平安顺心"]},{"t":"想念您","b":["一通电话，一声问候","愿您知道，我们一直都在"]},{"t":"儿孙孝顺","b":["愿您儿孙孝顺，家庭和乐","每天都过得踏实又幸福"]}]},"friends":{"name":"老友问候","items":[{"t":"老友早安","b":["老朋友，近来可好？","愿您身体康健，天天开心"]},{"t":"友谊长存","b":["世间缘分最可贵","愿我们的友谊长长久久"]},{"t":"有空来坐","b":["泡壶好茶，等您来聊聊天","愿您健康顺心，笑口常开"]},{"t":"问候老友","b":["岁月带不走真情","愿您平安顺遂，快乐常伴"]},{"t":"以茶会友","b":["一杯清茶，一份情谊","愿您日子清闲，身心安康"]}]},"evening":{"name":"晚安祝福","items":[{"t":"晚安","b":["今天辛苦了","愿您一夜好眠，明天精神满满"]},{"t":"晚安","b":["夜色温柔，灯火可亲","愿您梦里香甜，平安入眠"]},{"t":"晚安","b":["放下今天的烦恼","愿您睡个好觉，明天更好"]},{"t":"晚安","b":["月亮代表我的心","祝您晚安，好梦连连"]}]},"birthday":{"name":"生日祝寿","items":[{"t":"生日快乐","b":["祝您福如东海，寿比南山","生日快乐，健康长寿"]},{"t":"福寿双全","b":["愿您松鹤延年，福寿双全","年年有今日，岁岁有今朝"]},{"t":"寿星高照","b":["祝您寿星高照，身体硬朗","笑口常开，幸福满堂"]},{"t":"不老松","b":["愿您像不老松一样硬朗","天天开心，岁岁平安"]}]},"wisdom":{"name":"心灵励志","items":[{"t":"心宽是福","b":["放下执念，心宽路就宽","愿您平安自在，欢喜无忧"]},{"t":"活在当下","b":["不念过去，不畏将来","珍惜眼前，欢喜过好每一天"]},{"t":"笑看人生","b":["人生没有过不去的坎","愿您笑看风雨，泰然自若"]},{"t":"知足惜福","b":["知足的人最富有","惜福的人最有福"]},{"t":"善念长存","b":["心存善念，天必佑之","愿您一生平安，福慧双修"]},{"t":"慢活人生","b":["日子不急，慢慢走","愿您身体安康，心情舒畅"]}]}},"OCCASIONS":{"立春":{"kind":"term","name":"立春","theme":"plum","seal":"春暖花开","items":[{"t":"立春","b":["一年之计在于春","愿您新春新气象，平安又顺心"]},{"t":"立春","b":["春回大地，万物复苏","愿您身体健康，福气满满"]}]},"雨水":{"kind":"term","name":"雨水","theme":"landscape","seal":"平安喜乐","items":[{"t":"雨水","b":["春雨绵绵，润物无声","愿您平安顺心，健康常伴"]},{"t":"雨水","b":["雨水时节，记得添衣带伞","愿您日日安好，事事顺心"]}]},"驚蟄":{"kind":"term","name":"惊蛰","theme":"sunflower","seal":"好运连连","items":[{"t":"惊蛰","b":["春雷一响，万物复苏","愿您精神饱满，好运连连"]},{"t":"惊蛰","b":["惊蛰到，福气到","愿您身体康健，笑口常开"]}]},"春分":{"kind":"term","name":"春分","theme":"cherry","seal":"平安喜乐","items":[{"t":"春分","b":["春色正中分，祝福正当时","愿您平安喜乐，万事顺意"]},{"t":"春分","b":["日夜平分，健康满分","愿您天天开心，好运加倍"]}]},"清明":{"kind":"term","name":"清明","theme":"landscape","seal":"阖家平安","items":[{"t":"清明","b":["慎终追远，感念亲恩","愿您阖家平安，身心安康"]},{"t":"清明","b":["清明时节，思念绵绵","愿所爱之人皆安好，天上人间共平安"]},{"t":"清明","b":["清明春光好，踏青正当时","愿您平安顺心，身体健康"]}]},"穀雨":{"kind":"term","name":"谷雨","theme":"tea","seal":"平安健康","items":[{"t":"谷雨","b":["谷雨春光晓，山川黛色青","愿您平安顺遂，健康长伴"]},{"t":"谷雨","b":["雨生百谷，福满人间","愿您财源广进，阖家安康"]}]},"立夏":{"kind":"term","name":"立夏","theme":"lotus","seal":"清凉安康","items":[{"t":"立夏","b":["立夏到，好运到","愿您心静自然凉，健康又顺心"]},{"t":"立夏","b":["告别春天，迎接盛夏","愿您活力满满，笑口常开"]}]},"小滿":{"kind":"term","name":"小满","theme":"sunflower","seal":"小满即安","items":[{"t":"小满","b":["小满胜万全，知足就是福","愿您生活美满，健康平安"]},{"t":"小满","b":["麦穗渐满，幸福渐浓","愿您事事顺心，好运满满"]}]},"芒種":{"kind":"term","name":"芒种","theme":"rice","seal":"丰收满满","items":[{"t":"芒种","b":["芒种忙种，种下好运","愿您收获满满，福气连连"]},{"t":"芒种","b":["仲夏时节，记得补充水分","愿您身体安康，清凉一夏"]}]},"夏至":{"kind":"term","name":"夏至","theme":"lotus","seal":"清凉一夏","items":[{"t":"夏至","b":["夏至到，记得吃碗面","愿您顺顺利利，健康长伴"]},{"t":"夏至","b":["日长夜短，祝福更长","愿您清凉一夏，平安自在"]}]},"小暑":{"kind":"term","name":"小暑","theme":"lotus","seal":"心静自然凉","items":[{"t":"小暑","b":["小暑至，祝福到","愿您心静如水，清凉安康"]},{"t":"小暑","b":["暑气渐盛，记得多喝水","愿您神清气爽，平安顺心"]}]},"大暑":{"kind":"term","name":"大暑","theme":"sea","seal":"平安健康","items":[{"t":"大暑","b":["大暑到，心静自然凉","愿您平安健康，清凉度夏"]},{"t":"大暑","b":["热在三伏，祝福最真","愿您笑口常开，身体安康"]}]},"立秋":{"kind":"term","name":"立秋","theme":"rice","seal":"秋日安康","items":[{"t":"立秋","b":["秋风起，好运来","愿您秋日安康，收获满满"]},{"t":"立秋","b":["立秋到，记得贴秋膘","愿您身体硬朗，心情舒畅"]}]},"處暑":{"kind":"term","name":"处暑","theme":"lake","seal":"平安喜乐","items":[{"t":"处暑","b":["处暑到，暑气消","愿您清凉自在，平安喜乐"]},{"t":"处暑","b":["秋高气爽，祝福送上","愿您身体康健，万事顺心"]}]},"白露":{"kind":"term","name":"白露","theme":"rice","seal":"平安健康","items":[{"t":"白露","b":["白露到，记得早晚添衣","愿您平安健康，日日开心"]},{"t":"白露","b":["露从今夜白，祝福送心怀","愿您秋冬温暖，倍加安康"]}]},"秋分":{"kind":"term","name":"秋分","theme":"maple","seal":"丰收满满","items":[{"t":"秋分","b":["秋分到，丰收忙","愿您收获满满，好运连连"]},{"t":"秋分","b":["日夜平分，祝福满分","愿您平安喜乐，身体健康"]}]},"寒露":{"kind":"term","name":"寒露","theme":"maple","seal":"平安健康","items":[{"t":"寒露","b":["寒露至，记得添衣保暖","愿您健康常伴，温暖一秋"]},{"t":"寒露","b":["秋意渐浓，祝福更浓","愿您平安顺心，笑口常开"]}]},"霜降":{"kind":"term","name":"霜降","theme":"persimmon","seal":"事事如意","items":[{"t":"霜降","b":["霜降到，好柿连连","愿您事事如意，健康平安"]},{"t":"霜降","b":["霜降时节，早晚转凉","愿您添衣保暖，身体安康"]}]},"立冬":{"kind":"term","name":"立冬","theme":"tangyuan","seal":"冬日安康","items":[{"t":"立冬","b":["立冬补冬，补嘴空","愿您健康过冬，平安顺心"]},{"t":"立冬","b":["冬序启，万物藏","愿您心暖身安，福气满满"]}]},"小雪":{"kind":"term","name":"小雪","theme":"plum","seal":"平安喜乐","items":[{"t":"小雪","b":["小雪到了，天冷记得多穿衣","愿您心存暖阳，日日安康"]},{"t":"小雪","b":["小雪至，祝福到","愿您平安喜乐，冬日温暖"]}]},"大雪":{"kind":"term","name":"大雪","theme":"snow","seal":"平安健康","items":[{"t":"大雪","b":["大雪纷飞，祝福相随","愿您健康平安，暖心过冬"]},{"t":"大雪","b":["大雪到，吃好穿暖","愿您幸福安康，万事顺遂"]}]},"冬至":{"kind":"term","name":"冬至","theme":"tangyuan","seal":"冬至安康","items":[{"t":"冬至安康","b":["冬至大如年，吃碗汤圆团圆","愿您阖家平安，健康长伴"]},{"t":"冬至福至","b":["冬至到，汤圆圆","愿您身体健康，幸福满满"]},{"t":"冬至","b":["冬至过，一阳生","愿您岁岁安康，事事顺心"]}]},"小寒":{"kind":"term","name":"小寒","theme":"plum","seal":"平安健康","items":[{"t":"小寒","b":["小寒到，记得保暖","愿您健康平安，温暖过冬"]},{"t":"小寒","b":["小寒胜大寒，问候暖人心","愿您身体硬朗，诸事顺心"]}]},"大寒":{"kind":"term","name":"大寒","theme":"lantern","seal":"平安喜乐","items":[{"t":"大寒","b":["大寒到，年味浓","愿您平安喜乐，迎接新年"]},{"t":"大寒","b":["寒冬将尽，春日可期","愿您健康顺心，福气满满"]}]},"春節":{"kind":"lunar","month":1,"day":1,"name":"春节","theme":"lantern","seal":"新年快乐","items":[{"t":"新年快乐","b":["新春大吉，万事如意","愿您阖家平安，福寿安康"]},{"t":"恭贺新禧","b":["恭喜恭喜，新年好","愿您财源广进，健康长寿"]},{"t":"新春吉祥","b":["炮竹一声除旧岁","愿您年年有余，岁岁平安"]}]},"元宵節":{"kind":"lunar","month":1,"day":15,"name":"元宵节","theme":"moon","seal":"花好月圆","items":[{"t":"元宵节快乐","b":["元宵吃汤圆，月圆人团圆","愿您阖家平安，幸福满满"]},{"t":"元宵佳节","b":["花好月圆人团圆","愿您心想事成，好运连连"]}]},"龍抬頭":{"kind":"lunar","month":2,"day":2,"name":"龙抬头","theme":"sunrise","seal":"鸿运当头","items":[{"t":"龙抬头","b":["二月二，龙抬头","愿您鸿运当头，健康长寿"]},{"t":"龙抬头","b":["龙抬头，好兆头","愿您事事顺心，福气满满"]}]},"端午節":{"kind":"lunar","month":5,"day":5,"name":"端午节","theme":"zongzi","seal":"端午安康","items":[{"t":"端午安康","b":["端午佳节，粽叶飘香","愿您阖家平安，健康顺遂"]},{"t":"端午节快乐","b":["吃粽子，戴香包","愿您驱邪避凶，平安一夏"]}]},"七夕":{"kind":"lunar","month":7,"day":7,"name":"七夕","theme":"sea","seal":"幸福美满","items":[{"t":"七夕快乐","b":["愿天下有情人终成眷属","愿您与所爱之人相伴到老"]},{"t":"七夕","b":["执子之手，与子偕老","愿您幸福美满，情谊长存"]}]},"中元節":{"kind":"lunar","month":7,"day":15,"name":"中元节","theme":"zen","seal":"阖家平安","items":[{"t":"中元平安","b":["中元时节，慎终追远","愿您阖家平安，福寿安康"]},{"t":"中元节","b":["心存善念，阖家平安","愿您平安顺遂，事事顺心"]}]},"中秋節":{"kind":"lunar","month":8,"day":15,"name":"中秋节","theme":"moon","seal":"花好月圆","items":[{"t":"中秋节快乐","b":["月圆人团圆，中秋共此时","愿您阖家欢乐，平安健康"]},{"t":"中秋佳节","b":["但愿人长久，千里共婵娟","愿您幸福美满，身体安康"]},{"t":"中秋","b":["月到中秋分外明","愿您人圆事圆，心想事成"]}]},"重陽節":{"kind":"lunar","month":9,"day":9,"name":"重阳节","theme":"chrysanthemum","seal":"重阳安康","items":[{"t":"重阳安康","b":["九九重阳，久久安康","愿您健康长寿，福寿绵长"]},{"t":"重阳敬老","b":["岁岁重阳，今又重阳","愿天下长辈平安康健，福寿绵长"]}]},"臘八節":{"kind":"lunar","month":12,"day":8,"name":"腊八节","theme":"tangyuan","seal":"腊八安康","items":[{"t":"腊八节","b":["腊八粥香，年味渐浓","愿您平安喜乐，健康顺遂"]},{"t":"腊八安康","b":["过了腊八就是年","愿您阖家平安，福气满满"]}]},"尾牙":{"kind":"lunar","month":12,"day":16,"name":"尾牙","theme":"rice","seal":"丰收满满","items":[{"t":"尾牙","b":["一年辛劳，感谢有您","愿您来年顺遂，健康平安"]},{"t":"尾牙","b":["尾牙吃平安，好运一整年","愿您阖家安康，财源广进"]}]},"元旦":{"kind":"fixed","md":"01-01","name":"元旦","theme":"sunrise","seal":"新年快乐","items":[{"t":"元旦快乐","b":["新的一年，新的开始","愿您平安健康，心想事成"]},{"t":"新年快乐","b":["一元复始，万象更新","愿您阖家平安，福气满门"]}]},"母親節":{"kind":"mother","name":"母亲节","theme":"peony","seal":"母亲快乐","items":[{"t":"母亲节快乐","b":["祝天下妈妈母亲节快乐","愿您健康长寿，幸福满满"]},{"t":"感恩妈妈","b":["妈妈辛苦了，谢谢您","愿您平安喜乐，笑口常开"]}]},"父親節":{"kind":"fixed","md":"08-08","name":"父亲节","theme":"landscape","seal":"父亲快乐","items":[{"t":"父亲节快乐","b":["祝天下爸爸父亲节快乐","愿您身体健康，万事顺心"]},{"t":"感恩爸爸","b":["爸爸辛苦了，谢谢您","愿您平安健康，欢喜自在"]}]},"除夕":{"kind":"eve","name":"除夕","theme":"lantern","seal":"阖家团圆","items":[{"t":"除夕团圆","b":["除夕夜，团圆时","愿您阖家平安，新春吉祥"]},{"t":"除夕快乐","b":["辞旧迎新，阖家团圆","愿您新的一年健康顺心"]}]}},"BANK_ORDER":[{"key":"morning","name":"早安问候","icon":"☀️"},{"key":"health","name":"平安健康","icon":"🍎"},{"key":"joy","name":"喜乐感恩","icon":"😊"},{"key":"family","name":"家庭亲情","icon":"🏠"},{"key":"friends","name":"老友问候","icon":"🍵"},{"key":"evening","name":"晚安祝福","icon":"🌙"},{"key":"birthday","name":"生日祝寿","icon":"🎂"},{"key":"wisdom","name":"心灵励志","icon":"🌿"}],"CATS":[{"key":"all","name":"全部"},{"key":"flower","name":"花卉"},{"key":"scenery","name":"风景"},{"key":"spirit","name":"心灵"},{"key":"pet","name":"萌宠"},{"key":"life","name":"生活"},{"key":"fest","name":"节庆"}],"THEME_ORDER":["lotus","sunrise","landscape","peony","zen","lantern","plum","cat","tea","sunflower","maple","sea","rice","tangyuan","dog","cherry","bamboo","pine","chrysanthemum","lake","moon","orchid","persimmon","waterfall","snow","zongzi"]},"en":{"THEME_META":{"lotus":{"name":"Lotus at Dawn","cat":"Flowers","catKey":"flower","pop":98,"meaning":"The lotus stands for purity and calm — the most classic theme of all greeting cards for elders.","rec":{"t":"Good Morning","b":["Wishing you a happy day ahead","Good health and peace of mind"]},"banks":["morning","health","joy"]},"sunrise":{"name":"Sunrise Over Clouds","cat":"Scenery","catKey":"scenery","pop":95,"meaning":"Sunrise and a sea of clouds speak of light and new hope — perfect for a morning hello.","rec":{"t":"Good Morning","b":["The sun is up and so is your luck","May you feel energized and blessed today"]},"banks":["morning","health","wisdom"]},"landscape":{"name":"Green Mountains","cat":"Scenery","catKey":"scenery","pop":90,"meaning":"Serene mountains and waters carry wishes for long life, a broad heart, and easy days.","rec":{"t":"Peace & Joy","b":["Wishing your family peace and everything going smoothly","Peace and joy, blessings fill your home"]},"banks":["health","wisdom","family"]},"peony":{"name":"Peony in Bloom","cat":"Flowers","catKey":"flower","pop":88,"meaning":"The peony symbolizes wealth, honor, and blossoming good fortune — festive and generous.","rec":{"t":"Blossoms & Prosperity","b":["May blessings fill your home and luck keep coming","Good health and all your wishes fulfilled"]},"banks":["joy","health","birthday"]},"zen":{"name":"Zen Lotus Light","cat":"Spiritual","catKey":"spirit","pop":86,"meaning":"Soft light and lotus blossom stand for peace and blessing — made for quiet prayers and gentle hellos.","rec":{"t":"Peace & Joy","b":["May you be carefree, at ease, and healthy","A calm heart brings peace and growing wisdom"]},"banks":["health","wisdom","joy"]},"lantern":{"name":"Spring Lanterns","cat":"Festive","catKey":"fest","pop":85,"meaning":"Red lanterns and plum blossoms are the most festive backdrop for New Year wishes.","rec":{"t":"Happy New Year","b":["Great luck in the new spring — may all go well","Wishing your family peace, health, and long life"]},"banks":["joy","family","health"]},"plum":{"name":"Red Plum Blossoms","cat":"Flowers","catKey":"flower","pop":82,"meaning":"Plum blossoms bloom at the coldest hour — a sign of strength, spring, and fresh beginnings.","rec":{"t":"Peace & Health","b":["May you stay strong and blessed with long life","Peace is a blessing, health is gold"]},"banks":["health","morning","wisdom"]},"cat":{"name":"Orange Tabby Cat","cat":"Pets","catKey":"pet","pop":80,"meaning":"A round, cuddly orange cat brings healing and good luck — sure to make any elder smile.","rec":{"t":"Good Morning","b":["One hello, one loving thought","May you eat well, sleep well, and smile every day"]},"banks":["morning","joy","health"]},"tea":{"name":"Tea in Morning Light","cat":"Lifestyle","catKey":"life","pop":78,"meaning":"A warm pot of tea stands for leisure and friendship — ideal for hellos to old friends.","rec":{"t":"Good Morning","b":["I'll brew good tea and wait for a chat","May you stay healthy, happy, and smiling"]},"banks":["friends","morning","wisdom"]},"sunflower":{"name":"Sunflower Field","cat":"Flowers","catKey":"flower","pop":76,"meaning":"Sunflowers turn toward the light, full of energy and positive spirit.","rec":{"t":"Good Morning","b":["A new day, a new blessing","Wishing you long life, health, and family peace"]},"banks":["morning","joy","health"]},"maple":{"name":"Autumn Maple","cat":"Scenery","catKey":"scenery","pop":74,"meaning":"Red maple leaves suit autumn festivals like Double Ninth and the Autumn Equinox.","rec":{"t":"Autumn Blessings","b":["Autumn deepens and so does my blessing","Wishing you peace, ease, and a bright smile"]},"banks":["joy","wisdom","health"]},"sea":{"name":"Sunset by the Sea","cat":"Scenery","catKey":"scenery","pop":73,"meaning":"A quiet sunset sea calms the heart — lovely for goodnight wishes and Mid-Autumn.","rec":{"t":"Good Night","b":["You worked hard today","May you sleep well and wake up refreshed"]},"banks":["evening","joy","family"]},"rice":{"name":"Golden Rice Field","cat":"Scenery","catKey":"scenery","pop":72,"meaning":"Golden waves of rice stand for harvest and contentment — warm and down-to-earth.","rec":{"t":"Grateful for You","b":["Be content and happy — peace is a blessing","May every day bring you a good mood"]},"banks":["joy","health","family"]},"tangyuan":{"name":"Winter Solstice Tangyuan","cat":"Festive","catKey":"fest","pop":70,"meaning":"A bowl of sweet rice balls stands for reunion and warmth — perfect for the Winter Solstice.","rec":{"t":"Happy Winter Solstice","b":["The Winter Solstice is as grand as New Year — enjoy sweet tangyuan","Wishing your family peace and lasting health"]},"banks":["family","joy","health"]},"dog":{"name":"Smiling Shiba","cat":"Pets","catKey":"pet","pop":81,"meaning":"A smiling Shiba Inu is the little sunshine of the home, bringing laughter and good luck.","rec":{"t":"Good Morning","b":["One smile from the dog, and worries melt away","May you feel great today and welcome blessings"]},"banks":["morning","joy","health"]},"cherry":{"name":"Cherry Blossoms","cat":"Flowers","catKey":"flower","pop":79,"meaning":"Soft pink cherry blossoms stand for spring and good connections — romantic and joyful.","rec":{"t":"Spring Peace","b":["Cherry blossoms bloom and good things come","Wishing you peace, ease, and a bright smile"]},"banks":["morning","joy","health"]},"bamboo":{"name":"Bamboo Grove","cat":"Scenery","catKey":"scenery","pop":77,"meaning":"Tall green bamboo stands for modesty, peace, and rising step by step in life.","rec":{"t":"Peace & Joy","b":["Bamboo brings peace, cool breeze brings ease","Wishing you good health and everything going well"]},"banks":["health","wisdom","joy"]},"pine":{"name":"Evergreen Pine","cat":"Spiritual","catKey":"spirit","pop":76,"meaning":"Pines stay green all year — a symbol of long life, strength, and lasting blessings.","rec":{"t":"Blessings & Health","b":["Evergreen pine, endless blessings","May you stay strong and always smile"]},"banks":["health","birthday","wisdom"]},"chrysanthemum":{"name":"Golden Chrysanthemum","cat":"Flowers","catKey":"flower","pop":75,"meaning":"Golden chrysanthemums mark the Double Ninth and autumn — a wish for health and long life.","rec":{"t":"Happy Double Ninth","b":["Double Ninth, chrysanthemums fill the garden","Wishing you health and long life"]},"banks":["health","joy","wisdom"]},"lake":{"name":"Lake & Mountains","cat":"Scenery","catKey":"scenery","pop":72,"meaning":"A jade lake mirrors the hills — calm, open, and refreshing for the mind.","rec":{"t":"Calm & Peaceful","b":["Lake and hills open up the heart","May you be worry-free, at ease, and healthy"]},"banks":["wisdom","health","evening"]},"moon":{"name":"Full Moon & Blossoms","cat":"Festive","catKey":"fest","pop":72,"meaning":"A full moon and blossoms stand for reunion and bliss — ideal for Mid-Autumn and Lantern Festival.","rec":{"t":"Full Moon, Lovely Flowers","b":["Full moon, family reunion, loved ones together","Wishing your family peace and full happiness"]},"banks":["family","joy","health"]},"orchid":{"name":"Elegant Orchid","cat":"Flowers","catKey":"flower","pop":71,"meaning":"The orchid is refined and noble — a gentle wish for good character and lasting blessing.","rec":{"t":"Peace & Health","b":["Orchid fragrance drifts far, blessings last long","May you be healthy and your heart be light"]},"banks":["health","wisdom","joy"]},"persimmon":{"name":"Persimmon Harvest","cat":"Lifestyle","catKey":"life","pop":70,"meaning":"Red persimmons on the branch sound like “everything goes as wished” — autumn’s luckiest fruit.","rec":{"t":"All Wishes Come True","b":["Persimmons turn red, good things draw near","May everything go smoothly and every day be joyful"]},"banks":["joy","health","family"]},"waterfall":{"name":"Cascading Waterfall","cat":"Scenery","catKey":"scenery","pop":69,"meaning":"A lively waterfall is grand and cool — bringing vitality and prosperity.","rec":{"t":"Peace & Smooth Days","b":["Trickling spring meets good luck","Wishing you good health and growing wealth"]},"banks":["health","joy","wisdom"]},"snow":{"name":"Snow Peak at Dawn","cat":"Scenery","catKey":"scenery","pop":68,"meaning":"Snowy peaks glowing in dawn light are pure and majestic — a sign of steadfast hope.","rec":{"t":"Winter Blessings","b":["Snow peaks greet the dawn, auspicious air fills the world","Wishing you health and peace through winter"]},"banks":["health","morning","wisdom"]},"zongzi":{"name":"Dragon Boat Zongzi","cat":"Festive","catKey":"fest","pop":68,"meaning":"The scent of bamboo leaves brings memories of the Dragon Boat Festival — a wish for safety and reunion.","rec":{"t":"Happy Dragon Boat Festival","b":["Bamboo leaves smell sweet, Dragon Boat brings peace","Wishing your family peace, health, and smooth days"]},"banks":["family","health","joy"]}},"BANKS":{"morning":{"name":"Morning Hello","items":[{"t":"Good Morning","b":["Have a wonderful day — it starts with my hello","Wishing you joy and good health"]},{"t":"Good Morning","b":["The morning light is soft and the breeze is kind","Wishing you a peaceful day full of smiles"]},{"t":"Good Morning","b":["One hello, one loving thought","May you eat well, sleep well, and smile every day"]},{"t":"Good Morning","b":["The sun is up — and so is your good luck","May you feel energized and blessed today"]},{"t":"Good Morning","b":["A new day, a new blessing","Wishing you long life, health, and family peace"]},{"t":"Good Morning","b":["Good morning! Remember to drink warm water","May you feel refreshed and full of blessings"]},{"t":"Good Morning","b":["Quiet days, warm greetings","Wishing you an easy, happy, peaceful day"]},{"t":"Good Morning","b":["Fate brought us together — here is a heartfelt hello","May every day bring you joy and safety"]},{"t":"Good Afternoon","b":["Don’t forget lunch and take a little rest","Wishing you a healthy, peaceful afternoon"]},{"t":"Good Morning","b":["Birds sing, flowers bloom, morning light surrounds you","May good things come one after another"]}]},"health":{"name":"Peace & Health","items":[{"t":"Peace & Health","b":["Peace is a blessing, health is gold","Wishing you strength and a long, happy life"]},{"t":"Good Health","b":["There is nothing better than feeling well","May you keep smiling and stay healthy"]},{"t":"Peace & Joy","b":["Wishing your family peace and everything going smoothly","Peace and joy, blessings fill your home"]},{"t":"Long Life & Health","b":["Blessings as deep as the East Sea, life as long as the southern hills","May every year be as happy as today"]},{"t":"May All Wishes Come True","b":["May everything you wish for come true","Good luck and a lucky star shine on you"]},{"t":"Blessings & Health","b":["Long life like the pine and crane","May you stay strong and always smile"]},{"t":"Peace Is a Blessing","b":["Be content and happy — peace is a blessing","May every day bring you a good mood"]},{"t":"Smooth Sailing","b":["May you have few worries and lots of joy","Good health and everything going your way"]}]},"joy":{"name":"Joy & Gratitude","items":[{"t":"Grateful for You","b":["Thank you for being in my life","Wishing you peace, joy, and lasting happiness"]},{"t":"Contentment Brings Joy","b":["A little more openness, a wider road ahead","May you laugh every day and draw blessings near"]},{"t":"Happy & Free","b":["A smile takes years off your face","May every day be joyful, free, and easy"]},{"t":"Full of Happiness","b":["May happiness surround you and joy follow you","Sweet days and good luck again and again"]},{"t":"Full of Blessings","b":["Blessings come, good luck arrives","May every day bring surprises and smiles"]},{"t":"Calm & Peaceful","b":["A calm heart brings its own cool and comfort","May you be worry-free, at ease, and healthy"]},{"t":"Blossoms & Prosperity","b":["Blossoms bring wealth, bamboo brings peace","May blessings fill your home and luck keep coming"]},{"t":"Good Friends & Kind Deeds","b":["Kind thoughts bring blessings","May you meet kind people and good fortune everywhere"]}]},"family":{"name":"Family & Loved Ones","items":[{"t":"Peace for the Family","b":["May our family be safe and healthy","Full of harmony, love, and happiness"]},{"t":"A Warm Hello","b":["The weather changes — remember to dress warm","Wishing you well; call often when you can"]},{"t":"Family Joy","b":["Children and grandchildren fill the house with laughter","May you enjoy every family happiness and endless blessings"]},{"t":"A Peaceful Home","b":["Harmony brings prosperity","Wishing your family joy, peace, and everything going well"]},{"t":"Thinking of You","b":["One phone call, one warm hello","Just want you to know we are always here"]},{"t":"Filial Love","b":["May your children and grandchildren be loving and filial","May your family be harmonious and your days steady and happy"]}]},"friends":{"name":"Old Friends","items":[{"t":"Hello, Old Friend","b":["Dear old friend, how have you been?","Wishing you good health and happiness every day"]},{"t":"Friendship Forever","b":["The bonds between people are the most precious","May our friendship last a lifetime"]},{"t":"Come Visit Sometime","b":["I will brew good tea and wait for a chat","May you stay healthy, happy, and smiling"]},{"t":"Greetings to an Old Friend","b":["Time cannot take away true feelings","Wishing you peace, smooth days, and joy always"]},{"t":"Friends Over Tea","b":["A cup of tea, a lifetime of friendship","May your days be easy and your body and mind at peace"]}]},"evening":{"name":"Good Night","items":[{"t":"Good Night","b":["You worked hard today","May you sleep well and wake up refreshed tomorrow"]},{"t":"Good Night","b":["The night is gentle, the lights are warm","Sweet dreams and peaceful sleep"]},{"t":"Good Night","b":["Let go of today’s worries","Sleep well — tomorrow will be even better"]},{"t":"Good Night","b":["The moon speaks for my heart","Good night and sweet dreams again and again"]}]},"birthday":{"name":"Birthday Wishes","items":[{"t":"Happy Birthday","b":["May your blessings be as deep as the sea and your life as long as the hills","Happy birthday — health and long life to you"]},{"t":"Blessings & Longevity","b":["May you live long like the pine and crane","May every year be as happy as today"]},{"t":"Star of the Day","b":["May the birthday star shine on you and keep you strong","Always smile and fill your home with joy"]},{"t":"Evergreen Pine","b":["May you be as strong as the evergreen pine","Happy every day and safe every year"]}]},"wisdom":{"name":"Heart & Wisdom","items":[{"t":"Open Heart, Blessings","b":["Let go, and the road grows wider","May you be peaceful, free, and joyful without worry"]},{"t":"Live in the Moment","b":["Do not dwell on the past or fear the future","Cherish today and enjoy every moment"]},{"t":"Smile at Life","b":["No hill in life is too high to cross","May you smile through storms and stay calm and steady"]},{"t":"Content & Grateful","b":["The contented heart is the richest","The grateful heart is the most blessed"]},{"t":"Kindness Lives On","b":["A kind heart is watched over by heaven","May you be safe all your life, with wisdom and blessings"]},{"t":"Slow Living","b":["No rush — take life slowly","May you be healthy and your heart at ease"]}]}},"OCCASIONS":{"立春":{"kind":"term","name":"Start of Spring","theme":"plum","seal":"SPRING","items":[{"t":"Start of Spring","b":["A year’s plan begins in spring","May the new spring bring peace and fresh hope"]},{"t":"Start of Spring","b":["Spring returns, and all things wake","Wishing you good health and abundant blessings"]}]},"雨水":{"kind":"term","name":"Rain Water","theme":"landscape","seal":"PEACE","items":[{"t":"Rain Water","b":["Spring rain falls softly, nourishing all things","Wishing you peace, ease, and health"]},{"t":"Rain Water","b":["Rainy season — remember a coat and umbrella","May every day be safe and smooth"]}]},"驚蟄":{"kind":"term","name":"Awakening of Insects","theme":"sunflower","seal":"LUCKY","items":[{"t":"Awakening of Insects","b":["The first thunder wakes the earth","May you feel lively and welcome good luck"]},{"t":"Awakening of Insects","b":["When insects wake, blessings arrive","Wishing you good health and a bright smile"]}]},"春分":{"kind":"term","name":"Spring Equinox","theme":"cherry","seal":"PEACE","items":[{"t":"Spring Equinox","b":["Spring is perfectly balanced, and so is this blessing","Wishing you peace, joy, and all things going well"]},{"t":"Spring Equinox","b":["Day and night are equal — may your health be full marks","May every day be happy and luck double"]}]},"清明":{"kind":"term","name":"Qingming","theme":"landscape","seal":"FAMILY","items":[{"t":"Qingming","b":["Honor those who came before us with quiet gratitude","Wishing your family peace, health, and calm"]},{"t":"Qingming","b":["Qingming days bring tender memories","May all we love be safe, in heaven and on earth"]},{"t":"Qingming","b":["Spring light is lovely for a walk outdoors","Wishing you peace and good health"]}]},"穀雨":{"kind":"term","name":"Grain Rain","theme":"tea","seal":"HEALTH","items":[{"t":"Grain Rain","b":["Grain Rain brings bright spring light and green hills","Wishing you smooth days and lasting health"]},{"t":"Grain Rain","b":["Rain feeds a hundred grains, blessings fill the world","May wealth grow and your family stay well"]}]},"立夏":{"kind":"term","name":"Start of Summer","theme":"lotus","seal":"COOL","items":[{"t":"Start of Summer","b":["Summer begins and good luck arrives","May calm keep you cool, healthy, and content"]},{"t":"Start of Summer","b":["Farewell to spring, hello to high summer","May you be full of energy and quick to smile"]}]},"小滿":{"kind":"term","name":"Grain Buds","theme":"sunflower","seal":"FULL","items":[{"t":"Grain Buds","b":["A little fullness is better than perfection — contentment is a blessing","Wishing you a full life, health, and peace"]},{"t":"Grain Buds","b":["Wheat ears slowly fill, happiness slowly deepens","May all go well and luck brim over"]}]},"芒種":{"kind":"term","name":"Grain in Ear","theme":"rice","seal":"RICH","items":[{"t":"Grain in Ear","b":["Plant good seeds and harvest good luck","May your harvest be full and blessings flow"]},{"t":"Grain in Ear","b":["Midsummer days — remember to drink water","Wishing you health and a cool summer"]}]},"夏至":{"kind":"term","name":"Summer Solstice","theme":"lotus","seal":"SUMMER","items":[{"t":"Summer Solstice","b":["Summer Solstice is here — enjoy a bowl of noodles","May everything go smoothly and health stay with you"]},{"t":"Summer Solstice","b":["Long days, short nights, but blessings grow longer","Wishing you a cool, peaceful summer"]}]},"小暑":{"kind":"term","name":"Minor Heat","theme":"lotus","seal":"CALM","items":[{"t":"Minor Heat","b":["Minor Heat arrives, and so does my blessing","May your heart be calm like water, cool and well"]},{"t":"Minor Heat","b":["The heat is rising — remember to drink more water","May you feel fresh and peaceful"]}]},"大暑":{"kind":"term","name":"Major Heat","theme":"sea","seal":"HEALTH","items":[{"t":"Major Heat","b":["Major Heat is here — calm brings its own cool","Wishing you health and a cool summer"]},{"t":"Major Heat","b":["The hottest days bring the truest blessings","May you smile often and stay healthy"]}]},"立秋":{"kind":"term","name":"Start of Autumn","theme":"rice","seal":"AUTUMN","items":[{"t":"Start of Autumn","b":["Autumn wind rises and good luck comes","Wishing you a healthy autumn and a full harvest"]},{"t":"Start of Autumn","b":["Autumn begins — remember to eat well and nourish yourself","May you stay strong and light-hearted"]}]},"處暑":{"kind":"term","name":"End of Heat","theme":"lake","seal":"PEACE","items":[{"t":"End of Heat","b":["End of Heat arrives, and the heat fades","May you be cool, free, peaceful, and joyful"]},{"t":"End of Heat","b":["Clear autumn skies carry my blessing to you","Wishing you good health and everything going well"]}]},"白露":{"kind":"term","name":"White Dew","theme":"rice","seal":"HEALTH","items":[{"t":"White Dew","b":["White Dew arrives — add a layer morning and evening","Wishing you health and happiness every day"]},{"t":"White Dew","b":["Dew turns white tonight, and my blessing reaches your heart","May your autumn and winter be warm and extra well"]}]},"秋分":{"kind":"term","name":"Autumn Equinox","theme":"maple","seal":"RICH","items":[{"t":"Autumn Equinox","b":["Autumn Equinox is here — harvest time is busy","May your harvest be full and good luck keep coming"]},{"t":"Autumn Equinox","b":["Day and night are equal, and blessings get full marks","Wishing you peace, joy, and good health"]}]},"寒露":{"kind":"term","name":"Cold Dew","theme":"maple","seal":"HEALTH","items":[{"t":"Cold Dew","b":["Cold Dew arrives — remember warm clothes","May health stay with you through a warm autumn"]},{"t":"Cold Dew","b":["Autumn deepens and so does my blessing","Wishing you peace, ease, and a bright smile"]}]},"霜降":{"kind":"term","name":"Frost’s Descent","theme":"persimmon","seal":"WISH","items":[{"t":"Frost’s Descent","b":["Frost comes, and persimmons bring one good thing after another","May all go as you wish, with health and peace"]},{"t":"Frost’s Descent","b":["Frosty days turn cool morning and evening","Remember warm clothes and stay well"]}]},"立冬":{"kind":"term","name":"Start of Winter","theme":"tangyuan","seal":"WINTER","items":[{"t":"Start of Winter","b":["Start of Winter — nourish well and stay warm","May you pass the winter healthy and content"]},{"t":"Start of Winter","b":["Winter begins, and all things rest","May your heart stay warm and blessings full"]}]},"小雪":{"kind":"term","name":"Minor Snow","theme":"plum","seal":"PEACE","items":[{"t":"Minor Snow","b":["Minor Snow is here — it’s cold, dress warm","May warmth stay in your heart and health every day"]},{"t":"Minor Snow","b":["Minor Snow arrives, and so does my blessing","Wishing you peace, joy, and winter warmth"]}]},"大雪":{"kind":"term","name":"Major Snow","theme":"snow","seal":"HEALTH","items":[{"t":"Major Snow","b":["Snowflakes fly, blessings follow","Wishing you health, peace, and a warm winter"]},{"t":"Major Snow","b":["Major Snow is here — eat well and dress warm","Wishing you happiness, health, and smooth days"]}]},"冬至":{"kind":"term","name":"Winter Solstice","theme":"tangyuan","seal":"WINTER","items":[{"t":"Happy Winter Solstice","b":["Winter Solstice is as grand as New Year — enjoy sweet tangyuan","Wishing your family peace and lasting health"]},{"t":"Winter Solstice Blessings","b":["Winter Solstice is here — tangyuan round and sweet","Wishing you good health and full happiness"]},{"t":"Winter Solstice","b":["After the longest night, the light returns","May every year be healthy and everything go well"]}]},"小寒":{"kind":"term","name":"Minor Cold","theme":"plum","seal":"HEALTH","items":[{"t":"Minor Cold","b":["Minor Cold is here — remember to keep warm","Wishing you health and a warm winter"]},{"t":"Minor Cold","b":["Minor Cold feels colder, but a hello warms the heart","May you stay strong and all go well"]}]},"大寒":{"kind":"term","name":"Major Cold","theme":"lantern","seal":"PEACE","items":[{"t":"Major Cold","b":["Major Cold arrives and New Year spirit grows","Wishing you peace, joy, and a happy new year"]},{"t":"Major Cold","b":["Winter is ending and spring is on its way","Wishing you health, ease, and full blessings"]}]},"春節":{"kind":"lunar","month":1,"day":1,"name":"Spring Festival","theme":"lantern","seal":"HAPPY","items":[{"t":"Happy New Year","b":["Great luck in the new spring — may all go well","Wishing your family peace, health, and long life"]},{"t":"Happy Spring Festival","b":["Congratulations — happy new year","May wealth grow and health last long"]},{"t":"Spring Blessings","b":["Firecrackers send the old year away","May you have abundance every year and peace always"]}]},"元宵節":{"kind":"lunar","month":1,"day":15,"name":"Lantern Festival","theme":"moon","seal":"MOON","items":[{"t":"Happy Lantern Festival","b":["Lantern Festival tangyuan — full moon, family reunion","Wishing your family peace and full happiness"]},{"t":"Lantern Festival","b":["Lovely flowers, full moon, family together","May all your wishes come true and luck keep coming"]}]},"龍抬頭":{"kind":"lunar","month":2,"day":2,"name":"Longtaitou","theme":"sunrise","seal":"LUCK","items":[{"t":"Longtaitou","b":["On the second day of the second month, the dragon lifts its head","May great luck rise and health last long"]},{"t":"Longtaitou","b":["Dragon raises its head — a good sign","Wishing you everything going smoothly and full blessings"]}]},"端午節":{"kind":"lunar","month":5,"day":5,"name":"Dragon Boat Festival","theme":"zongzi","seal":"DRAGON","items":[{"t":"Happy Dragon Boat Festival","b":["Dragon Boat Festival — the scent of bamboo leaves fills the air","Wishing your family peace, health, and smooth days"]},{"t":"Dragon Boat Festival","b":["Eat zongzi, wear a sachet","May evil be kept away and your summer be safe"]}]},"七夕":{"kind":"lunar","month":7,"day":7,"name":"Qixi Festival","theme":"sea","seal":"BLESS","items":[{"t":"Happy Qixi","b":["May all lovers find their match","May you grow old together with the one you love"]},{"t":"Qixi Festival","b":["Hand in hand, growing old together","Wishing you happiness and love that lasts a lifetime"]}]},"中元節":{"kind":"lunar","month":7,"day":15,"name":"Ghost Festival","theme":"zen","seal":"FAMILY","items":[{"t":"Peace at Ghost Festival","b":["Ghost Festival — honor ancestors with care","Wishing your family peace, health, and long life"]},{"t":"Ghost Festival","b":["Keep kindness in your heart, and your family stays safe","Wishing you peace, smooth days, and all going well"]}]},"中秋節":{"kind":"lunar","month":8,"day":15,"name":"Mid-Autumn Festival","theme":"moon","seal":"MOON","items":[{"t":"Happy Mid-Autumn Festival","b":["Full moon, family together — share this Mid-Autumn night","Wishing your family joy, peace, and health"]},{"t":"Mid-Autumn Blessings","b":["May we live long and share the moon from afar","Wishing you happiness, full love, and health"]},{"t":"Mid-Autumn","b":["The moon shines brightest at Mid-Autumn","May people and things be whole, and wishes come true"]}]},"重陽節":{"kind":"lunar","month":9,"day":9,"name":"Double Ninth Festival","theme":"chrysanthemum","seal":"BLISS","items":[{"t":"Double Ninth Blessings","b":["Double Ninth, double blessings — health forever","Wishing you health and long life"]},{"t":"Double Ninth Respect","b":["Double Ninth comes again this year","Wishing all elders peace, health, and long life"]}]},"臘八節":{"kind":"lunar","month":12,"day":8,"name":"Laba Festival","theme":"tangyuan","seal":"LABA","items":[{"t":"Laba Festival","b":["Laba porridge smells sweet; New Year draws near","Wishing you peace, joy, health, and smooth days"]},{"t":"Laba Blessings","b":["After Laba, New Year is on its way","Wishing your family peace and full blessings"]}]},"尾牙":{"kind":"lunar","month":12,"day":16,"name":"Weiya Year-End Feast","theme":"rice","seal":"RICH","items":[{"t":"Weiya","b":["A year of hard work — thank you for being there","Wishing you a smooth year ahead, health, and peace"]},{"t":"Weiya","b":["Weiya brings peace and luck all year long","Wishing your family health and growing wealth"]}]},"元旦":{"kind":"fixed","md":"01-01","name":"New Year’s Day","theme":"sunrise","seal":"HAPPY","items":[{"t":"Happy New Year’s Day","b":["A new year, a new beginning","Wishing you health, peace, and dreams come true"]},{"t":"Happy New Year","b":["A fresh start, and all things renewed","Wishing your family peace and blessings at every door"]}]},"母親節":{"kind":"mother","name":"Mother’s Day","theme":"peony","seal":"MOM","items":[{"t":"Happy Mother’s Day","b":["Happy Mother’s Day to all mothers","Wishing you long life and full happiness"]},{"t":"Thank You, Mom","b":["Mom, you worked hard — thank you","Wishing you peace, joy, and an always-bright smile"]}]},"父親節":{"kind":"fixed","md":"08-08","name":"Father’s Day","theme":"landscape","seal":"DAD","items":[{"t":"Happy Father’s Day","b":["Happy Father’s Day to all dads","Wishing you good health and everything going well"]},{"t":"Thank You, Dad","b":["Dad, you worked hard — thank you","Wishing you peace, health, and a happy heart"]}]},"除夕":{"kind":"eve","name":"New Year’s Eve","theme":"lantern","seal":"FAMILY","items":[{"t":"New Year’s Eve Reunion","b":["New Year’s Eve — time for reunion","Wishing your family peace and a lucky new spring"]},{"t":"Happy New Year’s Eve","b":["Say goodbye to the old, welcome the new, and gather with family","Wishing you health and ease in the new year"]}]}},"BANK_ORDER":[{"key":"morning","name":"Morning Hello","icon":"☀️"},{"key":"health","name":"Peace & Health","icon":"🍎"},{"key":"joy","name":"Joy & Gratitude","icon":"😊"},{"key":"family","name":"Family & Loved Ones","icon":"🏠"},{"key":"friends","name":"Old Friends","icon":"🍵"},{"key":"evening","name":"Good Night","icon":"🌙"},{"key":"birthday","name":"Birthday Wishes","icon":"🎂"},{"key":"wisdom","name":"Heart & Wisdom","icon":"🌿"}],"CATS":[{"key":"all","name":"All"},{"key":"flower","name":"Flowers"},{"key":"scenery","name":"Scenery"},{"key":"spirit","name":"Spiritual"},{"key":"pet","name":"Pets"},{"key":"life","name":"Lifestyle"},{"key":"fest","name":"Festive"}],"THEME_ORDER":["lotus","sunrise","landscape","peony","zen","lantern","plum","cat","tea","sunflower","maple","sea","rice","tangyuan","dog","cherry","bamboo","pine","chrysanthemum","lake","moon","orchid","persimmon","waterfall","snow","zongzi"]}};
+const SEAL_I18N = {"春暖花開":{"zh-Hant":"春暖花開","zh-Hans":"春暖花开","en":"SPRING"},"平安喜樂":{"zh-Hant":"平安喜樂","zh-Hans":"平安喜乐","en":"PEACE"},"好運連連":{"zh-Hant":"好運連連","zh-Hans":"好运连连","en":"LUCKY"},"闔家平安":{"zh-Hant":"闔家平安","zh-Hans":"阖家平安","en":"FAMILY"},"平安健康":{"zh-Hant":"平安健康","zh-Hans":"平安健康","en":"HEALTH"},"清涼安康":{"zh-Hant":"清涼安康","zh-Hans":"清凉安康","en":"COOL"},"小滿即安":{"zh-Hant":"小滿即安","zh-Hans":"小满即安","en":"FULL"},"豐收滿滿":{"zh-Hant":"豐收滿滿","zh-Hans":"丰收满满","en":"RICH"},"清涼一夏":{"zh-Hant":"清涼一夏","zh-Hans":"清凉一夏","en":"SUMMER"},"心靜自然涼":{"zh-Hant":"心靜自然涼","zh-Hans":"心静自然凉","en":"CALM"},"秋日安康":{"zh-Hant":"秋日安康","zh-Hans":"秋日安康","en":"AUTUMN"},"事事如意":{"zh-Hant":"事事如意","zh-Hans":"事事如意","en":"WISH"},"冬日安康":{"zh-Hant":"冬日安康","zh-Hans":"冬日安康","en":"WINTER"},"冬至安康":{"zh-Hant":"冬至安康","zh-Hans":"冬至安康","en":"WINTER"},"新年快樂":{"zh-Hant":"新年快樂","zh-Hans":"新年快乐","en":"HAPPY"},"花好月圓":{"zh-Hant":"花好月圓","zh-Hans":"花好月圆","en":"MOON"},"鴻運當頭":{"zh-Hant":"鴻運當頭","zh-Hans":"鸿运当头","en":"LUCK"},"端午安康":{"zh-Hant":"端午安康","zh-Hans":"端午安康","en":"DRAGON"},"幸福美滿":{"zh-Hant":"幸福美滿","zh-Hans":"幸福美满","en":"BLESS"},"重陽安康":{"zh-Hant":"重陽安康","zh-Hans":"重阳安康","en":"BLISS"},"臘八安康":{"zh-Hant":"臘八安康","zh-Hans":"腊八安康","en":"LABA"},"母親快樂":{"zh-Hant":"母親快樂","zh-Hans":"母亲快乐","en":"MOM"},"父親快樂":{"zh-Hant":"父親快樂","zh-Hans":"父亲快乐","en":"DAD"},"闔家團圓":{"zh-Hant":"闔家團圓","zh-Hans":"阖家团圆","en":"FAMILY"},"花開富貴":{"zh-Hant":"花開富貴","zh-Hans":"花开富贵","en":"BLOOM"},"萬事如意":{"zh-Hant":"萬事如意","zh-Hans":"万事如意","en":"WISH"},"吉祥如意":{"zh-Hant":"吉祥如意","zh-Hans":"吉祥如意","en":"LUCKY"},"感恩有您":{"zh-Hant":"感恩有您","zh-Hans":"感恩有您","en":"THANKS"},"生日快樂":{"zh-Hant":"生日快樂","zh-Hans":"生日快乐","en":"HAPPY"}};
+const STATIC_I18N = {"zh-Hans":{"跳到製作區":"跳到制作区","長輩祝福圖卡產生器":"长辈祝福图卡产生器","繁體中文":"繁体中文","📖 說明":"📖 说明","📊 統計":"📊 统计","載入日期中…":"载入日期中…","1080 × 1080 px｜即時預覽":"1080 × 1080 px｜即时预览","⬇ 儲存圖卡":"⬇ 储存图卡","📤 分享給親友":"📤 分享给亲友","🎲 再換一張":"🎲 再换一张","🔊 聽祝福":"🔊 听祝福","圖卡以 1080 像素寬輸出 JPG，適合 LINE、Facebook、微信分享。":"图卡以 1080 像素宽输出 JPG，适合 LINE、Facebook、微信分享。","所有運算都在您的裝置完成，不會上傳任何資料。":"所有运算都在您的装置完成，不会上传任何资料。","不喜歡第一版？沒關係，點一下就能改：":"不喜欢第一版？没关系，点一下就能改：","🎲 整張換一組":"🎲 整张换一组","🖼 只換底圖":"🖼 只换底图","💬 只換祝福語":"💬 只换祝福语","🎨 換顏色":"🎨 换颜色","① 底圖":"① 底图","③ 樣式":"③ 样式","選一張喜歡的底圖":"选一张喜欢的底图","點一下就能換圖，右邊（手機在上方）馬上預覽。":"点一下就能换图，右边（手机在上方）马上预览。","依照主題篩選":"依照主题筛选","共 26 張底圖・6 大主題":"共 26 张底图・6 大主题","下一步：選祝福 →":"下一步：选祝福 →","選一句想說的祝福":"选一句想说的祝福","應景節氣、節日自動推薦；也可以自己打字修改。":"应景节气、节日自动推荐；也可以自己打字修改。","應景節氣與節日":"应景节气与节日","依農曆與節氣自動計算":"依农历与节气自动计算","日常問候類型":"日常问候类型","點選換整組祝福語":"点选换整组祝福语","為您推薦這幾句":"为您推荐这几句","🔄 再換一批":"🔄 再换一批","主標題（大字）":"主标题（大字）","祝福內文":"祝福内文","💬 換一句祝福":"💬 换一句祝福","🔊 聽聽看":"🔊 听听看","下一步：調樣式 →":"下一步：调样式 →","調整成自己的風格":"调整成自己的风格","大小、顏色、位置都能改，改完馬上看到結果。":"大小、颜色、位置都能改，改完马上看到结果。","圖卡比例":"图卡比例","不確定就選 1:1":"不确定就选 1:1","1080×1350・FB／IG 貼文":"1080×1350・FB／IG 贴文","9:16 全螢幕":"9:16 全萤幕","1080×1920・限時動態":"1080×1920・限时动态","字體風格":"字体风格","楷書雅致":"楷书雅致","宋體經典":"宋体经典","黑體明亮":"黑体明亮","粉圓圓體":"粉圆圆体","行楷毛筆":"行楷毛笔","手寫芫荽":"手写芫荽","文字顏色":"文字颜色","金黃":"金黄","喜紅":"喜红","字體大小":"字体大小","標準":"标准","讓字更清楚":"让字更清楚","較深":"较深","署名與印章":"署名与印章","署名（顯示在圖卡下方）":"署名（显示在图卡下方）","蓋印章":"盖印章","顯示日期":"显示日期","顯示農曆":"显示农历","金色邊框":"金色边框","加上「認同請分享」":"加上「认同请分享」","↩ 重設樣式":"↩ 重设样式","完成！把福氣傳出去":"完成！把福气传出去","儲存圖卡或直接分享，也可以先收藏再慢慢改。":"储存图卡或直接分享，也可以先收藏再慢慢改。","⬇ 儲存圖卡（JPG）":"⬇ 储存图卡（JPG）","📋 複製祝福文字":"📋 复制祝福文字","☆ 收藏這張圖卡":"☆ 收藏这张图卡","📖 怎麼傳給親友？":"📖 怎么传给亲友？","手機（iPhone／Android）：":"手机（iPhone／Android）：","按「分享給親友」，在跳出的選單選":"按「分享给亲友」，在跳出的选单选","，再選親友或群組傳送。":"，再选亲友或群组传送。","電腦：":"电脑：","按「儲存圖卡」，把圖片下載到「下載」資料夾，再拖進 LINE 或 Facebook 聊天室。":"按「储存图卡」，把图片下载到「下载」资料夹，再拖进 LINE 或 Facebook 聊天室。","如果手機沒有跳出分享選單，按「儲存圖卡」後，到 LINE 聊天室點「＋」→「相簿」選取剛剛的圖卡。":"如果手机没有跳出分享选单，按「储存图卡」后，到 LINE 聊天室点「＋」→「相簿」选取刚刚的图卡。","💡 轉發自動化小知識":"💡 转发自动化小知识","手機端已能用系統分享選單「一鍵分享」到 LINE；若想":"手机端已能用系统分享选单「一键分享」到 LINE；若想","每天自動發送":"每天自动发送","節氣圖卡，可透過 LINE 官方帳號（Messaging API）定時推播，但只限加好友的對象或邀請機器人入群，且平台不允許模擬真人自動轉傳私人聊天室。詳見下方「調研摘要」。":"节气图卡，可透过 LINE 官方帐号（Messaging API）定时推播，但只限加好友的对象或邀请机器人入群，且平台不允许模拟真人自动转传私人聊天室。详见下方「调研摘要」。","🎲 再做一張":"🎲 再做一张","📊 長輩最愛的主題人氣榜":"📊 长辈最爱的主题人气榜","整理自長輩圖文化報導與網路觀察的「人氣指數」（非正式民調）；下方另有您在本機製作圖卡的實際統計。":"整理自长辈图文化报导与网路观察的「人气指数」（非正式民调）；下方另有您在本机制作图卡的实际统计。","主題類別人氣":"主题类别人气","26 張底圖人氣指數":"26 张底图人气指数","本機統計載入中…":"本机统计载入中…","說明：人氣指數依文化研究與媒體報導歸納——花卉（蓮花、牡丹、梅花等）與山水風景是長輩圖最常見的底圖，其次為佛像／觀音等心靈祈福、節慶應景與可愛寵物、茶具生活景物。指數僅供挑圖參考，不代表嚴謹調查結果；本頁的「本機使用統計」只存在您的裝置，不會上傳。":"说明：人气指数依文化研究与媒体报导归纳——花卉（莲花、牡丹、梅花等）与山水风景是长辈图最常见的底图，其次为佛像／观音等心灵祈福、节庆应景与可爱宠物、茶具生活景物。指数仅供挑图参考，不代表严谨调查结果；本页的「本机使用统计」只存在您的装置，不会上传。","📚 調研摘要：什麼是「老人祝福圖卡」？":"📚 调研摘要：什么是「老人祝福图卡」？","完整圖文報告請見 GitHub 專案的 README.md。以下為設計本工具時的重點歸納。":"完整图文报告请见 GitHub 专案的 README.md。以下为设计本工具时的重点归纳。","1. 形制：長輩圖通常長什麼樣子？":"1. 形制：长辈图通常长什么样子？","「長輩圖」又稱「早安圖」，是台灣與華人熟齡族群在 LINE、Facebook、微信上互相問安的圖片：圖案方正、顏色鮮豔，常以蓮花、牡丹等花卉、山水日出、佛像觀音、茶具、可愛動物為底圖，上面疊加醒目的祝福文字（常見「早安」「平安喜樂」「認同請分享」）。它源自社區電腦班與免費修圖軟體（如 PhotoCap）時代，在長輩手中成為表達關心的「數位關懷」儀式；研究也發現，分享與製作長輩圖和熟齡族的成功老化、傳播科技增能感有正向關聯。":"「长辈图」又称「早安图」，是台湾与华人熟龄族群在 LINE、Facebook、微信上互相问安的图片：图案方正、颜色鲜艳，常以莲花、牡丹等花卉、山水日出、佛像观音、茶具、可爱动物为底图，上面叠加醒目的祝福文字（常见「早安」「平安喜乐」「认同请分享」）。它源自社区电脑班与免费修图软体（如 PhotoCap）时代，在长辈手中成为表达关心的「数位关怀」仪式；研究也发现，分享与制作长辈图和熟龄族的成功老化、传播科技增能感有正向关联。","來源：StoryStudio〈認同請分享：「早安圖」與「長輩圖」的視覺文化大解析〉、Wikipedia「表情包」、Taiwan.md〈長輩圖〉、TANDF〈Memes of Care〉、〈初探長輩圖的分享與製作對成功老化之影響〉（N=504）。":"来源：StoryStudio〈认同请分享：「早安图」与「长辈图」的视觉文化大解析〉、Wikipedia「表情包」、Taiwan.md〈长辈图〉、TANDF〈Memes of Care〉、〈初探长辈图的分享与制作对成功老化之影响〉（N=504）。","2. 比例與尺寸：哪一種最適合社群傳播？":"2. 比例与尺寸：哪一种最适合社群传播？","早安圖多為":"早安图多为","正方形或長條形":"正方形或长条形","，方便手機縮放；FB／IG 與 LINE 分享則以三種比例最實用：":"，方便手机缩放；FB／IG 与 LINE 分享则以三种比例最实用：","：LINE 群組與對話最百搭，不裁切。":"：LINE 群组与对话最百搭，不裁切。","：Facebook、Instagram 貼文能佔最大版面。":"：Facebook、Instagram 贴文能占最大版面。","：限時動態、Story 全螢幕。":"：限时动态、Story 全萤幕。","文字要大：主標約畫面寬度的 1/6、內文至少 48–72px（以 1080 寬計），並加描邊或暗角，確保在手機上不戴老花眼鏡也看得清楚。":"文字要大：主标约画面宽度的 1/6、内文至少 48–72px（以 1080 宽计），并加描边或暗角，确保在手机上不戴老花眼镜也看得清楚。","3. 轉發自動化：可以自動轉傳嗎？":"3. 转发自动化：可以自动转传吗？","手機一鍵分享（已內建）":"手机一键分享（已内建）","：用 Web Share API 呼叫系統分享選單，可直接把圖卡檔案傳給 LINE 好友或群組；電腦版 Firefox 不支援，改為下載圖卡。":"：用 Web Share API 呼叫系统分享选单，可直接把图卡档案传给 LINE 好友或群组；电脑版 Firefox 不支援，改为下载图卡。","自動定時推播（可行但有限制）":"自动定时推播（可行但有限制）","：用 LINE 官方帳號 Messaging API 可排程把節氣圖卡推給「加好友」的人或「邀請官方帳號加入」的群組；免費方案每月群發上限 200 則。":"：用 LINE 官方帐号 Messaging API 可排程把节气图卡推给「加好友」的人或「邀请官方帐号加入」的群组；免费方案每月群发上限 200 则。","不能做也不該做":"不能做也不该做","：模擬真人自動轉傳到私人 LINE／微信聊天室，違反平台規範且有隱私風險；一鍵分享後由本人按下傳送，是最安全的自動化界線。":"：模拟真人自动转传到私人 LINE／微信聊天室，违反平台规范且有隐私风险；一键分享后由本人按下传送，是最安全的自动化界线。","來源：MDN Navigator.share()、LINE Developers Messaging API 文件、LINE 官方帳號支援中心。":"来源：MDN Navigator.share()、LINE Developers Messaging API 文件、LINE 官方帐号支援中心。","4. 祝福詞庫怎麼選？":"4. 祝福词库怎么选？","本工具詞庫共 131 句（日常 51 句＋節氣節日 80 句），依七項原則編寫：正向簡短、口語好念、押韻順口、不談政治宗教爭議、不誇大療效、字數配合版面（主標 2–4 字、內文 2 行各 10 字內）、用語體貼（例如重陽節用「安康、健康長壽」代替「快樂」）。日常分為早安問候、平安健康、喜樂感恩、家庭親情、老友問候、晚安祝福、生日祝壽、心靈勵志，另備 24 節氣與 14 個農曆、國曆節日應景詞。":"本工具词库共 131 句（日常 51 句＋节气节日 80 句），依七项原则编写：正向简短、口语好念、押韵顺口、不谈政治宗教争议、不夸大疗效、字数配合版面（主标 2–4 字、内文 2 行各 10 字内）、用语体贴（例如重阳节用「安康、健康长寿」代替「快乐」）。日常分为早安问候、平安健康、喜乐感恩、家庭亲情、老友问候、晚安祝福、生日祝寿、心灵励志，另备 24 节气与 14 个农历、国历节日应景词。","5. 節氣與農曆節日：怎麼自動應景？":"5. 节气与农历节日：怎么自动应景？","網頁載入時以":"网页载入时以","在瀏覽器端計算農曆與 24 節氣（不連網、不收集資料），自動列出未來 60 天內的節氣與節日：春節、元宵、龍抬頭、清明、端午、七夕、中元、中秋、重陽、臘八、冬至、除夕、尾牙，以及國曆的元旦、母親節、父親節。點一下應景按鈕，就自動換好底圖、主標、祝福語與印章。例如 2026 年冬至為 12 月 22 日。":"在浏览器端计算农历与 24 节气（不连网、不收集资料），自动列出未来 60 天内的节气与节日：春节、元宵、龙抬头、清明、端午、七夕、中元、中秋、重阳、腊八、冬至、除夕、尾牙，以及国历的元旦、母亲节、父亲节。点一下应景按钮，就自动换好底图、主标、祝福语与印章。例如 2026 年冬至为 12 月 22 日。","6. 不喜歡第一版怎麼辦？與適老化設計":"6. 不喜欢第一版怎么办？与适老化设计","一鍵重來":"一键重来","：「再換一張」隨機換整組；也能只換底圖、只換祝福語、只換顏色。":"：「再换一张」随机换整组；也能只换底图、只换祝福语、只换颜色。","逐步引導":"逐步引导","：四個大步驟、每步驟只做一件事；手機下方固定「換一張／儲存／分享」大按鈕。":"：四个大步骤、每步骤只做一件事；手机下方固定「换一张／储存／分享」大按钮。","：基本字級 19px、可開「大字模式」；主要按鈕高 54–64px；對比度高。":"：基本字级 19px、可开「大字模式」；主要按钮高 54–64px；对比度高。","：全部用點選；想寫自己的話再輸入，還能「聽祝福」朗讀。":"：全部用点选；想写自己的话再输入，还能「听祝福」朗读。","不會白做工":"不会白做工","：每次修改即時預覽、自動記住上次設定，可收藏喜歡的版本。":"：每次修改即时预览、自动记住上次设定，可收藏喜欢的版本。","參考：工信部《移動互聯網應用（APP）適老化通用設計規範》（主要文字 ≥18pt、按鈕 ≥44–60pt、對比度 ≥4.5:1）；PMC〈Design Guidelines of Mobile Apps for Older Adults〉。":"参考：工信部《移动互联网应用（APP）适老化通用设计规范》（主要文字 ≥18pt、按钮 ≥44–60pt、对比度 ≥4.5:1）；PMC〈Design Guidelines of Mobile Apps for Older Adults〉。","7. 主題統計與底圖多元化":"7. 主题统计与底图多元化","依報導與文化研究歸納：花卉約 34%、風景約 30%、心靈祈福約 12%、節慶應景約 10%、萌寵約 8%、生活雅趣約 6%。本工具據此提供 26 張原創底圖（蓮花、牡丹、梅花、向日葵、櫻花、金菊、幽蘭、雲海日出、青綠山水、楓紅、海邊晚霞、金色稻田、竹林、湖光山色、飛瀑、雪山、佛光禪蓮、松柏、茶香、柿子、橘貓、柴犬、新春燈籠、冬至湯圓、花好月圓、端午粽香），並在下方即時統計您最常使用的主題，做為未來擴充依據。":"依报导与文化研究归纳：花卉约 34%、风景约 30%、心灵祈福约 12%、节庆应景约 10%、萌宠约 8%、生活雅趣约 6%。本工具据此提供 26 张原创底图（莲花、牡丹、梅花、向日葵、樱花、金菊、幽兰、云海日出、青绿山水、枫红、海边晚霞、金色稻田、竹林、湖光山色、飞瀑、雪山、佛光禅莲、松柏、茶香、柿子、橘猫、柴犬、新春灯笼、冬至汤圆、花好月圆、端午粽香），并在下方即时统计您最常使用的主题，做为未来扩充依据。","平安福卡｜長輩祝福圖卡產生器":"平安福卡｜长辈祝福图卡产生器","・免費開源・MIT License":"・免费开源・MIT License","所有圖卡都在您的瀏覽器裡製作，文字與設定只存在本機，不會上傳到任何伺服器。":"所有图卡都在您的浏览器里制作，文字与设定只存在本机，不会上传到任何伺服器。","GitHub 專案與完整調研報告":"GitHub 专案与完整调研报告","🎲 換一張":"🎲 换一张","⬇ 儲存":"⬇ 储存","語言 Language":"语言 Language","放大整個畫面的字":"放大整个画面的字","使用說明與調研摘要":"使用说明与调研摘要","主題人氣統計":"主题人气统计","今日日期與應景節氣節日":"今日日期与应景节气节日","圖卡預覽":"图卡预览","祝福圖卡即時預覽":"祝福图卡即时预览","不喜歡第一版？快速修改":"不喜欢第一版？快速修改","製作步驟":"制作步骤","底圖主題分類":"底图主题分类","底圖選擇":"底图选择","應景節氣節日":"应景节气节日","祝福語類型":"祝福语类型","每行一句，建議 2 行，每行 10 個字以內。例如：\n願您今天心情愉快\n身體健康，平安順心":"每行一句，建议 2 行，每行 10 个字以内。例如：\n愿您今天心情愉快\n身体健康，平安顺心","例如：阿公 敬賀":"例如：阿公 敬贺","平安喜樂":"平安喜乐","快速動作":"快速动作"},"en":{"跳到製作區":"Skip to editor","平安福卡":"Peace & Blessing","長輩祝福圖卡產生器":"Blessing Card Maker for Elders","🔍 大字":"🔍 Large Text","📖 說明":"📖 Guide","📊 統計":"📊 Stats","載入日期中…":"Loading date…","1080 × 1080 px｜即時預覽":"1080 × 1080 px · Live preview","⬇ 儲存圖卡":"⬇ Save Card","📤 分享給親友":"📤 Share","🎲 再換一張":"🎲 Try Another","🔊 聽祝福":"🔊 Read Aloud","☆ 收藏":"☆ Save","圖卡以 1080 像素寬輸出 JPG，適合 LINE、Facebook、微信分享。":"Cards export as JPG at 1080 px wide — great for LINE, Facebook, and WeChat.","所有運算都在您的裝置完成，不會上傳任何資料。":"Everything runs on your device. No data is ever uploaded.","不喜歡第一版？沒關係，點一下就能改：":"Don't love the first version? One tap fixes it:","🎲 整張換一組":"🎲 Shuffle Everything","🖼 只換底圖":"🖼 Change Background","💬 只換祝福語":"💬 Change Words","🎨 換顏色":"🎨 Change Color","① 底圖":"① Background","② 祝福":"② Blessing","③ 樣式":"③ Style","④ 分享":"④ Share","選一張喜歡的底圖":"Pick a background you love","點一下就能換圖，右邊（手機在上方）馬上預覽。":"Tap to switch — the preview updates instantly (above on phones).","依照主題篩選":"Filter by theme","共 26 張底圖・6 大主題":"26 backgrounds · 6 themes","下一步：選祝福 →":"Next: Choose a blessing →","選一句想說的祝福":"Pick a blessing to share","應景節氣、節日自動推薦；也可以自己打字修改。":"Seasonal and festival wishes are suggested automatically — or type your own.","應景節氣與節日":"Seasons & Festivals","依農曆與節氣自動計算":"Calculated from the lunar calendar & solar terms","日常問候類型":"Everyday Greetings","點選換整組祝福語":"Tap to switch the whole set","為您推薦這幾句":"Suggested for you","🔄 再換一批":"🔄 More Ideas","主標題（大字）":"Main Title (large text)","祝福內文":"Blessing Message","💬 換一句祝福":"💬 Another Blessing","🔊 聽聽看":"🔊 Listen","← 上一步":"← Back","下一步：調樣式 →":"Next: Style it →","調整成自己的風格":"Make It Your Own Style","大小、顏色、位置都能改，改完馬上看到結果。":"Adjust size, color, and position — see the result instantly.","圖卡比例":"Card ratio","不確定就選 1:1":"Not sure? Choose 1:1","1:1 正方形":"1:1 Square","1080×1080・LINE 最百搭":"1080×1080 · Best for LINE","4:5 直式":"4:5 Portrait","1080×1350・FB／IG 貼文":"1080×1350 · FB / IG posts","9:16 全螢幕":"9:16 Full Screen","1080×1920・限時動態":"1080×1920 · Stories","字體風格":"Font style","楷書雅致":"Elegant Kai","宋體經典":"Classic Serif","黑體明亮":"Bright Sans","粉圓圓體":"Rounded & Cute","行楷毛筆":"Brush Script","手寫芫荽":"Handwritten","文字顏色":"Text color","金黃":"Golden","雪白":"Snow White","桃粉":"Peach Pink","喜紅":"Festive Red","文字位置":"Text position","⬆ 上方":"⬆ Top","● 置中":"● Center","⬇ 下方":"⬇ Bottom","字體大小":"Text size","標準":"Standard","大":"Large","特大":"Extra Large","背景遮罩":"Background shade","讓字更清楚":"Keeps text clear","柔和":"Soft","較深":"Deeper","清爽":"Clear","署名與印章":"Signature & Seal","可不填":"Optional","署名（顯示在圖卡下方）":"Signature (shown below the text)","印章文字（最多 4 字）":"Seal text (up to 6 letters)","蓋印章":"Show Seal","顯示日期":"Show Date","顯示農曆":"Show Lunar Date","金色邊框":"Gold Frame","加上「認同請分享」":"Add “Like it? Share it”","↩ 重設樣式":"↩ Reset Style","下一步：完成分享 →":"Next: Share it →","完成！把福氣傳出去":"Done! Pass the Blessing On","儲存圖卡或直接分享，也可以先收藏再慢慢改。":"Save or share right away — or save it and edit later.","⬇ 儲存圖卡（JPG）":"⬇ Save Card (JPG)","📋 複製祝福文字":"📋 Copy Blessing Text","☆ 收藏這張圖卡":"☆ Save This Card","📖 怎麼傳給親友？":"📖 How to Send It to Family & Friends","手機（iPhone／Android）：":"Phone (iPhone / Android):","按「分享給親友」，在跳出的選單選":"tap “Share”, then choose","，再選親友或群組傳送。":" and pick a friend or group to send.","電腦：":"Computer:","按「儲存圖卡」，把圖片下載到「下載」資料夾，再拖進 LINE 或 Facebook 聊天室。":"Click “Save Card”, find the image in your Downloads folder, then drag it into a LINE or Facebook chat.","如果手機沒有跳出分享選單，按「儲存圖卡」後，到 LINE 聊天室點「＋」→「相簿」選取剛剛的圖卡。":"If no share menu appears, tap “Save Card”, then in a LINE chat tap “+” → “Album” and choose the card you just saved.","⭐ 我的收藏":"⭐ My Saved Cards","💡 轉發自動化小知識":"💡 Automation Tips","手機端已能用系統分享選單「一鍵分享」到 LINE；若想":"On a phone, the system share menu lets you send to LINE in one tap. If you want to ","每天自動發送":"automatically send ","節氣圖卡，可透過 LINE 官方帳號（Messaging API）定時推播，但只限加好友的對象或邀請機器人入群，且平台不允許模擬真人自動轉傳私人聊天室。詳見下方「調研摘要」。":"seasonal cards every day, you can schedule broadcasts through a LINE Official Account (Messaging API) — but only to people who added the account or groups that invited it. Simulated auto-forwarding into private chats is not allowed. See “Research Summary” below.","🎲 再做一張":"🎲 Make Another","📊 長輩最愛的主題人氣榜":"📊 Most-Loved Themes for Elders","整理自長輩圖文化報導與網路觀察的「人氣指數」（非正式民調）；下方另有您在本機製作圖卡的實際統計。":"A “popularity index” compiled from media reports and online observation (not a formal survey); below is your own on-device usage summary.","主題類別人氣":"Popularity by Theme","26 張底圖人氣指數":"Popularity of All 26 Backgrounds","本機統計載入中…":"Loading local stats…","說明：人氣指數依文化研究與媒體報導歸納——花卉（蓮花、牡丹、梅花等）與山水風景是長輩圖最常見的底圖，其次為佛像／觀音等心靈祈福、節慶應景與可愛寵物、茶具生活景物。指數僅供挑圖參考，不代表嚴謹調查結果；本頁的「本機使用統計」只存在您的裝置，不會上傳。":"Note: The popularity index is based on cultural research and media reports — flowers (lotus, peony, plum blossom and more) and mountain-and-water scenery are the most common elder-card backgrounds, followed by spiritual blessings, festival wishes, cute pets, and tea and everyday life scenes. The index is only a guide for choosing backgrounds, not a formal survey. “Your local stats” stay on your device and are never uploaded.","📚 調研摘要：什麼是「老人祝福圖卡」？":"📚 Research Summary: What Is an “Elder Blessing Card”?","完整圖文報告請見 GitHub 專案的 README.md。以下為設計本工具時的重點歸納。":"For the full illustrated report, see README.md on GitHub. Here are the key findings behind this tool.","1. 形制：長輩圖通常長什麼樣子？":"1. Format: What does a typical elder card look like?","「長輩圖」又稱「早安圖」，是台灣與華人熟齡族群在 LINE、Facebook、微信上互相問安的圖片：圖案方正、顏色鮮豔，常以蓮花、牡丹等花卉、山水日出、佛像觀音、茶具、可愛動物為底圖，上面疊加醒目的祝福文字（常見「早安」「平安喜樂」「認同請分享」）。它源自社區電腦班與免費修圖軟體（如 PhotoCap）時代，在長輩手中成為表達關心的「數位關懷」儀式；研究也發現，分享與製作長輩圖和熟齡族的成功老化、傳播科技增能感有正向關聯。":"“Elder cards” (also called “good-morning cards”) are pictures that older adults across Taiwan and Chinese-speaking communities send to one another on LINE, Facebook, and WeChat: square or vertical images with bright colors, often using flowers like lotus and peony, mountain-and-water scenery, sunrise, Buddhist figures, tea sets, or cute animals as a background, with bold blessing text on top (common lines include “Good Morning”, “Peace and Joy”, and “Like it? Share it”). They grew out of community computer classes and free photo-editing tools such as PhotoCap, becoming a digital ritual of care among elders. Research also links making and sharing elder cards with successful aging and a stronger sense of empowerment with communication technology.","來源：StoryStudio〈認同請分享：「早安圖」與「長輩圖」的視覺文化大解析〉、Wikipedia「表情包」、Taiwan.md〈長輩圖〉、TANDF〈Memes of Care〉、〈初探長輩圖的分享與製作對成功老化之影響〉（N=504）。":"Sources: StoryStudio “Like it? Share it: A Visual Culture Analysis of Good-Morning Cards and Elder Cards”, Wikipedia “Meme”, Taiwan.md “Elder Cards”, TANDF “Memes of Care”, and “A Preliminary Study of the Effects of Sharing and Making Elder Cards on Successful Aging” (N=504).","2. 比例與尺寸：哪一種最適合社群傳播？":"2. Size & Ratio: Which works best on social media?","早安圖多為":"Good-morning cards are usually ","正方形或長條形":"square or tall and narrow","，方便手機縮放；FB／IG 與 LINE 分享則以三種比例最實用：":", easy to view on a phone. For Facebook, Instagram, and LINE, three ratios work best:","1:1（1080×1080）":"1:1 (1080×1080)","：LINE 群組與對話最百搭，不裁切。":" — the most versatile for LINE chats and groups; no cropping.","4:5（1080×1350）":"4:5 (1080×1350)","：Facebook、Instagram 貼文能佔最大版面。":" — fills the most space in Facebook and Instagram posts.","9:16（1080×1920）":"9:16 (1080×1920)","：限時動態、Story 全螢幕。":" — full-screen for Stories.","文字要大：主標約畫面寬度的 1/6、內文至少 48–72px（以 1080 寬計），並加描邊或暗角，確保在手機上不戴老花眼鏡也看得清楚。":"Keep text large: the main title around 1/6 of the card width, body text at least 48–72 px (on a 1080-wide card), with outlines or shading so it stays readable on a phone even without reading glasses.","3. 轉發自動化：可以自動轉傳嗎？":"3. Sharing Automation: Can cards be forwarded automatically?","手機一鍵分享（已內建）":"One-tap sharing on phones (built in)","：用 Web Share API 呼叫系統分享選單，可直接把圖卡檔案傳給 LINE 好友或群組；電腦版 Firefox 不支援，改為下載圖卡。":": Uses the Web Share API to open the system share menu, sending the image file directly to LINE friends or groups. Desktop Firefox does not support it and downloads the card instead.","自動定時推播（可行但有限制）":"Scheduled broadcasts (possible, with limits)","：用 LINE 官方帳號 Messaging API 可排程把節氣圖卡推給「加好友」的人或「邀請官方帳號加入」的群組；免費方案每月群發上限 200 則。":": A LINE Official Account with the Messaging API can schedule seasonal cards to users who added it as a friend, or to groups that invited it. The free plan allows up to 200 broadcast messages a month.","不能做也不該做":"Not possible — and not appropriate","：模擬真人自動轉傳到私人 LINE／微信聊天室，違反平台規範且有隱私風險；一鍵分享後由本人按下傳送，是最安全的自動化界線。":": Simulating a person to auto-forward into private LINE or WeChat chats breaks platform rules and risks privacy. One-tap sharing, with the person pressing send themselves, is the safest limit for automation.","來源：MDN Navigator.share()、LINE Developers Messaging API 文件、LINE 官方帳號支援中心。":"Sources: MDN Navigator.share(), LINE Developers Messaging API docs, LINE Official Account Help Center.","4. 祝福詞庫怎麼選？":"4. How were the blessing phrases chosen?","本工具詞庫共 131 句（日常 51 句＋節氣節日 80 句），依七項原則編寫：正向簡短、口語好念、押韻順口、不談政治宗教爭議、不誇大療效、字數配合版面（主標 2–4 字、內文 2 行各 10 字內）、用語體貼（例如重陽節用「安康、健康長壽」代替「快樂」）。日常分為早安問候、平安健康、喜樂感恩、家庭親情、老友問候、晚安祝福、生日祝壽、心靈勵志，另備 24 節氣與 14 個農曆、國曆節日應景詞。":"The phrase library has 131 blessings (51 everyday + 80 seasonal/festival), written by seven principles: positive and short, easy to say aloud, rhythmic and pleasant, avoiding political or religious controversy, making no exaggerated health claims, fitting the layout (2–4 characters for titles, two lines of up to 10 characters for messages), and using thoughtful wording (for example, using “wellness and long life” instead of “happy” for the Double Ninth Festival). Everyday blessings cover Morning Hello, Peace & Health, Joy & Gratitude, Family & Loved Ones, Old Friends, Good Night, Birthday Wishes, and Heart & Wisdom, plus 24 solar terms and 14 lunar and Gregorian festivals.","5. 節氣與農曆節日：怎麼自動應景？":"5. Solar Terms & Lunar Festivals: How does auto-matching work?","網頁載入時以":"When the page loads,","在瀏覽器端計算農曆與 24 節氣（不連網、不收集資料），自動列出未來 60 天內的節氣與節日：春節、元宵、龍抬頭、清明、端午、七夕、中元、中秋、重陽、臘八、冬至、除夕、尾牙，以及國曆的元旦、母親節、父親節。點一下應景按鈕，就自動換好底圖、主標、祝福語與印章。例如 2026 年冬至為 12 月 22 日。":"runs in the browser to calculate the lunar calendar and 24 solar terms (offline, with no data collection). It lists the solar terms and festivals in the next 60 days: Spring Festival, Lantern Festival, Longtaitou, Qingming, Dragon Boat Festival, Qixi, Ghost Festival, Mid-Autumn Festival, Double Ninth Festival, Laba Festival, Winter Solstice, New Year's Eve, and Weiya, plus Gregorian New Year's Day, Mother's Day, and Father's Day. Tap a seasonal button to switch the background, title, blessing, and seal automatically. For example, in 2026 the Winter Solstice falls on December 22.","6. 不喜歡第一版怎麼辦？與適老化設計":"6. Don't like the first version? And age-friendly design","一鍵重來":"One-tap redo","：「再換一張」隨機換整組；也能只換底圖、只換祝福語、只換顏色。":": “Try Another” shuffles the whole card; you can also change only the background, only the words, or only the color.","逐步引導":"Step by step","：四個大步驟、每步驟只做一件事；手機下方固定「換一張／儲存／分享」大按鈕。":": Four big steps, one task per step; on phones, “Shuffle / Save / Share” buttons stay fixed at the bottom.","看得清楚":"Easy to see","：基本字級 19px、可開「大字模式」；主要按鈕高 54–64px；對比度高。":": Base text is 19 px, with a “Large Text” mode; main buttons are 54–64 px tall, with high contrast.","不用打字也能用":"No typing required","：全部用點選；想寫自己的話再輸入，還能「聽祝福」朗讀。":": Everything works by tapping; type only if you want your own words, and tap “Read Aloud” to hear the blessing.","不會白做工":"Nothing wasted","：每次修改即時預覽、自動記住上次設定，可收藏喜歡的版本。":": Instant preview on every change, settings remembered automatically, and favorite cards can be saved.","參考：工信部《移動互聯網應用（APP）適老化通用設計規範》（主要文字 ≥18pt、按鈕 ≥44–60pt、對比度 ≥4.5:1）；PMC〈Design Guidelines of Mobile Apps for Older Adults〉。":"References: MIIT “General Design Guidelines for Aging-Friendly Mobile Internet Applications (APPs)” (main text ≥18 pt, buttons ≥44–60 pt, contrast ≥4.5:1); PMC “Design Guidelines of Mobile Apps for Older Adults”.","7. 主題統計與底圖多元化":"7. Theme Statistics & Background Variety","依報導與文化研究歸納：花卉約 34%、風景約 30%、心靈祈福約 12%、節慶應景約 10%、萌寵約 8%、生活雅趣約 6%。本工具據此提供 26 張原創底圖（蓮花、牡丹、梅花、向日葵、櫻花、金菊、幽蘭、雲海日出、青綠山水、楓紅、海邊晚霞、金色稻田、竹林、湖光山色、飛瀑、雪山、佛光禪蓮、松柏、茶香、柿子、橘貓、柴犬、新春燈籠、冬至湯圓、花好月圓、端午粽香），並在下方即時統計您最常使用的主題，做為未來擴充依據。":"Media reports and cultural research suggest: flowers about 34%, scenery about 30%, spiritual blessings about 12%, festive themes about 10%, pets about 8%, and tea & leisure about 6%. This tool offers 26 original backgrounds (lotus, peony, plum blossom, sunflower, cherry blossom, chrysanthemum, orchid, sunrise over clouds, green mountains, autumn maple, sunset by the sea, golden rice field, bamboo grove, lake and mountains, waterfall, snow peak, Zen lotus, evergreen pine, tea, persimmon, orange cat, Shiba Inu, spring lanterns, winter tangyuan, full moon, Dragon Boat zongzi), and tracks the themes you use most below for future expansion.","平安福卡｜長輩祝福圖卡產生器":"Peace & Blessing | Blessing Card Maker for Elders","・免費開源・MIT License":" · Free & open source · MIT License","所有圖卡都在您的瀏覽器裡製作，文字與設定只存在本機，不會上傳到任何伺服器。":"Every card is made in your browser; text and settings stay on this device and are never uploaded to any server.","GitHub 專案與完整調研報告":"GitHub Project & Full Research Report","🎲 換一張":"🎲 Shuffle","⬇ 儲存":"⬇ Save","📤 分享":"📤 Share","語言 Language":"Language","放大整個畫面的字":"Enlarge all text on the page","使用說明與調研摘要":"Guide and research summary","主題人氣統計":"Theme popularity stats","今日日期與應景節氣節日":"Today's date and seasonal festivals","圖卡預覽":"Card preview","祝福圖卡即時預覽":"Live blessing card preview","不喜歡第一版？快速修改":"Don't like the first version? Quick edits","製作步驟":"Steps","底圖主題分類":"Background theme categories","底圖選擇":"Background choices","應景節氣節日":"Seasonal solar terms & festivals","祝福語類型":"Blessing categories","例如：早安、平安健康、冬至安康":"e.g. Good Morning, Peace & Health, Happy Winter Solstice","每行一句，建議 2 行，每行 10 個字以內。例如：\n願您今天心情愉快\n身體健康，平安順心":"One sentence per line, 2 lines recommended, up to 10 characters each. Example:\nWishing you a happy day\nGood health and peace of mind","例如：阿公 敬賀":"e.g. Grandpa, with love","平安喜樂":"Peace & Joy","快速動作":"Quick actions"}};
+const UI_STR = {"zh-Hant":{"metaTitle":"平安福卡｜長輩祝福圖卡產生器","metaDesc":"專為長輩設計的祝福圖卡產生器：選底圖、選祝福語、調整文字，一鍵儲存或分享到 LINE、Facebook。內建 24 節氣與農曆節日應景圖卡、大字模式與語音朗讀。","ogTitle":"平安福卡｜長輩祝福圖卡產生器","ogDesc":"三步驟做一張有您風格的長輩祝福圖卡，傳給親朋好友。","galleryCount":"共 {n} 張底圖・{c} 大主題","previewMeta":"{label}｜即時預覽","ratio_1x1":"1080 × 1080 px（1:1 正方形）","ratio_4x5":"1080 × 1350 px（4:5 直式）","ratio_9x16":"1080 × 1920 px（9:16 全螢幕）","color_gold":"金黃","color_white":"雪白","color_peach":"桃粉","color_red":"喜紅","themeTag":"{cat}・人氣 {pop}","bgAlt":"{name}底圖","themeNote":"<span><b>{name}</b>（{cat}・人氣指數 {pop}）：{meaning}</span>","recBtn":"✨ 套用這張的推薦祝福","charCount":"{n}/{max} 字","favOn":"★ 已收藏","favOff":"☆ 收藏","favEmpty":"還沒有收藏。調好喜歡的圖卡後，按「☆ 收藏」就會出現在這裡。","favUse":"套用","favDel":"刪除","favDefault":"祝福","favApplied":"已套用收藏的圖卡","favDeleted":"已刪除收藏","favRemoved":"已取消收藏","favAdded":"⭐ 已加入收藏，可在「完成分享」步驟找回。","todayLabel":"📅 今日 {solar}","upcomingLabel":"應景推薦：","noUpcomingShort":"近期沒有節氣節日，先用日常問候吧！","whenToday":"就是今天","whenTomorrow":"明天","whenInDays":"還有 {n} 天","whenTodayShort":"今天","emptyOcc":"近期沒有應景節氣，先用日常問候吧。","toastOcc":"🧧 已套用「{name}」應景圖卡","toastPool":"已換成「{name}」祝福語","toastNext":"💬 已換一句祝福","toastSugg":"已套用這句祝福","toastMoreSugg":"已換一批推薦祝福","toastLucky":"🎲 已幫您換一組：{theme}＋{title}","toastColor":"🎨 已換成「{color}」字體","toastBg":"🖼 已換底圖：{name}","toastRec":"✨ 已套用這張底圖的推薦祝福","toastRatio":"已換成 {label}","toastReset":"↩ 已重設樣式（底圖與文字保留）","toastBigOn":"🔍 已開啟大字模式","toastBigOff":"已恢復一般字級","toastLang":"🌐 已切換語言：{lang}","toastDownloadFail":"儲存失敗，請再按一次試試。","toastDownloadOk":"✅ 已儲存圖卡！請到「下載」資料夾或相簿查看。","toastCopyOk":"📋 已複製祝福文字，可以貼到 LINE 或簡訊。","toastCopyFail":"無法複製，請長按圖卡儲存後再傳送。","toastShareFail":"分享失敗，請改用「儲存圖卡」。","toastShareThanks":"🙏 謝謝分享！願福氣傳到親友手中。","toastShareFallbackCopied":"此瀏覽器不支援直接分享：已儲存圖卡並複製祝福文字，請到 LINE 選相簿傳送。","toastShareFallback":"此瀏覽器不支援直接分享：已儲存圖卡，請到 LINE 選相簿傳送。","toastSpeakUnsupported":"這個瀏覽器不支援語音朗讀，不好意思。","toastSpeakReading":"🔊 正在為您朗讀祝福…","toastSpeakFail":"語音朗讀暫時無法使用。","speakBtn":"🔊 聽祝福","speakStop":"⏹ 停止朗讀","speakBtnAlt":"🔊 聽聽看","localEmpty":"<b>本機使用統計：</b>您還沒有儲存或分享過圖卡。做一張並儲存後，這裡會開始統計您最常使用的主題（只存在這台裝置，不會上傳）。","localStat":"<b>本機使用統計：</b>您已製作 <b>{total}</b> 張圖卡，最常用的是「<b>{top}</b>」（{topn} 次）。<br>您的主題排行：{list}。","listSep":"、","shareText":"{title}！{body}（平安福卡製作・{solar}）","copySuffix":"用平安福卡也能做：{url}","filePrefix":"平安福卡","defaultSeal":"平安喜樂","shareFooter":"認同請分享・把福氣傳出去","canvasAria":"祝福圖卡預覽：{title}，{body}"},"zh-Hans":{"metaTitle":"平安福卡｜长辈祝福图卡产生器","metaDesc":"专为长辈设计的祝福图卡产生器：选底图、选祝福语、调整文字，一键储存或分享到 LINE、Facebook。内建 24 节气与农历节日应景图卡、大字模式与语音朗读。","ogTitle":"平安福卡｜长辈祝福图卡产生器","ogDesc":"三步骤做一张有您风格的长辈祝福图卡，传给亲朋好友。","galleryCount":"共 {n} 张底图・{c} 大主题","previewMeta":"{label}｜即时预览","ratio_1x1":"1080 × 1080 px（1:1 正方形）","ratio_4x5":"1080 × 1350 px（4:5 直式）","ratio_9x16":"1080 × 1920 px（9:16 全萤幕）","color_gold":"金黄","color_white":"雪白","color_peach":"桃粉","color_red":"喜红","themeTag":"{cat}・人气 {pop}","bgAlt":"{name}底图","themeNote":"<span><b>{name}</b>（{cat}・人气指数 {pop}）：{meaning}</span>","recBtn":"✨ 套用这张的推荐祝福","charCount":"{n}/{max} 字","favOn":"★ 已收藏","favOff":"☆ 收藏","favEmpty":"还没有收藏。调好喜欢的图卡后，按「☆ 收藏」就会出现在这里。","favUse":"套用","favDel":"删除","favDefault":"祝福","favApplied":"已套用收藏的图卡","favDeleted":"已删除收藏","favRemoved":"已取消收藏","favAdded":"⭐ 已加入收藏，可在「完成分享」步骤找回。","todayLabel":"📅 今日 {solar}","upcomingLabel":"应景推荐：","noUpcomingShort":"近期没有节气节日，先用日常问候吧！","whenToday":"就是今天","whenTomorrow":"明天","whenInDays":"还有 {n} 天","whenTodayShort":"今天","emptyOcc":"近期没有应景节气，先用日常问候吧。","toastOcc":"🧧 已套用「{name}」应景图卡","toastPool":"已换成「{name}」祝福语","toastNext":"💬 已换一句祝福","toastSugg":"已套用这句祝福","toastMoreSugg":"已换一批推荐祝福","toastLucky":"🎲 已帮您换一组：{theme}＋{title}","toastColor":"🎨 已换成「{color}」字体","toastBg":"🖼 已换底图：{name}","toastRec":"✨ 已套用这张底图的推荐祝福","toastRatio":"已换成 {label}","toastReset":"↩ 已重设样式（底图与文字保留）","toastBigOn":"🔍 已开启大字模式","toastBigOff":"已恢复一般字级","toastLang":"🌐 已切换语言：{lang}","toastDownloadFail":"储存失败，请再按一次试试。","toastDownloadOk":"✅ 已储存图卡！请到「下载」资料夹或相簿查看。","toastCopyOk":"📋 已复制祝福文字，可以贴到 LINE 或简讯。","toastCopyFail":"无法复制，请长按图卡储存后再传送。","toastShareFail":"分享失败，请改用「储存图卡」。","toastShareThanks":"🙏 谢谢分享！愿福气传到亲友手中。","toastShareFallbackCopied":"此浏览器不支援直接分享：已储存图卡并复制祝福文字，请到 LINE 选相簿传送。","toastShareFallback":"此浏览器不支援直接分享：已储存图卡，请到 LINE 选相簿传送。","toastSpeakUnsupported":"这个浏览器不支援语音朗读，不好意思。","toastSpeakReading":"🔊 正在为您朗读祝福…","toastSpeakFail":"语音朗读暂时无法使用。","speakBtn":"🔊 听祝福","speakStop":"⏹ 停止朗读","speakBtnAlt":"🔊 听听看","localEmpty":"<b>本机使用统计：</b>您还没有储存或分享过图卡。做一张并储存后，这里会开始统计您最常使用的主题（只存在这台装置，不会上传）。","localStat":"<b>本机使用统计：</b>您已制作 <b>{total}</b> 张图卡，最常用的是「<b>{top}</b>」（{topn} 次）。<br>您的主题排行：{list}。","listSep":"、","shareText":"{title}！{body}（平安福卡制作・{solar}）","copySuffix":"用平安福卡也能做：{url}","filePrefix":"平安福卡","defaultSeal":"平安喜乐","shareFooter":"认同请分享・把福气传出去","canvasAria":"祝福图卡预览：{title}，{body}"},"en":{"metaTitle":"Peace & Blessing | Blessing Card Maker for Elders","metaDesc":"A blessing card maker designed for elders: choose a background and a blessing, adjust the text, and save or share to LINE or Facebook in one tap. Includes 24 solar terms and lunar festival cards, large-text mode, and read-aloud.","ogTitle":"Peace & Blessing | Blessing Card Maker for Elders","ogDesc":"Make a blessing card in your own style in three steps and share it with family and friends.","galleryCount":"{n} backgrounds · {c} themes","previewMeta":"{label} · Live preview","ratio_1x1":"1080 × 1080 px (1:1 square)","ratio_4x5":"1080 × 1350 px (4:5 portrait)","ratio_9x16":"1080 × 1920 px (9:16 full screen)","color_gold":"Golden","color_white":"Snow White","color_peach":"Peach Pink","color_red":"Festive Red","themeTag":"{cat} · Likes {pop}","bgAlt":"{name} background","themeNote":"<span><b>{name}</b> ({cat} · popularity {pop}): {meaning}</span>","recBtn":"✨ Use this background's blessing","charCount":"{n}/{max} chars","favOn":"★ Saved","favOff":"☆ Save","favEmpty":"No saved cards yet. When you like a card, tap “☆ Save” and it will appear here.","favUse":"Use","favDel":"Delete","favDefault":"Blessing","favApplied":"Saved card applied","favDeleted":"Saved card deleted","favRemoved":"Removed from saved","favAdded":"⭐ Saved! Find it in the Share step.","todayLabel":"📅 Today · {solar}","upcomingLabel":"Seasonal picks:","noUpcomingShort":"No festivals in the next while — enjoy an everyday hello!","whenToday":"Today","whenTomorrow":"Tomorrow","whenInDays":"in {n} days","whenTodayShort":"Today","emptyOcc":"No seasonal festivals coming up — try an everyday blessing.","toastOcc":"🧧 Applied the {name} card","toastPool":"Switched to “{name}” blessings","toastNext":"💬 New blessing picked","toastSugg":"Blessing applied","toastMoreSugg":"New suggestions loaded","toastLucky":"🎲 Shuffled a new set: {theme} + {title}","toastColor":"🎨 Text color: {color}","toastBg":"🖼 Background: {name}","toastRec":"✨ Background blessing applied","toastRatio":"Size: {label}","toastReset":"↩ Style reset (background and words kept)","toastBigOn":"🔍 Large text mode on","toastBigOff":"Normal text size restored","toastLang":"🌐 Language: {lang}","toastDownloadFail":"Save failed — please try again.","toastDownloadOk":"✅ Card saved! Check your Downloads folder or photo album.","toastCopyOk":"📋 Blessing text copied — paste it into LINE or a message.","toastCopyFail":"Could not copy — long-press the card to save it, then send.","toastShareFail":"Share failed — please use “Save Card” instead.","toastShareThanks":"🙏 Thank you for sharing! May the blessing reach your loved ones.","toastShareFallbackCopied":"This browser can't share directly: the card was saved and the text copied. Send it from LINE's photo album.","toastShareFallback":"This browser can't share directly: the card was saved. Send it from LINE's photo album.","toastSpeakUnsupported":"Sorry, this browser doesn't support read-aloud.","toastSpeakReading":"🔊 Reading the blessing aloud…","toastSpeakFail":"Read-aloud is unavailable right now.","speakBtn":"🔊 Read Aloud","speakStop":"⏹ Stop Reading","speakBtnAlt":"🔊 Listen","localEmpty":"<b>Your local stats:</b> You haven't saved or shared a card yet. Once you save one, this area will show the themes you use most (stored only on this device).","localStat":"<b>Your local stats:</b> You've made <b>{total}</b> cards. Your favorite theme is <b>{top}</b> ({topn} times).<br>Your theme ranking: {list}.","listSep":", ","shareText":"{title}! {body} (Made with Peace & Blessing · {solar})","copySuffix":"Make your own with Peace & Blessing: {url}","filePrefix":"Blessing_Card","defaultSeal":"PEACE","shareFooter":"Like it? Share it — pass the blessing on","canvasAria":"Blessing card preview: {title}, {body}"}};
+const STAT_CATS = {"zh-Hant":[["花卉",34],["風景",30],["心靈祈福",12],["節慶應景",10],["萌寵",8],["生活雅趣",6]],"zh-Hans":[["花卉",34],["风景",30],["心灵祈福",12],["节庆应景",10],["萌宠",8],["生活雅趣",6]],"en":[["Flowers",34],["Scenery",30],["Spiritual",12],["Festive",10],["Pets",8],["Lifestyle",6]]};
+
+const LANG_KEY = 'pingan-lang-v1';
+const LANG_META = {
+  'zh-Hant': { label: '繁體中文', htmlLang: 'zh-Hant', speech: 'zh-TW' },
+  'zh-Hans': { label: '简体中文', htmlLang: 'zh-Hans', speech: 'zh-CN' },
+  'en': { label: 'English', htmlLang: 'en', speech: 'en-US' }
 };
-const BG_PATHS = {};
-
-/* ---------- 日常祝福語詞庫 ---------- */
-const BANKS = {
-  morning: { name: '早安問候', items: [
-    { t: '早安', b: ['美好的一天，從我的問候開始', '願您心情愉快，身體健康'] },
-    { t: '早安', b: ['晨光正好，微風不燥', '願您今天平安順心，笑容滿面'] },
-    { t: '早安', b: ['一聲早安，一份牽掛', '願您吃得好、睡得香、天天開心'] },
-    { t: '早安', b: ['太陽出來了，好運也來了', '祝您今天精神飽滿，萬事如意'] },
-    { t: '早安', b: ['新的一天，新的祝福', '願您健康長壽，闔家平安'] },
-    { t: '早安', b: ['早上好！記得喝杯溫水', '願您神清氣爽，福氣滿滿'] },
-    { t: '早安', b: ['歲月靜好，問候送到', '願您今天順心如意，平安喜樂'] },
-    { t: '早安', b: ['有緣相逢，真心問候', '願您天天好心情，日日都平安'] },
-    { t: '午安', b: ['記得吃午餐，歇一會兒', '願您午安，身體健康'] },
-    { t: '早安', b: ['鳥語花香，晨光圍繞', '願您今天好事連連，笑口常開'] }
-  ]},
-  health: { name: '平安健康', items: [
-    { t: '平安健康', b: ['平安是福，健康是金', '願您身體康健，福壽綿長'] },
-    { t: '身體健康', b: ['千好萬好，不如身體好', '願您笑口常開，健康常在'] },
-    { t: '平安喜樂', b: ['願您闔家平安，事事順心', '平安喜樂，福氣滿堂'] },
-    { t: '健康長壽', b: ['福如東海，壽比南山', '願您年年有今日，歲歲有今朝'] },
-    { t: '萬事如意', b: ['願您心想事成，事事如意', '好運連連，福星高照'] },
-    { t: '福壽安康', b: ['松鶴延年，福壽安康', '願您身體硬朗，笑口常開'] },
-    { t: '平安是福', b: ['知足常樂，平安是福', '願您每天都有好心情'] },
-    { t: '順心如意', b: ['願您煩惱少少，快樂多多', '身體健康，萬事順心'] }
-  ]},
-  joy: { name: '喜樂感恩', items: [
-    { t: '感恩有您', b: ['感謝生命中有您', '願您平安喜樂，幸福長伴'] },
-    { t: '知足常樂', b: ['心寬一寸，路寬一丈', '願您每天笑呵呵，福氣自然來'] },
-    { t: '歡喜自在', b: ['笑一笑，十年少', '願您歡喜過每一天，自在又逍遙'] },
-    { t: '幸福滿滿', b: ['願您被幸福包圍，被快樂追隨', '日子甜甜，好運連連'] },
-    { t: '福氣滿滿', b: ['福氣到，好運到', '願您天天驚喜，日日開心'] },
-    { t: '心靜平安', b: ['心靜自然涼，放下就是福', '願您無憂無慮，自在安康'] },
-    { t: '花開富貴', b: ['花開富貴，竹報平安', '願您福氣滿堂，好運連連'] },
-    { t: '善緣廣結', b: ['心存善念，福報自來', '願您廣結善緣，處處逢貴人'] }
-  ]},
-  family: { name: '家庭親情', items: [
-    { t: '闔家平安', b: ['願我們一家人平安健康', '和樂融融，幸福美滿'] },
-    { t: '親情問候', b: ['天氣多變，記得添衣', '願您一切安好，有空常聯絡'] },
-    { t: '天倫之樂', b: ['兒孫滿堂，笑聲滿屋', '願您享盡天倫之樂，福氣綿綿'] },
-    { t: '家和人興', b: ['家和萬事興', '願您闔家歡樂，平安順心'] },
-    { t: '想念您', b: ['一通電話，一聲問候', '願您知道，我們一直都在'] },
-    { t: '兒孫孝順', b: ['願您兒孫孝順，家庭和樂', '每天都過得踏實又幸福'] }
-  ]},
-  friends: { name: '老友問候', items: [
-    { t: '老友早安', b: ['老朋友，近來可好？', '願您身體康健，天天開心'] },
-    { t: '友誼長存', b: ['世間緣分最可貴', '願我們的友誼長長久久'] },
-    { t: '有空來坐', b: ['泡壺好茶，等您來聊聊天', '願您健康順心，笑口常開'] },
-    { t: '問候老友', b: ['歲月帶不走真情', '願您平安順遂，快樂常伴'] },
-    { t: '以茶會友', b: ['一杯清茶，一份情誼', '願您日子清閒，身心安康'] }
-  ]},
-  evening: { name: '晚安祝福', items: [
-    { t: '晚安', b: ['今天辛苦了', '願您一夜好眠，明天精神滿滿'] },
-    { t: '晚安', b: ['夜色溫柔，燈火可親', '願您夢裡香甜，平安入眠'] },
-    { t: '晚安', b: ['放下今天的煩惱', '願您睡個好覺，明天更好'] },
-    { t: '晚安', b: ['月亮代表我的心', '祝您晚安，好夢連連'] }
-  ]},
-  birthday: { name: '生日祝壽', items: [
-    { t: '生日快樂', b: ['祝您福如東海，壽比南山', '生日快樂，健康長壽'] },
-    { t: '福壽雙全', b: ['願您松鶴延年，福壽雙全', '年年有今日，歲歲有今朝'] },
-    { t: '壽星高照', b: ['祝您壽星高照，身體硬朗', '笑口常開，幸福滿堂'] },
-    { t: '不老松', b: ['願您像不老松一樣硬朗', '天天開心，歲歲平安'] }
-  ]},
-  wisdom: { name: '心靈勵志', items: [
-    { t: '心寬是福', b: ['放下執念，心寬路就寬', '願您平安自在，歡喜無憂'] },
-    { t: '活在當下', b: ['不念過去，不畏將來', '珍惜眼前，歡喜過好每一天'] },
-    { t: '笑看人生', b: ['人生沒有過不去的坎', '願您笑看風雨，泰然自若'] },
-    { t: '知足惜福', b: ['知足的人最富有', '惜福的人最有福'] },
-    { t: '善念長存', b: ['心存善念，天必佑之', '願您一生平安，福慧雙修'] },
-    { t: '慢活人生', b: ['日子不急，慢慢走', '願您身體安康，心情舒暢'] }
-  ]}
+const FONT_AVAIL = {
+  'zh-Hant': ['kai', 'song', 'hei', 'round', 'brush', 'hand'],
+  'zh-Hans': ['kai', 'song', 'hei', 'round', 'brush'],
+  'en': ['kai', 'song', 'hei', 'round', 'brush', 'hand']
 };
-const BANK_ORDER = [
-  { key: 'morning', name: '早安問候', icon: '☀️' },
-  { key: 'health', name: '平安健康', icon: '🍎' },
-  { key: 'joy', name: '喜樂感恩', icon: '😊' },
-  { key: 'family', name: '家庭親情', icon: '🏠' },
-  { key: 'friends', name: '老友問候', icon: '🍵' },
-  { key: 'evening', name: '晚安祝福', icon: '🌙' },
-  { key: 'birthday', name: '生日祝壽', icon: '🎂' },
-  { key: 'wisdom', name: '心靈勵志', icon: '🌿' }
-];
+let LANG = 'zh-Hant';
+let DATA = null, THEME_META = null, BANKS = null, OCCASIONS = null, BANK_ORDER = null, CATS_L10N = null;
+let FONTS = {}, DEFAULT_STATE = null;
+let state = null;
 
-/* ---------- 24 節氣與民俗節日應景詞庫 ---------- */
-const OCCASIONS = {
-  /* 24 節氣 */
-  '立春': { kind: 'term', theme: 'plum', seal: '春暖花開', items: [
-    { t: '立春', b: ['一年之計在於春', '願您新春新氣象，平安又順心'] },
-    { t: '立春', b: ['春回大地，萬物復甦', '願您身體健康，福氣滿滿'] } ] },
-  '雨水': { kind: 'term', theme: 'landscape', seal: '平安喜樂', items: [
-    { t: '雨水', b: ['春雨綿綿，潤物無聲', '願您平安順心，健康常伴'] },
-    { t: '雨水', b: ['雨水時節，記得添衣帶傘', '願您日日安好，事事順心'] } ] },
-  '驚蟄': { kind: 'term', theme: 'sunflower', seal: '好運連連', items: [
-    { t: '驚蟄', b: ['春雷一響，萬物復甦', '願您精神飽滿，好運連連'] },
-    { t: '驚蟄', b: ['驚蟄到，福氣到', '願您身體康健，笑口常開'] } ] },
-  '春分': { kind: 'term', theme: 'peony', seal: '平安喜樂', items: [
-    { t: '春分', b: ['春色正中分，祝福正當時', '願您平安喜樂，萬事順意'] },
-    { t: '春分', b: ['日夜平分，健康滿分', '願您天天開心，好運加倍'] } ] },
-  '清明': { kind: 'term', theme: 'landscape', seal: '闔家平安', items: [
-    { t: '清明', b: ['慎終追遠，感念親恩', '願您闔家平安，身心安康'] },
-    { t: '清明', b: ['清明時節，思念綿綿', '願所愛之人皆安好，天上人間共平安'] },
-    { t: '清明', b: ['清明春光好，踏青正當時', '願您平安順心，身體健康'] } ] },
-  '穀雨': { kind: 'term', theme: 'tea', seal: '平安健康', items: [
-    { t: '穀雨', b: ['穀雨春光曉，山川黛色青', '願您平安順遂，健康長伴'] },
-    { t: '穀雨', b: ['雨生百穀，福滿人間', '願您財源廣進，闔家安康'] } ] },
-  '立夏': { kind: 'term', theme: 'lotus', seal: '清涼安康', items: [
-    { t: '立夏', b: ['立夏到，好運到', '願您心靜自然涼，健康又順心'] },
-    { t: '立夏', b: ['告別春天，迎接盛夏', '願您活力滿滿，笑口常開'] } ] },
-  '小滿': { kind: 'term', theme: 'sunflower', seal: '小滿即安', items: [
-    { t: '小滿', b: ['小滿勝萬全，知足就是福', '願您生活美滿，健康平安'] },
-    { t: '小滿', b: ['麥穗漸滿，幸福漸濃', '願您事事順心，好運滿滿'] } ] },
-  '芒種': { kind: 'term', theme: 'rice', seal: '豐收滿滿', items: [
-    { t: '芒種', b: ['芒種忙種，種下好運', '願您收穫滿滿，福氣連連'] },
-    { t: '芒種', b: ['仲夏時節，記得補充水分', '願您身體安康，清涼一夏'] } ] },
-  '夏至': { kind: 'term', theme: 'lotus', seal: '清涼一夏', items: [
-    { t: '夏至', b: ['夏至到，記得吃碗麵', '願您順順利利，健康長伴'] },
-    { t: '夏至', b: ['日長夜短，祝福更長', '願您清涼一夏，平安自在'] } ] },
-  '小暑': { kind: 'term', theme: 'lotus', seal: '心靜自然涼', items: [
-    { t: '小暑', b: ['小暑至，祝福到', '願您心靜如水，清涼安康'] },
-    { t: '小暑', b: ['暑氣漸盛，記得多喝水', '願您神清氣爽，平安順心'] } ] },
-  '大暑': { kind: 'term', theme: 'sea', seal: '平安健康', items: [
-    { t: '大暑', b: ['大暑到，心靜自然涼', '願您平安健康，清涼度夏'] },
-    { t: '大暑', b: ['熱在三伏，祝福最真', '願您笑口常開，身體安康'] } ] },
-  '立秋': { kind: 'term', theme: 'rice', seal: '秋日安康', items: [
-    { t: '立秋', b: ['秋風起，好運來', '願您秋日安康，收穫滿滿'] },
-    { t: '立秋', b: ['立秋到，記得貼秋膘', '願您身體硬朗，心情舒暢'] } ] },
-  '處暑': { kind: 'term', theme: 'sea', seal: '平安喜樂', items: [
-    { t: '處暑', b: ['處暑到，暑氣消', '願您清涼自在，平安喜樂'] },
-    { t: '處暑', b: ['秋高氣爽，祝福送上', '願您身體康健，萬事順心'] } ] },
-  '白露': { kind: 'term', theme: 'rice', seal: '平安健康', items: [
-    { t: '白露', b: ['白露到，記得早晚添衣', '願您平安健康，日日開心'] },
-    { t: '白露', b: ['露從今夜白，祝福送心懷', '願您秋冬溫暖，倍加安康'] } ] },
-  '秋分': { kind: 'term', theme: 'maple', seal: '豐收滿滿', items: [
-    { t: '秋分', b: ['秋分到，豐收忙', '願您收穫滿滿，好運連連'] },
-    { t: '秋分', b: ['日夜平分，祝福滿分', '願您平安喜樂，身體健康'] } ] },
-  '寒露': { kind: 'term', theme: 'maple', seal: '平安健康', items: [
-    { t: '寒露', b: ['寒露至，記得添衣保暖', '願您健康常伴，溫暖一秋'] },
-    { t: '寒露', b: ['秋意漸濃，祝福更濃', '願您平安順心，笑口常開'] } ] },
-  '霜降': { kind: 'term', theme: 'maple', seal: '事事如意', items: [
-    { t: '霜降', b: ['霜降到，好柿連連', '願您事事如意，健康平安'] },
-    { t: '霜降', b: ['霜降時節，早晚轉涼', '願您添衣保暖，身體安康'] } ] },
-  '立冬': { kind: 'term', theme: 'tangyuan', seal: '冬日安康', items: [
-    { t: '立冬', b: ['立冬補冬，補嘴空', '願您健康過冬，平安順心'] },
-    { t: '立冬', b: ['冬序啟，萬物藏', '願您心暖身安，福氣滿滿'] } ] },
-  '小雪': { kind: 'term', theme: 'plum', seal: '平安喜樂', items: [
-    { t: '小雪', b: ['小雪到了，天冷記得多穿衣', '願您心存暖陽，日日安康'] },
-    { t: '小雪', b: ['小雪至，祝福到', '願您平安喜樂，冬日溫暖'] } ] },
-  '大雪': { kind: 'term', theme: 'plum', seal: '平安健康', items: [
-    { t: '大雪', b: ['大雪紛飛，祝福相隨', '願您健康平安，暖心過冬'] },
-    { t: '大雪', b: ['大雪到，吃好穿暖', '願您幸福安康，萬事順遂'] } ] },
-  '冬至': { kind: 'term', theme: 'tangyuan', seal: '冬至安康', items: [
-    { t: '冬至安康', b: ['冬至大如年，吃碗湯圓團圓', '願您闔家平安，健康長伴'] },
-    { t: '冬至福至', b: ['冬至到，湯圓圓', '願您身體健康，幸福滿滿'] },
-    { t: '冬至', b: ['冬至過，一陽生', '願您歲歲安康，事事順心'] } ] },
-  '小寒': { kind: 'term', theme: 'plum', seal: '平安健康', items: [
-    { t: '小寒', b: ['小寒到，記得保暖', '願您健康平安，溫暖過冬'] },
-    { t: '小寒', b: ['小寒勝大寒，問候暖人心', '願您身體硬朗，諸事順心'] } ] },
-  '大寒': { kind: 'term', theme: 'lantern', seal: '平安喜樂', items: [
-    { t: '大寒', b: ['大寒到，年味濃', '願您平安喜樂，迎接新年'] },
-    { t: '大寒', b: ['寒冬將盡，春日可期', '願您健康順心，福氣滿滿'] } ] },
-
-  /* 農曆民俗節日 */
-  '春節': { kind: 'lunar', month: 1, day: 1, theme: 'lantern', seal: '新年快樂', items: [
-    { t: '新年快樂', b: ['新春大吉，萬事如意', '願您闔家平安，福壽安康'] },
-    { t: '恭賀新禧', b: ['恭喜恭喜，新年好', '願您財源廣進，健康長壽'] },
-    { t: '新春吉祥', b: ['炮竹一聲除舊歲', '願您年年有餘，歲歲平安'] } ] },
-  '元宵節': { kind: 'lunar', month: 1, day: 15, theme: 'lantern', seal: '花好月圓', items: [
-    { t: '元宵節快樂', b: ['元宵吃湯圓，月圓人團圓', '願您闔家平安，幸福滿滿'] },
-    { t: '元宵佳節', b: ['花好月圓人團圓', '願您心想事成，好運連連'] } ] },
-  '龍抬頭': { kind: 'lunar', month: 2, day: 2, theme: 'sunrise', seal: '鴻運當頭', items: [
-    { t: '龍抬頭', b: ['二月二，龍抬頭', '願您鴻運當頭，健康長壽'] },
-    { t: '龍抬頭', b: ['龍抬頭，好兆頭', '願您事事順心，福氣滿滿'] } ] },
-  '端午節': { kind: 'lunar', month: 5, day: 5, theme: 'lotus', seal: '端午安康', items: [
-    { t: '端午安康', b: ['端午佳節，粽葉飄香', '願您闔家平安，健康順遂'] },
-    { t: '端午節快樂', b: ['吃粽子，戴香包', '願您驅邪避凶，平安一夏'] } ] },
-  '七夕': { kind: 'lunar', month: 7, day: 7, theme: 'sea', seal: '幸福美滿', items: [
-    { t: '七夕快樂', b: ['願天下有情人終成眷屬', '願您與所愛之人相伴到老'] },
-    { t: '七夕', b: ['執子之手，與子偕老', '願您幸福美滿，情誼長存'] } ] },
-  '中元節': { kind: 'lunar', month: 7, day: 15, theme: 'zen', seal: '闔家平安', items: [
-    { t: '中元平安', b: ['中元時節，慎終追遠', '願您闔家平安，福壽安康'] },
-    { t: '中元節', b: ['心存善念，闔家平安', '願您平安順遂，事事順心'] } ] },
-  '中秋節': { kind: 'lunar', month: 8, day: 15, theme: 'sea', seal: '花好月圓', items: [
-    { t: '中秋節快樂', b: ['月圓人團圓，中秋共此時', '願您闔家歡樂，平安健康'] },
-    { t: '中秋佳節', b: ['但願人長久，千里共嬋娟', '願您幸福美滿，身體安康'] },
-    { t: '中秋', b: ['月到中秋分外明', '願您人圓事圓，心想事成'] } ] },
-  '重陽節': { kind: 'lunar', month: 9, day: 9, theme: 'maple', seal: '重陽安康', items: [
-    { t: '重陽安康', b: ['九九重陽，久久安康', '願您健康長壽，福壽綿長'] },
-    { t: '重陽敬老', b: ['歲歲重陽，今又重陽', '願天下長輩平安康健，福壽綿長'] } ] },
-  '臘八節': { kind: 'lunar', month: 12, day: 8, theme: 'tangyuan', seal: '臘八安康', items: [
-    { t: '臘八節', b: ['臘八粥香，年味漸濃', '願您平安喜樂，健康順遂'] },
-    { t: '臘八安康', b: ['過了臘八就是年', '願您闔家平安，福氣滿滿'] } ] },
-  '尾牙': { kind: 'lunar', month: 12, day: 16, theme: 'rice', seal: '豐收滿滿', items: [
-    { t: '尾牙', b: ['一年辛勞，感謝有您', '願您來年順遂，健康平安'] },
-    { t: '尾牙', b: ['尾牙吃平安，好運一整年', '願您闔家安康，財源廣進'] } ] },
-
-  /* 國曆節日 */
-  '元旦': { kind: 'fixed', md: '01-01', theme: 'sunrise', seal: '新年快樂', items: [
-    { t: '元旦快樂', b: ['新的一年，新的開始', '願您平安健康，心想事成'] },
-    { t: '新年快樂', b: ['一元復始，萬象更新', '願您闔家平安，福氣滿門'] } ] },
-  '母親節': { kind: 'mother', theme: 'peony', seal: '母親快樂', items: [
-    { t: '母親節快樂', b: ['祝天下媽媽母親節快樂', '願您健康長壽，幸福滿滿'] },
-    { t: '感恩媽媽', b: ['媽媽辛苦了，謝謝您', '願您平安喜樂，笑口常開'] } ] },
-  '父親節': { kind: 'fixed', md: '08-08', theme: 'landscape', seal: '父親快樂', items: [
-    { t: '父親節快樂', b: ['祝天下爸爸父親節快樂', '願您身體健康，萬事順心'] },
-    { t: '感恩爸爸', b: ['爸爸辛苦了，謝謝您', '願您平安健康，歡喜自在'] } ] }
-};
-const JQ_MAP = { '惊蛰': '驚蟄', '谷雨': '穀雨', '小满': '小滿', '芒种': '芒種', '处暑': '處暑' };
+function fontsFor(lang) {
+  const suf = lang === 'zh-Hans' ? 'Hans' : 'Hant';
+  const latin = { kai: 'PingAnLatinKai', song: 'PingAnLatinSong', hei: 'PingAnLatinHei', round: 'PingAnLatinRound', brush: 'PingAnLatinBrush', hand: 'PingAnLatinHand' };
+  const cjk = { kai: 'PingAnKai' + suf, song: 'PingAnSong' + suf, hei: 'PingAnHei' + suf, round: 'PingAnRound' + suf };
+  const fb = {
+    kai: '"Kaiti TC","Kaiti SC","KaiTi","標楷體","Noto Serif TC",serif',
+    song: '"Noto Serif TC","Noto Serif SC","Songti TC","SimSun",serif',
+    hei: '"PingFang TC","PingFang SC","Microsoft YaHei","Noto Sans TC",sans-serif',
+    round: '"YouYuan","Yuanti TC","PingFang TC",sans-serif',
+    brush: '"Xingkai TC","Xingkai SC","STXingkai","华文行楷","Kaiti TC",serif',
+    hand: '"Kaiti TC","KaiTi","Noto Serif TC",serif'
+  };
+  const out = {};
+  out.kai = '"' + latin.kai + '","' + cjk.kai + '",' + fb.kai;
+  out.song = '"' + latin.song + '","' + cjk.song + '",' + fb.song;
+  out.hei = '"' + latin.hei + '","' + cjk.hei + '",' + fb.hei;
+  out.round = '"' + latin.round + '","' + cjk.round + '",' + fb.round;
+  if (lang === 'zh-Hans') {
+    out.brush = '"' + latin.brush + '","PingAnBrushHans",' + fb.brush;
+    out.hand = out.kai;
+  } else {
+    out.brush = '"' + latin.brush + '","Xingkai TC","Xingkai SC","STXingkai","华文行楷","PingAnKai' + suf + '",serif';
+    out.hand = '"' + latin.hand + '","PingAnHandHant",' + fb.hand;
+  }
+  return out;
+}
+function useLangData(lang) {
+  DATA = I18N_DATA[lang] || I18N_DATA['zh-Hant'];
+  THEME_META = DATA.THEME_META;
+  BANKS = DATA.BANKS;
+  OCCASIONS = DATA.OCCASIONS;
+  BANK_ORDER = DATA.BANK_ORDER;
+  CATS_L10N = DATA.CATS;
+  FONTS = fontsFor(lang);
+}
+function T(key, vars) {
+  let s = (UI_STR[LANG] && UI_STR[LANG][key] !== undefined) ? UI_STR[LANG][key] : (UI_STR['zh-Hant'][key] !== undefined ? UI_STR['zh-Hant'][key] : key);
+  if (vars) Object.keys(vars).forEach(k => { s = s.split('{' + k + '}').join(vars[k]); });
+  return s;
+}
+function occName(key) { return (OCCASIONS[key] && OCCASIONS[key].name) || key; }
+function ratioLabel(k) { return T('ratio_' + k); }
+function colorLabel(k) { return T('color_' + k); }
+function sealDefault() { return T('defaultSeal'); }
+function titleMax() { return LANG === 'en' ? 24 : 10; }
+function bodyMax() { return LANG === 'en' ? 140 : 90; }
+function signerMax() { return LANG === 'en' ? 24 : 14; }
+function sealMax() { return LANG === 'en' ? 6 : 4; }
+function normalizeLang(l) {
+  const low = String(l || '').toLowerCase();
+  if (low === 'hans' || low === 'zh-hans' || low === 'zh-cn' || low === 'cn' || low === 'simplified' || low === 'zh_cn') return 'zh-Hans';
+  if (low === 'en' || low.indexOf('en-') === 0 || low.indexOf('en_') === 0) return 'en';
+  return 'zh-Hant';
+}
+function translateSeal(seal, to) {
+  if (!seal) return seal;
+  if (SEAL_I18N[seal] && SEAL_I18N[seal][to] !== undefined) return SEAL_I18N[seal][to];
+  for (const k in SEAL_I18N) {
+    const e = SEAL_I18N[k];
+    if (e['zh-Hant'] === seal || e['zh-Hans'] === seal || e['en'] === seal) return e[to] || seal;
+  }
+  return seal;
+}
 
 /* ---------- 畫布設定 ---------- */
 const RATIOS = {
-  '1x1': { w: 1080, h: 1080, label: '1080 × 1080 px（1:1 正方形）' },
-  '4x5': { w: 1080, h: 1350, label: '1080 × 1350 px（4:5 直式）' },
-  '9x16': { w: 1080, h: 1920, label: '1080 × 1920 px（9:16 全螢幕）' }
-};
-const FONTS = {
-  kai: '"Kaiti TC","BiauKai","標楷體","DFKai-SB","AR PL UKai TW","Noto Serif TC","Songti TC","STSong",serif',
-  song: '"Noto Serif TC","Songti TC","PMingLiU","新細明體","SimSun",serif',
-  hei: '"PingFang TC","Noto Sans TC","Microsoft JhengHei","微軟正黑體","Heiti TC",sans-serif'
+  '1x1': { w: 1080, h: 1080 },
+  '4x5': { w: 1080, h: 1350 },
+  '9x16': { w: 1080, h: 1920 }
 };
 const COLOR_STYLES = {
-  gold: { label: '金黃', grad: ['#FFF7D0', '#FFD65C', '#F0A62C'], stroke: '#4A2308' },
-  white: { label: '雪白', solid: '#FFFFFF', stroke: '#2B1708' },
-  peach: { label: '桃粉', solid: '#FFDDE3', stroke: '#5E1B26' },
-  red: { label: '喜紅', solid: '#FF4B3C', stroke: '#FFF2DA' }
+  gold: { grad: ['#FFF7D0', '#FFD65C', '#F0A62C'], stroke: '#4A2308' },
+  white: { solid: '#FFFFFF', stroke: '#2B1708' },
+  peach: { solid: '#FFDDE3', stroke: '#5E1B26' },
+  red: { solid: '#FF4B3C', stroke: '#FFF2DA' }
 };
 const FALLBACK_COLORS = {
   lotus: ['#5d6f3a', '#e9a6a0'], sunrise: ['#473a6b', '#f2a04a'], landscape: ['#33534f', '#d9c9a3'],
   peony: ['#5a3a37', '#e88a9c'], zen: ['#8b6a35', '#f3e0b0'], lantern: ['#7d1d15', '#e2603d'],
   plum: ['#3c4c6e', '#c04a4a'], cat: ['#4c6b45', '#e7b06a'], tea: ['#3b4a2e', '#c6a46a'],
   sunflower: ['#2b5f8f', '#f3c63f'], maple: ['#6a2a1c', '#e06a34'], sea: ['#7a3a2c', '#f0a04e'],
-  rice: ['#5a6b4a', '#e6bd63'], tangyuan: ['#6b3b24', '#d8a56a']
+  rice: ['#5a6b4a', '#e6bd63'], tangyuan: ['#6b3b24', '#d8a56a'],
+  dog: ['#6b5a3a', '#e7b06a'], cherry: ['#8a4a5c', '#f6b6c8'], bamboo: ['#254b36', '#a8c98a'],
+  pine: ['#2e4936', '#d9b26a'], chrysanthemum: ['#6a4a1c', '#f3c63f'], lake: ['#3a5a66', '#d9c9a3'],
+  moon: ['#1e2a45', '#e8c98a'], orchid: ['#4c5a3a', '#f2d9e0'], persimmon: ['#7a3a1c', '#f08a3c'],
+  waterfall: ['#2f4a4a', '#cfe3e0'], snow: ['#51657a', '#e8d3b8'], zongzi: ['#4a3a22', '#c6a46a']
 };
-const BG_FALLBACK = RATIOS['1x1'].w;
+const BG_FALLBACK = 1080;
+const BG_PATHS = {};
+const JQ_MAP = { '惊蛰': '驚蟄', '谷雨': '穀雨', '小满': '小滿', '芒种': '芒種', '处暑': '處暑' };
 
-/* ---------- 狀態 ---------- */
-const DEFAULT_STATE = {
-  theme: 'lotus', pool: 'morning', occasion: '', itemIdx: 0,
-  title: '早安', body: '願您今天心情愉快\n身體健康，平安順心',
-  ratio: '1x1', font: 'kai', color: 'gold', pos: 'center', size: 'std', mask: 'soft',
-  signer: '', seal: '平安喜樂', showSeal: true, showDate: true, showLunar: true, frame: true, showShare: false,
-  galleryCat: '全部'
-};
+/* ---------- 初始語言與狀態 ---------- */
 const STORAGE_KEY = 'pingan-card-v1';
-let state = loadState();
+let _q = null; try { _q = new URLSearchParams(location.search); } catch (e) {}
+let _storedLang = null; try { _storedLang = localStorage.getItem(LANG_KEY); } catch (e) {}
+LANG = normalizeLang((_q && _q.get('lang')) || _storedLang || 'zh-Hant');
+useLangData(LANG);
+function makeDefaultState() {
+  const rec = THEME_META.lotus.rec;
+  return {
+    theme: 'lotus', pool: 'morning', occasion: '', itemIdx: 0,
+    title: rec.t, body: rec.b.join('\n'),
+    ratio: '1x1', font: 'kai', color: 'gold', pos: 'center', size: 'std', mask: 'soft',
+    signer: '', seal: sealDefault(), showSeal: true, showDate: true, showLunar: true, frame: true, showShare: false,
+    galleryCat: 'all'
+  };
+}
+DEFAULT_STATE = makeDefaultState();
 let activeStep = 1;
 let lastBlob = null;
 let blobTimer = null;
@@ -1137,21 +1008,150 @@ function loadJSON(key, fallback) {
 }
 function saveJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
 function loadState() {
-  const s = Object.assign({}, DEFAULT_STATE, loadJSON(STORAGE_KEY, {}) || {});
+  const saved = loadJSON(STORAGE_KEY, null);
+  const s = Object.assign({}, DEFAULT_STATE, saved || {});
   if (!THEME_META[s.theme]) s.theme = DEFAULT_STATE.theme;
   if (s.ratio && !RATIOS[s.ratio]) s.ratio = '1x1';
-  if (s.font && !FONTS[s.font]) s.font = 'kai';
-  if (s.color && !COLOR_STYLES[s.color]) s.color = 'gold';
+  if (!FONTS[s.font] || FONT_AVAIL[LANG].indexOf(s.font) < 0) s.font = 'kai';
+  if (!COLOR_STYLES[s.color]) s.color = 'gold';
+  if (!CATS_L10N.some(c => c.key === s.galleryCat)) s.galleryCat = 'all';
+  if (!s.seal) s.seal = sealDefault();
   return s;
 }
+state = loadState();
 function saveState() { saveJSON(STORAGE_KEY, state); }
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 function setVal(sel, v) { const el = $(sel); if (el && el.value !== v) el.value = v; }
 
+/* ---------- 靜態文字在地化與字型預載 ---------- */
+const STATIC_NODES = [], STATIC_ATTRS = [];
+function collectStaticDom() {
+  if (STATIC_NODES.length) return;
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = w.nextNode())) {
+    const p = n.parentElement; if (!p) continue;
+    if (p.closest('script,style,noscript')) continue;
+    const t = n.nodeValue.trim(); if (!t) continue;
+    STATIC_NODES.push({ node: n, orig: n.nodeValue, key: t });
+  }
+  $$('[placeholder],[aria-label],[title]').forEach(el => {
+    ['placeholder', 'aria-label', 'title'].forEach(a => {
+      if (el.hasAttribute(a)) { const v = el.getAttribute(a); if (v && v.trim()) STATIC_ATTRS.push({ el: el, attr: a, orig: v, key: v.trim() }); }
+    });
+  });
+}
+function applyStaticLang() {
+  const map = STATIC_I18N[LANG] || {};
+  STATIC_NODES.forEach(it => {
+    if (!it.node.isConnected) return;
+    const tr = (map[it.key] !== undefined) ? map[it.key] : it.key;
+    const lead = it.orig.match(/^\s*/)[0], tail = it.orig.match(/\s*$/)[0];
+    if (it.node.nodeValue !== lead + tr + tail) it.node.nodeValue = lead + tr + tail;
+  });
+  STATIC_ATTRS.forEach(it => {
+    const tr = (map[it.key] !== undefined) ? map[it.key] : it.key;
+    if (it.el.getAttribute(it.attr) !== tr) it.el.setAttribute(it.attr, tr);
+  });
+}
+function updateDocMeta() {
+  document.title = T('metaTitle');
+  const set = (sel, attr, val) => { const el = $(sel); if (el) el.setAttribute(attr, val); };
+  set('meta[name="description"]', 'content', T('metaDesc'));
+  set('meta[property="og:title"]', 'content', T('ogTitle'));
+  set('meta[property="og:description"]', 'content', T('ogDesc'));
+}
+function syncInputLimits() {
+  const t = $('#titleInput'), b = $('#bodyInput'), sg = $('#signerInput'), sl = $('#sealInput');
+  if (t) t.maxLength = titleMax();
+  if (b) b.maxLength = bodyMax();
+  if (sg) sg.maxLength = signerMax();
+  if (sl) sl.maxLength = sealMax();
+}
+function updateFontButtons() {
+  $$('#fontGroup [data-font]').forEach(b => { b.style.display = FONT_AVAIL[LANG].indexOf(b.dataset.font) >= 0 ? '' : 'none'; });
+}
+function preloadFonts() {
+  if (!document.fonts) return Promise.resolve();
+  const jobs = [];
+  const sample = '平安早安福 AaBbZz 0123';
+  const fams = ['PingAnLatinKai', 'PingAnLatinSong', 'PingAnLatinHei', 'PingAnLatinRound', 'PingAnLatinBrush', 'PingAnLatinHand'];
+  if (LANG === 'zh-Hans') fams.push('PingAnKaiHans', 'PingAnSongHans', 'PingAnHeiHans', 'PingAnRoundHans', 'PingAnBrushHans');
+  else fams.push('PingAnKaiHant', 'PingAnSongHant', 'PingAnHeiHant', 'PingAnRoundHant', 'PingAnHandHant');
+  fams.forEach(f => { try { jobs.push(document.fonts.load('700 64px "' + f + '"', sample)); } catch (e) {} });
+  return Promise.all(jobs.map(p => (p && p.catch) ? p.catch(() => {}) : p)).then(() => document.fonts.ready).catch(() => {});
+}
+function findMatchingContent(data) {
+  const t = state.title, b = state.body;
+  if (state.pool === 'occasion' && state.occasion && data.OCCASIONS[state.occasion]) {
+    const items = data.OCCASIONS[state.occasion].items;
+    if (state.itemIdx >= 0 && items[state.itemIdx] && items[state.itemIdx].t === t && items[state.itemIdx].b.join('\n') === b) return { kind: 'item', item: items[state.itemIdx] };
+    for (const it of items) if (it.t === t && it.b.join('\n') === b) return { kind: 'item', item: it };
+  } else if (state.pool && data.BANKS[state.pool]) {
+    const items = data.BANKS[state.pool].items;
+    if (state.itemIdx >= 0 && items[state.itemIdx] && items[state.itemIdx].t === t && items[state.itemIdx].b.join('\n') === b) return { kind: 'item', item: items[state.itemIdx] };
+    for (const it of items) if (it.t === t && it.b.join('\n') === b) return { kind: 'item', item: it };
+  }
+  const m = data.THEME_META[state.theme];
+  if (m && m.rec && m.rec.t === t && m.rec.b.join('\n') === b) return { kind: 'rec', item: m.rec };
+  return null;
+}
+function setLanguage(lang, opts) {
+  opts = opts || {};
+  lang = normalizeLang(lang);
+  if (!LANG_META[lang]) lang = 'zh-Hant';
+  const prevLang = LANG, prevData = DATA;
+  if (lang === prevLang && !opts.force) { const sel = $('#langSelect'); if (sel) sel.value = LANG; return; }
+  if (prevData && lang !== prevLang) {
+    const match = findMatchingContent(prevData);
+    LANG = lang; useLangData(lang);
+    if (match) {
+      let nw = null;
+      if (match.kind === 'item') {
+        if (state.pool === 'occasion' && state.occasion && OCCASIONS[state.occasion]) {
+          const items = OCCASIONS[state.occasion].items;
+          nw = (state.itemIdx >= 0 && items[state.itemIdx]) ? items[state.itemIdx] : items.find(x => x.t === match.item.t);
+        } else if (BANKS[state.pool]) {
+          nw = (state.itemIdx >= 0 && BANKS[state.pool].items[state.itemIdx]) ? BANKS[state.pool].items[state.itemIdx] : null;
+        }
+      } else if (match.kind === 'rec') {
+        nw = THEME_META[state.theme] && THEME_META[state.theme].rec;
+      }
+      if (nw) { state.title = nw.t; state.body = nw.b.join('\n'); }
+    }
+    state.seal = translateSeal(state.seal, lang);
+  } else {
+    LANG = lang; useLangData(lang);
+  }
+  if (!FONTS[state.font] || FONT_AVAIL[LANG].indexOf(state.font) < 0) state.font = 'kai';
+  if (!CATS_L10N.some(c => c.key === state.galleryCat)) state.galleryCat = 'all';
+  try { localStorage.setItem(LANG_KEY, LANG); } catch (e) {}
+  document.documentElement.lang = LANG_META[LANG].htmlLang;
+  const sel = $('#langSelect'); if (sel) sel.value = LANG;
+  applyStaticLang();
+  updateDocMeta();
+  syncInputLimits();
+  updateFontButtons();
+  buildGallery();
+  buildChips();
+  buildUpcoming();
+  renderStatics();
+  renderFavs();
+  syncAll();
+  renderSuggestions();
+  render();
+  preloadFonts().then(() => { render(); scheduleBlob(); });
+  saveState();
+}
+
 /* ---------- 農曆、節氣與日期 ---------- */
-const LMONTH = { 1: '正', 2: '二', 3: '三', 4: '四', 5: '五', 6: '六', 7: '七', 8: '八', 9: '九', 10: '十', 11: '冬', 12: '臘' };
+const LMONTH_ZH = ['正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '冬', '臘'];
+const LMONTH_HANS = ['正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '冬', '腊'];
+const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const WEEKDAYS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const ZODIAC_EN = { '鼠': 'Rat', '牛': 'Ox', '虎': 'Tiger', '兔': 'Rabbit', '龍': 'Dragon', '龙': 'Dragon', '蛇': 'Snake', '馬': 'Horse', '马': 'Horse', '羊': 'Goat', '猴': 'Monkey', '雞': 'Rooster', '鸡': 'Rooster', '狗': 'Dog', '豬': 'Pig', '猪': 'Pig' };
 function getLunar(date) {
   try {
     if (typeof Solar === 'undefined') return null;
@@ -1161,15 +1161,30 @@ function getLunar(date) {
 function dateInfo(date) {
   date = date || new Date();
   const y = date.getFullYear(), m = date.getMonth() + 1, d = date.getDate();
-  const wd = '日一二三四五六'[date.getDay()];
-  const solar = `${y}年${m}月${d}日 星期${wd}`;
-  let lunar = '農曆';
+  const wd = date.getDay();
+  if (LANG === 'en') {
+    const solar = MONTHS_EN[m - 1] + ' ' + d + ', ' + y + ' · ' + WEEKDAYS_EN[wd];
+    let lunar = 'Lunar calendar';
+    const l = getLunar(date);
+    if (l) {
+      let mm = l.getMonth(); const leap = mm < 0; mm = Math.abs(mm);
+      let z = '';
+      try { z = ZODIAC_EN[l.getYearShengXiao()] || ''; } catch (e) {}
+      lunar = 'Lunar ' + (leap ? 'Leap ' : '') + mm + '/' + l.getDay() + (z ? ' · Year of the ' + z : '');
+    }
+    return { solar: solar, lunar: lunar };
+  }
+  const wdZh = '日一二三四五六'[wd];
+  const solar = y + '年' + m + '月' + d + '日 星期' + wdZh;
+  const isHans = LANG === 'zh-Hans';
+  const months = isHans ? LMONTH_HANS : LMONTH_ZH;
+  let lunar = isHans ? '农历' : '農曆';
   const l = getLunar(date);
   if (l) {
     let mm = l.getMonth(); const leap = mm < 0; mm = Math.abs(mm);
-    lunar = `農曆${l.getYearInGanZhi()}年${leap ? '閏' : ''}${LMONTH[mm] || mm}月${l.getDayInChinese()}`;
+    lunar = (isHans ? '农历' : '農曆') + l.getYearInGanZhi() + '年' + (leap ? (isHans ? '闰' : '閏') : '') + (months[mm - 1] || mm) + '月' + l.getDayInChinese();
   }
-  return { solar, lunar };
+  return { solar: solar, lunar: lunar };
 }
 function getUpcomingOccasions(days) {
   days = days || 60;
@@ -1203,21 +1218,20 @@ function getUpcomingOccasions(days) {
   const seen = new Set();
   return out.sort((a, b) => a.date - b.date).filter(o => { if (seen.has(o.key)) return false; seen.add(o.key); return true; });
 }
-OCCASIONS['除夕'] = { kind: 'eve', theme: 'lantern', seal: '闔家團圓', items: [
-  { t: '除夕團圓', b: ['除夕夜，團圓時', '願您闔家平安，新春吉祥'] },
-  { t: '除夕快樂', b: ['辭舊迎新，闔家團圓', '願您新的一年健康順心'] } ] };
 
 function buildUpcoming() {
   upcoming = getUpcomingOccasions(60);
   const d = dateInfo();
-  $('#todayInfo').innerHTML = `📅 今日 ${esc(d.solar)}<span class="lunar">${esc(d.lunar)}</span>`;
+  const ti = $('#todayInfo');
+  if (ti) ti.innerHTML = T('todayLabel', { solar: esc(d.solar) }) + '<span class="lunar">' + esc(d.lunar) + '</span>';
   const list = upcoming.slice(0, 3);
-  const el = $('#upcomingList');
-  if (!list.length) { el.innerHTML = '<span class="label">近期沒有節氣節日，先用日常問候吧！</span>'; return; }
-  el.innerHTML = '<span class="label">應景推薦：</span>' + list.map(o => {
+  const el = $('#upcomingList'); if (!el) return;
+  if (!list.length) { el.innerHTML = '<span class="label">' + esc(T('noUpcomingShort')) + '</span>'; return; }
+  el.innerHTML = '<span class="label">' + esc(T('upcomingLabel')) + '</span>' + list.map(o => {
     const m = o.date.getMonth() + 1, dd = o.date.getDate();
-    const when = o.inDays === 0 ? '就是今天' : (o.inDays === 1 ? '明天' : `還有 ${o.inDays} 天`);
-    return `<button class="occ-chip${o.inDays === 0 ? ' today-chip' : ''}" data-occ="${esc(o.key)}" type="button">🧧 ${esc(o.key)} <small>${m}/${dd}・${when}</small></button>`;
+    const when = o.inDays === 0 ? T('whenToday') : (o.inDays === 1 ? T('whenTomorrow') : T('whenInDays', { n: o.inDays }));
+    const nm = occName(o.key);
+    return '<button class="occ-chip' + (o.inDays === 0 ? ' today-chip' : '') + '" data-occ="' + esc(o.key) + '" type="button">🧧 ' + esc(nm) + ' <small>' + m + '/' + dd + '・' + esc(when) + '</small></button>';
   }).join('');
 }
 function renderOccChips() {
@@ -1225,9 +1239,9 @@ function renderOccChips() {
   const list = upcoming.slice(0, 6);
   box.innerHTML = list.map(o => {
     const m = o.date.getMonth() + 1, dd = o.date.getDate();
-    const when = o.inDays === 0 ? '今天' : `${m}/${dd}`;
-    return `<button class="chip occ" data-occ="${esc(o.key)}" type="button" aria-pressed="${state.occasion === o.key}">${esc(o.key)}<small>${when}</small></button>`;
-  }).join('') || '<span class="empty-note">近期沒有應景節氣，先用日常問候吧。</span>';
+    const when = o.inDays === 0 ? T('whenTodayShort') : (m + '/' + dd);
+    return '<button class="chip occ" data-occ="' + esc(o.key) + '" type="button" aria-pressed="' + (state.occasion === o.key) + '">' + esc(occName(o.key)) + '<small>' + esc(when) + '</small></button>';
+  }).join('') || '<span class="empty-note">' + esc(T('emptyOcc')) + '</span>';
 }
 
 /* ---------- 畫布繪圖 ---------- */
@@ -1322,6 +1336,15 @@ function wrapBody(ctx, text, maxW) {
   if (!text) return out;
   String(text).split(/\n/).forEach(raw => {
     const p = raw.trim(); if (!p) return;
+    if (LANG === 'en') {
+      let line = '';
+      p.split(/\s+/).forEach(wd => {
+        const test = line ? line + ' ' + wd : wd;
+        if (line && ctx.measureText(test).width > maxW) { out.push(line); line = wd; } else { line = test; }
+      });
+      if (line) out.push(line);
+      return;
+    }
     let line = '';
     Array.from(p).forEach(ch => {
       const test = line + ch;
@@ -1345,7 +1368,7 @@ function drawDivider(ctx, cx, cy, half, cs) {
   ctx.restore();
 }
 function drawSeal(ctx, w, h) {
-  const chars = Array.from(String(state.seal || '').trim()).slice(0, 4);
+  const chars = Array.from(String(state.seal || '').trim()).slice(0, sealMax());
   if (!chars.length) return;
   const sx = w / 1080;
   const s = (state.ratio === '9x16' ? 100 : 92) * sx;
@@ -1369,17 +1392,23 @@ function drawSeal(ctx, w, h) {
     const fs = s * 0.42; setFont(ctx, 900, fs, 'song');
     const step = fs * 1.04;
     chars.forEach((c, i) => ctx.fillText(c, 0, (i - (chars.length - 1) / 2) * step));
-  } else {
+  } else if (chars.length <= 4) {
     const fs = s * 0.34; setFont(ctx, 900, fs, 'song');
     const off = s * 0.205;
     const pos = chars.length === 4 ? [[-off, -off], [off, -off], [-off, off], [off, off]] : [[-off, -off], [off, -off], [0, off]];
+    chars.forEach((c, i) => ctx.fillText(c, pos[i][0], pos[i][1]));
+  } else {
+    const fs = s * 0.26; setFont(ctx, 900, fs, 'song');
+    const offX = s * 0.20, offY = s * 0.22;
+    const pos = chars.length === 5 ? [[-offX, -offY], [offX, -offY], [-offX, 0], [offX, 0], [0, offY]]
+      : [[-offX, -offY], [offX, -offY], [-offX, 0], [offX, 0], [-offX, offY], [offX, offY]];
     chars.forEach((c, i) => ctx.fillText(c, pos[i][0], pos[i][1]));
   }
   ctx.restore();
 }
 function drawShareFooter(ctx, w, h) {
   const sx = w / 1080, fpx = 32 * sx;
-  drawLine(ctx, '認同請分享・把福氣傳出去', w / 2, h - 66 * sx, {
+  drawLine(ctx, T('shareFooter'), w / 2, h - 66 * sx, {
     px: fpx, weight: 700, family: 'song', fill: '#FFF3D6', stroke: '#3a1c08', strokeW: 5 * sx, shadowBlur: 8, offY: 2
   });
 }
@@ -1470,7 +1499,7 @@ function drawCardText(ctx, w, h) {
   if (state.showDate) {
     y += 8 * sx;
     const d = dateInfo();
-    let dtxt = d.solar; if (state.showLunar) dtxt += '・' + d.lunar;
+    let dtxt = d.solar; if (state.showLunar) dtxt += (LANG === 'en' ? ' · ' : '・') + d.lunar;
     let dpx = datePx; setFont(ctx, 600, dpx, family);
     while (ctx.measureText(dtxt).width > w * 0.86 && dpx > 22 * sx) { dpx -= 2; setFont(ctx, 600, dpx, family); }
     const cy = y + dpx * 0.75;
@@ -1495,8 +1524,8 @@ function render() {
   if (state.showSeal) drawSeal(ctx, w, h);
   if (state.showShare) drawShareFooter(ctx, w, h);
   const meta = $('#previewMeta');
-  if (meta) meta.textContent = `${R.label}｜即時預覽`;
-  canvas.setAttribute('aria-label', `祝福圖卡預覽：${state.title || ''}，${String(state.body || '').replace(/\n/g, '，')}`);
+  if (meta) meta.textContent = T('previewMeta', { label: ratioLabel(state.ratio) });
+  canvas.setAttribute('aria-label', T('canvasAria', { title: state.title || '', body: String(state.body || '').replace(/\n/g, LANG === 'en' ? ', ' : '，') }));
 }
 function scheduleBlob() {
   clearTimeout(blobTimer);
@@ -1523,10 +1552,10 @@ function applyOccasion(key, silent) {
   const o = OCCASIONS[key]; if (!o) return;
   state.pool = 'occasion'; state.occasion = key; state.itemIdx = 0;
   state.title = o.items[0].t; state.body = o.items[0].b.join('\n');
-  state.theme = o.theme; state.seal = o.seal || '平安喜樂';
+  state.theme = o.theme; state.seal = o.seal || sealDefault();
   afterChange(); refreshTheme(state.theme);
   renderSuggestions();
-  if (!silent) toast(`🧧 已套用「${key}」應景圖卡`);
+  if (!silent) toast(T('toastOcc', { name: occName(key) }));
 }
 function setPool(catKey, silent) {
   if (!BANKS[catKey]) return;
@@ -1535,7 +1564,7 @@ function setPool(catKey, silent) {
   const idx = Math.floor(Math.random() * items.length);
   state.itemIdx = idx; state.title = items[idx].t; state.body = items[idx].b.join('\n');
   afterChange(); renderSuggestions();
-  if (!silent) toast(`已換成「${BANKS[catKey].name}」祝福語`);
+  if (!silent) toast(T('toastPool', { name: BANKS[catKey].name }));
 }
 function nextPhrase() {
   const pool = getPool(); if (!pool.length) return;
@@ -1544,7 +1573,7 @@ function nextPhrase() {
   if (pool.length > 1) { let guard = 0; while (idx === cur && guard++ < 20) idx = Math.floor(Math.random() * pool.length); }
   applyItem(pool[idx], idx);
   refreshSuggPressed();
-  toast('💬 已換一句祝福');
+  toast(T('toastNext'));
 }
 function renderSuggestions() {
   const pool = getPool();
@@ -1559,7 +1588,7 @@ function renderSuggestions() {
   box.innerHTML = suggIdx.map(i => {
     const it = pool[i];
     const on = (state.title === it.t && state.body === it.b.join('\n'));
-    return `<button class="sugg" data-idx="${i}" type="button" aria-pressed="${on}"><b>${esc(it.t)}</b><span>${esc(it.b.join('，'))}</span></button>`;
+    return `<button class="sugg" data-idx="${i}" type="button" aria-pressed="${on}"><b>${esc(it.t)}</b><span>${esc(it.b.join(LANG === 'en' ? ', ' : '，'))}</span></button>`;
   }).join('');
 }
 function refreshSuggPressed() {
@@ -1587,7 +1616,7 @@ function lucky() {
   state.theme = t; state.pool = bank; state.occasion = ''; state.itemIdx = idx;
   state.title = items[idx].t; state.body = items[idx].b.join('\n');
   afterChange(); refreshTheme(t); renderSuggestions();
-  toast(`🎲 已幫您換一組：${meta.name}＋${items[idx].t}`);
+  toast(T('toastLucky', { theme: meta.name, title: items[idx].t }));
   if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
 }
 function cycleStyle() {
@@ -1595,34 +1624,35 @@ function cycleStyle() {
   const next = order[(order.indexOf(state.color) + 1) % order.length];
   state.color = next;
   afterChange();
-  toast(`🎨 已換成「${COLOR_STYLES[next].label}」字體`);
+  toast(T('toastColor', { color: colorLabel(next) }));
 }
 
 /* ---------- 同步畫面控制項 ---------- */
 function syncGallery() {
   $$('.theme-card').forEach(card => {
-    const show = state.galleryCat === '全部' || card.dataset.cat === state.galleryCat;
+    const show = state.galleryCat === 'all' || card.dataset.cat === state.galleryCat;
     card.style.display = show ? '' : 'none';
     card.setAttribute('aria-pressed', card.dataset.theme === state.theme ? 'true' : 'false');
   });
 }
 function syncThemeNote() {
   const m = THEME_META[state.theme]; const el = $('#themeNote'); if (!el || !m) return;
-  el.innerHTML = `<span><b>${esc(m.name)}</b>（${esc(m.cat)}・人氣指數 ${m.pop}）：${esc(m.meaning)}</span><button class="btn btn-soft" data-action="rec" type="button">✨ 套用這張的推薦祝福</button>`;
+  el.innerHTML = T('themeNote', { name: esc(m.name), cat: esc(m.cat), pop: m.pop, meaning: esc(m.meaning) }) +
+    '<button class="btn btn-soft" data-action="rec" type="button">' + esc(T('recBtn')) + '</button>';
 }
 function pressGroup(sel, attr, val) {
   $$(`${sel} [data-${attr}]`).forEach(b => b.setAttribute('aria-pressed', b.dataset[attr] === val ? 'true' : 'false'));
 }
 function updateCounts() {
   const tc = $('#titleCount'), bc = $('#bodyCount');
-  if (tc) tc.textContent = `${Array.from(state.title || '').length}/10 字`;
-  if (bc) bc.textContent = `${Array.from(state.body || '').length}/90 字`;
+  if (tc) tc.textContent = T('charCount', { n: Array.from(state.title || '').length, max: titleMax() });
+  if (bc) bc.textContent = T('charCount', { n: Array.from(state.body || '').length, max: bodyMax() });
 }
 function syncFavBtn() {
   const btn = $('#btnFav'); if (!btn) return;
   const snap = JSON.stringify(pickStateForSave());
   const on = favs.some(f => JSON.stringify(f) === snap);
-  btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+  btn.textContent = on ? T('favOn') : T('favOff');
   btn.setAttribute('aria-pressed', on ? 'true' : 'false');
 }
 function syncAll() {
@@ -1640,7 +1670,7 @@ function syncAll() {
   pressGroup('#sizeGroup', 'size', state.size);
   pressGroup('#maskGroup', 'mask', state.mask);
   $$('[data-toggle]').forEach(b => b.setAttribute('aria-pressed', state[b.dataset.toggle] ? 'true' : 'false'));
-  updateCounts(); syncFavBtn();
+  updateCounts(); syncFavBtn(); updateSpeakBtn();
 }
 function afterChange() { syncAll(); render(); saveState(); scheduleBlob(); }
 
@@ -1661,13 +1691,14 @@ function pickStateForSave() {
 }
 function shareText() {
   const d = dateInfo();
-  return `${state.title}！${String(state.body || '').replace(/\n/g, '，')}（平安福卡製作・${d.solar}）`;
+  const sep = LANG === 'en' ? ', ' : '，';
+  return T('shareText', { title: state.title, body: String(state.body || '').replace(/\n/g, sep), solar: d.solar });
 }
 function fileName(ext) {
-  const t = String(state.title || '祝福').replace(/[\\/:*?"<>|\s]/g, '') || '祝福';
+  const t = String(state.title || T('favDefault')).replace(/[\\/:*?"<>|\s]/g, '') || T('favDefault');
   const d = new Date();
-  const ds = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
-  return `平安福卡_${t}_${ds}.${ext}`;
+  const ds = '' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+  return T('filePrefix') + '_' + t + '_' + ds + '.' + ext;
 }
 function canvasBlob(cb) {
   if (canvas.toBlob) { canvas.toBlob(b => cb(b), 'image/jpeg', 0.92); return; }
@@ -1694,10 +1725,10 @@ function recordUse(kind) {
 }
 function doDownload() {
   const finish = blob => {
-    if (!blob) { toast('儲存失敗，請再按一次試試。'); return; }
+    if (!blob) { toast(T('toastDownloadFail')); return; }
     triggerDownload(blob);
     recordUse('download');
-    toast('✅ 已儲存圖卡！請到「下載」資料夾或相簿查看。');
+    toast(T('toastDownloadOk'));
   };
   if (lastBlob) finish(lastBlob); else canvasBlob(finish);
 }
@@ -1708,13 +1739,13 @@ async function copyText(text) {
   try { document.execCommand('copy'); } finally { ta.remove(); }
 }
 async function doCopyText() {
-  try { await copyText(`${shareText()}\n用平安福卡也能做：${SITE_URL}`); toast('📋 已複製祝福文字，可以貼到 LINE 或簡訊。'); }
-  catch (e) { toast('無法複製，請長按圖卡儲存後再傳送。'); }
+  try { await copyText(shareText() + '\n' + T('copySuffix', { url: SITE_URL })); toast(T('toastCopyOk')); }
+  catch (e) { toast(T('toastCopyFail')); }
 }
 async function doShare() {
   let blob = lastBlob;
   if (!blob) blob = await new Promise(res => canvasBlob(res));
-  if (!blob) { toast('分享失敗，請改用「儲存圖卡」。'); return; }
+  if (!blob) { toast(T('toastShareFail')); return; }
   const text = shareText();
   let file = null;
   try { file = new File([blob], fileName('jpg'), { type: 'image/jpeg' }); } catch (e) {}
@@ -1723,9 +1754,9 @@ async function doShare() {
     try { can = navigator.canShare({ files: [file] }); } catch (e) { can = false; }
     if (can) {
       try {
-        await navigator.share({ files: [file], title: '平安福卡', text });
+        await navigator.share({ files: [file], title: '平安福卡 Peace & Blessing', text });
         recordUse('share');
-        toast('🙏 謝謝分享！願福氣傳到親友手中。');
+        toast(T('toastShareThanks'));
         return;
       } catch (err) {
         if (err && err.name === 'AbortError') return;
@@ -1735,49 +1766,51 @@ async function doShare() {
   // 桌機或不支援檔案分享：下載圖卡並複製祝福文字
   triggerDownload(blob);
   let copied = false;
-  try { await copyText(`${text}\n用平安福卡也能做：${SITE_URL}`); copied = true; } catch (e) {}
+  try { await copyText(text + '\n' + T('copySuffix', { url: SITE_URL })); copied = true; } catch (e) {}
   recordUse('download');
-  toast(copied ? '此瀏覽器不支援直接分享：已儲存圖卡並複製祝福文字，請到 LINE 選相簿傳送。' : '此瀏覽器不支援直接分享：已儲存圖卡，請到 LINE 選相簿傳送。');
+  toast(copied ? T('toastShareFallbackCopied') : T('toastShareFallback'));
 }
 function updateSpeakBtn() {
   const b1 = $('#btnSpeak');
-  if (b1) b1.textContent = speaking ? '⏹ 停止朗讀' : '🔊 聽祝福';
-  $$('[data-action="speak"]').forEach(b => { if (b.id !== 'btnSpeak') b.textContent = speaking ? '⏹ 停止朗讀' : '🔊 聽聽看'; });
+  if (b1) b1.textContent = speaking ? T('speakStop') : T('speakBtn');
+  $$('[data-action="speak"]').forEach(b => { if (b.id !== 'btnSpeak') b.textContent = speaking ? T('speakStop') : T('speakBtnAlt'); });
 }
 function doSpeak() {
-  if (!('speechSynthesis' in window)) { toast('這個瀏覽器不支援語音朗讀，不好意思。'); return; }
+  if (!('speechSynthesis' in window)) { toast(T('toastSpeakUnsupported')); return; }
   const synth = window.speechSynthesis;
   if (speaking) { synth.cancel(); speaking = false; updateSpeakBtn(); return; }
-  const text = `${state.title}。${String(state.body || '').replace(/\n/g, '，')}`;
+  const sep = LANG === 'en' ? ', ' : '，';
+  const bodySpoken = String(state.body || '').replace(/\n/g, sep);
+  const text = LANG === 'en' ? (state.title + '. ' + bodySpoken + '.') : (state.title + '。' + bodySpoken);
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'zh-TW'; u.rate = 0.9; u.pitch = 1.0;
+  u.lang = LANG_META[LANG].speech; u.rate = LANG === 'en' ? 0.95 : 0.9; u.pitch = 1.0;
   u.onend = () => { speaking = false; updateSpeakBtn(); };
   u.onerror = () => { speaking = false; updateSpeakBtn(); };
-  try { synth.cancel(); synth.speak(u); speaking = true; updateSpeakBtn(); toast('🔊 正在為您朗讀祝福…'); }
-  catch (e) { toast('語音朗讀暫時無法使用。'); }
+  try { synth.cancel(); synth.speak(u); speaking = true; updateSpeakBtn(); toast(T('toastSpeakReading')); }
+  catch (e) { toast(T('toastSpeakFail')); }
 }
 
 /* ---------- 收藏 ---------- */
 function renderFavs() {
   const box = $('#favList'); if (!box) return;
-  if (!favs.length) { box.innerHTML = '<div class="empty-note">還沒有收藏。調好喜歡的圖卡後，按「☆ 收藏」就會出現在這裡。</div>'; return; }
+  if (!favs.length) { box.innerHTML = '<div class="empty-note">' + esc(T('favEmpty')) + '</div>'; return; }
   box.innerHTML = favs.map((f, i) => {
     const m = THEME_META[f.theme] || THEME_META.lotus;
-    const img = BG_PATHS[f.theme] ? `assets/thumbs/${f.theme}.jpg` : '';
-    return `<div class="fav-item">
-      ${img ? `<img src="${img}" alt="">` : ''}
-      <div class="fav-text">${esc(f.title || '祝福')}<small>${esc(m.name)}・${esc(String(f.body || '').split('\n')[0])}</small></div>
-      <button class="btn btn-primary" data-fav-use="${i}" type="button">套用</button>
-      <button class="btn btn-soft" data-fav-del="${i}" type="button">刪除</button>
-    </div>`;
+    const img = BG_PATHS[f.theme] ? 'assets/thumbs/' + f.theme + '.jpg' : '';
+    return '<div class="fav-item">' +
+      (img ? '<img src="' + img + '" alt="">' : '') +
+      '<div class="fav-text">' + esc(f.title || T('favDefault')) + '<small>' + esc(m.name) + '・' + esc(String(f.body || '').split('\n')[0]) + '</small></div>' +
+      '<button class="btn btn-primary" data-fav-use="' + i + '" type="button">' + esc(T('favUse')) + '</button>' +
+      '<button class="btn btn-soft" data-fav-del="' + i + '" type="button">' + esc(T('favDel')) + '</button>' +
+    '</div>';
   }).join('');
 }
 function toggleFav() {
   const snap = pickStateForSave();
   const key = JSON.stringify(snap);
   const idx = favs.findIndex(f => JSON.stringify(f) === key);
-  if (idx >= 0) { favs.splice(idx, 1); toast('已取消收藏'); }
-  else { favs.unshift(snap); if (favs.length > 12) favs.length = 12; toast('⭐ 已加入收藏，可在「完成分享」步驟找回。'); }
+  if (idx >= 0) { favs.splice(idx, 1); toast(T('favRemoved')); }
+  else { favs.unshift(snap); if (favs.length > 12) favs.length = 12; toast(T('favAdded')); }
   saveJSON('pingan-favs-v1', favs); renderFavs(); syncFavBtn();
 }
 
@@ -1785,25 +1818,22 @@ function toggleFav() {
 function renderStatics() {
   const catBars = $('#catBars'), themeBars = $('#themeBars');
   if (catBars) {
-    const cats = [['花卉', 34], ['風景', 30], ['心靈祈福', 12], ['節慶應景', 10], ['萌寵', 8], ['生活雅趣', 6]];
-    catBars.innerHTML = cats.map(([n, v]) => `<div class="bar-row"><span>${n}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round(v / 34 * 100)}%"></div></div><span class="num">${v}%</span></div>`).join('');
+    const cats = STAT_CATS[LANG] || STAT_CATS['zh-Hant'];
+    catBars.innerHTML = cats.map(([n, v]) => '<div class="bar-row"><span>' + esc(n) + '</span><div class="bar-track"><div class="bar-fill" style="width:' + Math.round(v / 34 * 100) + '%"></div></div><span class="num">' + v + '%</span></div>').join('');
   }
   if (themeBars) {
     const arr = Object.keys(THEME_META).map(k => [k, THEME_META[k]]).sort((a, b) => b[1].pop - a[1].pop);
-    themeBars.innerHTML = arr.map(([k, m]) => `<div class="bar-row"><span>${esc(m.name)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round(m.pop / 98 * 100)}%"></div></div><span class="num">${m.pop}</span></div>`).join('');
+    themeBars.innerHTML = arr.map(([k, m]) => '<div class="bar-row"><span>' + esc(m.name) + '</span><div class="bar-track"><div class="bar-fill" style="width:' + Math.round(m.pop / 98 * 100) + '%"></div></div><span class="num">' + m.pop + '</span></div>').join('');
   }
   renderLocalStat();
 }
 function renderLocalStat() {
   const el = $('#localStat'); if (!el) return;
-  if (!stats.total) {
-    el.innerHTML = '<b>本機使用統計：</b>您還沒有儲存或分享過圖卡。做一張並儲存後，這裡會開始統計您最常使用的主題（只存在這台裝置，不會上傳）。';
-    return;
-  }
+  if (!stats.total) { el.innerHTML = T('localEmpty'); return; }
   const entries = Object.entries(stats.themes || {}).sort((a, b) => b[1] - a[1]).slice(0, 5);
   const top = entries[0];
-  el.innerHTML = `<b>本機使用統計：</b>您已製作 <b>${stats.total}</b> 張圖卡，最常用的是「<b>${esc((THEME_META[top[0]] || {}).name || top[0])}</b>」（${top[1]} 次）。<br>您的主題排行：` +
-    entries.map(([k, v]) => `${esc((THEME_META[k] || {}).name || k)} × ${v}`).join('、') + '。';
+  const list = entries.map(([k, v]) => esc((THEME_META[k] || {}).name || k) + ' × ' + v).join(T('listSep'));
+  el.innerHTML = T('localStat', { total: stats.total, top: esc((THEME_META[top[0]] || {}).name || top[0]), topn: top[1], list: list });
 }
 
 /* ---------- 步驟導覽（手機一次顯示一步） ---------- */
@@ -1833,35 +1863,34 @@ function onStepNavClick(n) {
 
 /* ---------- 事件綁定 ---------- */
 function bindEvents() {
-  // 底圖分類
-  $('#catChips').addEventListener('click', e => {
+  const catBox = $('#catChips');
+  if (catBox) catBox.addEventListener('click', e => {
     const b = e.target.closest('[data-gcat]'); if (!b) return;
     state.galleryCat = b.dataset.gcat; syncGallery();
     $$('#catChips .chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.gcat === state.galleryCat ? 'true' : 'false'));
     saveState();
   });
-  // 底圖畫廊
-  $('#gallery').addEventListener('click', e => {
+  const gal = $('#gallery');
+  if (gal) gal.addEventListener('click', e => {
     const card = e.target.closest('.theme-card'); if (!card) return;
     if (state.theme === card.dataset.theme) return;
     state.theme = card.dataset.theme;
     afterChange(); refreshTheme(state.theme);
-    toast(`🖼 已換底圖：${THEME_META[state.theme].name}`);
+    toast(T('toastBg', { name: THEME_META[state.theme].name }));
   });
-  // 祝福語分類
-  $('#catChips2').addEventListener('click', e => {
+  const cat2 = $('#catChips2');
+  if (cat2) cat2.addEventListener('click', e => {
     const b = e.target.closest('[data-bank]'); if (!b) return;
     setPool(b.dataset.bank);
   });
-  // 推薦清單
-  $('#suggList').addEventListener('click', e => {
+  const sugg = $('#suggList');
+  if (sugg) sugg.addEventListener('click', e => {
     const b = e.target.closest('.sugg'); if (!b) return;
     const pool = getPool(); const it = pool[Number(b.dataset.idx)];
-    if (it) { applyItem(it, Number(b.dataset.idx)); refreshSuggPressed(); toast('已套用這句祝福'); }
+    if (it) { applyItem(it, Number(b.dataset.idx)); refreshSuggPressed(); toast(T('toastSugg')); }
   });
-  $('#btnMoreSugg').addEventListener('click', () => { renderSuggestions(); toast('已換一批推薦祝福'); });
-  $('#btnNextPhrase').addEventListener('click', nextPhrase);
-  // 應景按鈕（top bar 與步驟 2）
+  const btnMore = $('#btnMoreSugg'); if (btnMore) btnMore.addEventListener('click', () => { renderSuggestions(); toast(T('toastMoreSugg')); });
+  const btnNext = $('#btnNextPhrase'); if (btnNext) btnNext.addEventListener('click', nextPhrase);
   document.addEventListener('click', e => {
     const occ = e.target.closest('[data-occ]');
     if (occ) { applyOccasion(occ.dataset.occ); return; }
@@ -1873,7 +1902,7 @@ function bindEvents() {
     if (tweak) {
       const k = tweak.dataset.tweak;
       if (k === 'all') lucky();
-      else if (k === 'bg') { const t = weightedPickTheme(state.theme); state.theme = t; afterChange(); refreshTheme(t); toast(`🖼 已換底圖：${THEME_META[t].name}`); }
+      else if (k === 'bg') { const t = weightedPickTheme(state.theme); state.theme = t; afterChange(); refreshTheme(t); toast(T('toastBg', { name: THEME_META[t].name })); }
       else if (k === 'words') nextPhrase();
       else if (k === 'style') cycleStyle();
       return;
@@ -1890,7 +1919,7 @@ function bindEvents() {
       else if (a === 'rec') {
         const m = THEME_META[state.theme];
         state.title = m.rec.t; state.body = m.rec.b.join('\n'); state.itemIdx = -1;
-        afterChange(); toast('✨ 已套用這張底圖的推薦祝福');
+        afterChange(); toast(T('toastRec'));
       }
       return;
     }
@@ -1898,79 +1927,87 @@ function bindEvents() {
     if (fv) {
       const f = favs[Number(fv.dataset.favUse)]; if (!f) return;
       state = Object.assign({}, DEFAULT_STATE, f); afterChange(); refreshTheme(state.theme); renderSuggestions();
-      toast('已套用收藏的圖卡'); window.scrollTo({ top: 0, behavior: 'smooth' });
+      toast(T('favApplied')); window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
     const fd = e.target.closest('[data-fav-del]');
-    if (fd) {
-      favs.splice(Number(fd.dataset.favDel), 1); saveJSON('pingan-favs-v1', favs); renderFavs(); syncFavBtn(); toast('已刪除收藏');
-    }
+    if (fd) { favs.splice(Number(fd.dataset.favDel), 1); saveJSON('pingan-favs-v1', favs); renderFavs(); syncFavBtn(); toast(T('favDeleted')); }
   });
-  // 選項群組（比例、字體、顏色、位置、大小、遮罩）
   const groupMap = { ratioGroup: 'ratio', fontGroup: 'font', colorGroup: 'color', posGroup: 'pos', sizeGroup: 'size', maskGroup: 'mask' };
   Object.keys(groupMap).forEach(id => {
     const el = document.getElementById(id); if (!el) return;
     el.addEventListener('click', e => {
-      const b = e.target.closest(`[data-${groupMap[id]}]`); if (!b) return;
-      const key = groupMap[id];
-      state[key] = b.dataset[key];
+      const b = e.target.closest('[data-' + groupMap[id] + ']'); if (!b) return;
+      const key = groupMap[id]; state[key] = b.dataset[key];
       pressGroup('#' + id, key, state[key]);
-      if (key === 'ratio') { render(); saveState(); scheduleBlob(); toast(`已換成 ${RATIOS[state.ratio].label}`); }
-      else { afterChange(); }
-      if (key === 'color') toast(`已換成「${COLOR_STYLES[state.color].label}」字體`);
+      if (key === 'ratio') { render(); saveState(); scheduleBlob(); toast(T('toastRatio', { label: ratioLabel(state.ratio) })); }
+      else { afterChange(); if (key === 'font') preloadFonts().then(() => { render(); scheduleBlob(); }); }
+      if (key === 'color') toast(T('toastColor', { color: colorLabel(state.color) }));
     });
   });
-  // 開關
   $$('[data-toggle]').forEach(b => {
     b.addEventListener('click', () => {
-      const k = b.dataset.toggle;
-      state[k] = !state[k];
+      const k = b.dataset.toggle; state[k] = !state[k];
       b.setAttribute('aria-pressed', state[k] ? 'true' : 'false');
       render(); saveState(); scheduleBlob();
     });
   });
-  // 文字輸入
-  const bindInput = (sel, key, max) => {
+  const bindInput = (sel, key) => {
     const el = $(sel); if (!el) return;
     el.addEventListener('input', () => {
+      const lim = key === 'title' ? titleMax() : key === 'body' ? bodyMax() : key === 'signer' ? signerMax() : sealMax();
       let v = el.value;
-      if (max && Array.from(v).length > max) { v = Array.from(v).slice(0, max).join(''); el.value = v; }
+      if (Array.from(v).length > lim) { v = Array.from(v).slice(0, lim).join(''); el.value = v; }
       state[key] = v; updateCounts(); render(); saveState(); scheduleBlob();
     });
   };
-  bindInput('#titleInput', 'title', 10);
-  bindInput('#bodyInput', 'body', 90);
-  bindInput('#signerInput', 'signer', 14);
-  bindInput('#sealInput', 'seal', 4);
-  // 重設樣式
-  $('#btnResetStyle').addEventListener('click', () => {
+  bindInput('#titleInput', 'title'); bindInput('#bodyInput', 'body'); bindInput('#signerInput', 'signer'); bindInput('#sealInput', 'seal');
+  const reset = $('#btnResetStyle');
+  if (reset) reset.addEventListener('click', () => {
     const keep = { theme: state.theme, title: state.title, body: state.body, pool: state.pool, occasion: state.occasion, galleryCat: state.galleryCat };
     state = Object.assign({}, DEFAULT_STATE, keep);
-    afterChange(); toast('↩ 已重設樣式（底圖與文字保留）');
+    afterChange(); toast(T('toastReset'));
   });
-  // 大字模式
   const bigBtn = $('#btnBig');
-  if (localStorage.getItem('pingan-bigui-v1') === '1') { document.documentElement.classList.add('big-ui'); bigBtn.setAttribute('aria-pressed', 'true'); }
-  bigBtn.addEventListener('click', () => {
+  if (localStorage.getItem('pingan-bigui-v1') === '1') { document.documentElement.classList.add('big-ui'); if (bigBtn) bigBtn.setAttribute('aria-pressed', 'true'); }
+  if (bigBtn) bigBtn.addEventListener('click', () => {
     const on = document.documentElement.classList.toggle('big-ui');
     bigBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
     localStorage.setItem('pingan-bigui-v1', on ? '1' : '0');
-    toast(on ? '🔍 已開啟大字模式' : '已恢復一般字級');
+    toast(on ? T('toastBigOn') : T('toastBigOff'));
   });
-  // 行動裝置斷點切換
+  const langSel = $('#langSelect');
+  if (langSel) langSel.addEventListener('change', () => {
+    const nl = normalizeLang(langSel.value);
+    setLanguage(nl);
+    toast(T('toastLang', { lang: LANG_META[nl].label }));
+  });
   mqMobile.addEventListener('change', () => { if (mqMobile.matches) goStep(activeStep, false); });
-  // 鍵盤快捷：空白鍵不觸發按鈕以外的行為；不需要額外處理
 }
 
 /* ---------- 建構分類按鈕 ---------- */
 function buildChips() {
-  const cats = ['全部', '花卉', '風景', '心靈', '萌寵', '生活', '節慶'];
   const counts = {};
-  Object.values(THEME_META).forEach(m => { counts[m.cat] = (counts[m.cat] || 0) + 1; });
+  Object.values(THEME_META).forEach(m => { counts[m.catKey] = (counts[m.catKey] || 0) + 1; });
   const gc = $('#catChips');
-  if (gc) gc.innerHTML = cats.map(c => `<button class="chip" data-gcat="${c}" type="button" aria-pressed="${state.galleryCat === c}">${c}${c === '全部' ? `<small>${Object.keys(THEME_META).length}</small>` : `<small>${counts[c] || 0}</small>`}</button>`).join('');
+  if (gc) gc.innerHTML = CATS_L10N.map(c => {
+    const n = c.key === 'all' ? Object.keys(THEME_META).length : (counts[c.key] || 0);
+    return '<button class="chip" data-gcat="' + esc(c.key) + '" type="button" aria-pressed="' + (state.galleryCat === c.key) + '">' + esc(c.name) + '<small>' + n + '</small></button>';
+  }).join('');
   const cc = $('#catChips2');
-  if (cc) cc.innerHTML = BANK_ORDER.map(b => `<button class="chip" data-bank="${b.key}" type="button" aria-pressed="false">${b.icon} ${b.name}</button>`).join('');
+  if (cc) cc.innerHTML = BANK_ORDER.map(b => '<button class="chip" data-bank="' + esc(b.key) + '" type="button" aria-pressed="false">' + b.icon + ' ' + esc(b.name) + '</button>').join('');
+  const gcount = $('#galleryCount');
+  if (gcount) gcount.textContent = T('galleryCount', { n: Object.keys(THEME_META).length, c: CATS_L10N.length - 1 });
+}
+function buildGallery() {
+  const box = $('#gallery'); if (!box) return;
+  box.innerHTML = Object.keys(THEME_META).map(k => {
+    const m = THEME_META[k];
+    BG_PATHS[k] = 'assets/bg/' + k + '.jpg';
+    return '<button class="theme-card" data-theme="' + esc(k) + '" data-cat="' + esc(m.catKey) + '" aria-pressed="' + (state.theme === k) + '">' +
+      '<img src="assets/thumbs/' + esc(k) + '.jpg" data-bg="assets/bg/' + esc(k) + '.jpg" alt="' + esc(T('bgAlt', { name: m.name })) + '" width="360" height="450" loading="lazy">' +
+      '<span class="theme-info"><span class="theme-name">' + esc(m.name) + '</span><span class="theme-tag">' + esc(T('themeTag', { cat: m.cat, pop: m.pop })) + '</span></span></button>';
+  }).join('');
 }
 
 /* ---------- 自我測試（?selftest=1） ---------- */
@@ -1982,7 +2019,8 @@ function runSelftest() {
         state.ratio = r; render();
         res['canvas_' + r] = canvas.width + 'x' + canvas.height;
       }
-      res.upcoming = upcoming.slice(0, 8).map(o => `${o.key}@${o.date.getMonth() + 1}/${o.date.getDate()}(+${o.inDays})`);
+      res.lang = LANG;
+      res.upcoming = upcoming.slice(0, 8).map(o => o.key + '@' + (o.date.getMonth() + 1) + '/' + o.date.getDate() + '(+' + o.inDays + ')');
       res.imgLoaded = Object.values(imgCache).filter(im => im && im.naturalWidth).length;
       res.imgTotal = Object.keys(THEME_META).length;
       res.date = dateInfo();
@@ -1991,8 +2029,11 @@ function runSelftest() {
       res.occasions = Object.keys(OCCASIONS).length;
       res.occItems = Object.values(OCCASIONS).reduce((s, v) => s + v.items.length, 0);
       res.lunarLib = typeof Solar !== 'undefined';
+      res.fonts = (document.fonts && document.fonts.check) ? {
+        latin: document.fonts.check('700 32px "PingAnLatinSong"'),
+        cjk: document.fonts.check('700 32px "' + (LANG === 'zh-Hans' ? 'PingAnKaiHans' : 'PingAnKaiHant') + '"', '平安福卡')
+      } : null;
       state.ratio = '1x1'; render();
-      // 非同步 blob 大小
       const pre = document.createElement('pre'); pre.id = 'selftest'; pre.style.cssText = 'position:fixed;left:-9999px;top:0;font-size:10px';
       pre.textContent = JSON.stringify(res);
       document.body.appendChild(pre);
@@ -2009,11 +2050,15 @@ function runSelftest() {
 
 /* ---------- 啟動 ---------- */
 function init() {
-  // 取得底圖路徑
-  $$('.theme-card').forEach(c => { const im = $('img', c); if (im && im.dataset.bg) BG_PATHS[c.dataset.theme] = im.dataset.bg; });
-  // URL 參數（方便分享與測試）：?theme=lantern&ratio=4x5&occ=冬至
-  let q = null;
-  try { q = new URLSearchParams(location.search); } catch (e) {}
+  collectStaticDom();
+  document.documentElement.lang = LANG_META[LANG].htmlLang;
+  const sel = $('#langSelect'); if (sel) sel.value = LANG;
+  applyStaticLang();
+  updateDocMeta();
+  syncInputLimits();
+  updateFontButtons();
+  buildGallery();
+  const q = _q;
   if (q) {
     if (q.get('theme') && THEME_META[q.get('theme')]) state.theme = q.get('theme');
     if (q.get('ratio') && RATIOS[q.get('ratio')]) state.ratio = q.get('ratio');
@@ -2027,25 +2072,20 @@ function init() {
   bindEvents();
   render();
   scheduleBlob();
-
   if (q && q.get('occ') && OCCASIONS[q.get('occ')]) applyOccasion(q.get('occ'), true);
-
-  // 先畫一次，再載入目前底圖；其餘底圖在背景預載
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { render(); scheduleBlob(); });
   loadThemeImage(state.theme).then(im => { if (im) { render(); scheduleBlob(); } });
+  preloadFonts().then(() => { render(); scheduleBlob(); if (q && q.get('selftest')) setTimeout(runSelftest, 900); });
   setTimeout(() => {
     Object.keys(THEME_META).forEach(k => {
       if (k === state.theme) return;
       loadThemeImage(k).then(im => { if (im && k === state.theme) { render(); scheduleBlob(); } });
     });
   }, 350);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { render(); scheduleBlob(); });
-  // 讓行動版初始停在第一步
   goStep(1, false);
-  if (q && q.get('selftest')) setTimeout(runSelftest, 600);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
-</script>
 </script>
 </body>
 </html>
